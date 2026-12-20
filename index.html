@@ -1,244 +1,449 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-base="">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ophé.b — Affiches &amp; illustrations</title>
-  <meta name="description" content="Affiches et illustrations signées Ophé.B (Loire 42). Tirages d'art et commandes sur mesure." />
-  <meta name="theme-color" content="#FAF5EE" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23EB6FA3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic' font-size='26'%3Eo.b%3C/text%3E%3C/svg%3E" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Ophé.B · Illustratrice &amp; Graphiste (Loire 42)</title>
+  <meta name="description" content="Ophé.B, illustratrice et graphiste dans la Loire (42). Galerie d’affiches signées, commandes sur mesure et identité visuelle." />
+  <meta name="theme-color" content="#FAFAF8" />
+  <link rel="canonical" href="https://suuuucdcz.github.io/ophe-b-galerie/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ophé.B · Illustratrice &amp; Graphiste" />
+  <meta property="og:description" content="Affiches signées, illustrations originales, commandes sur mesure et identité visuelle par Ophé.B (Loire 42)." />
+  <meta property="og:image" content="https://suuuucdcz.github.io/ophe-b-galerie/assets/artworks/coin-coin-queen.jpg" />
+  <link rel="icon" type="image/png" href="assets/brand/logo-opheb-seal.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK@0,9..144,100,1;1,9..144,100,1&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,500,600,700,800|dm-sans:400,500,600,700&display=swap" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base-floor.css" />
+  <link rel="stylesheet" href="styles/gallery.css" />
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261220-3" />
-  <link rel="stylesheet" href="css/style.css?v=20261220-3" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ArtGallery",
+      "name": "Ophé.B, Illustratrice et Graphiste",
+      "description": "Galerie d’affiches illustrées signées, commandes sur mesure et identité visuelle dans la Loire (42).",
+      "url": "https://suuuucdcz.github.io/ophe-b-galerie/",
+      "image": "https://suuuucdcz.github.io/ophe-b-galerie/assets/artworks/coin-coin-queen.jpg",
+      "sameAs": ["https://www.instagram.com/ophe__b/"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Loire",
+        "addressCountry": "FR"
+      }
+    }
+  </script>
 </head>
 <body>
-  <!-- Barre supérieure pleine largeur (sans arrondi) -->
-  <header class="site-header" id="siteHeader">
-    <div class="header-bar">
-      <button type="button" class="nav-burger" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
-        <span class="nav-burger__lines" aria-hidden="true">
-          <span></span>
-          <span></span>
-        </span>
-      </button>
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
 
-      <a href="#top" class="nav-brand" aria-label="ophé.b">
-        <span class="nav-brand__dot" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
-            <circle cx="18" cy="18" r="18" fill="#EB6FA3" />
-            <text x="18" y="23" text-anchor="middle" fill="#FFF" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="13.5" letter-spacing="-0.4">o.b</text>
-          </svg>
-        </span>
-        <span class="nav-brand__text">ophé.b</span>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Ophé.B, Accueil">
+        <img src="assets/brand/logo-opheb-ink.png" alt="Logo officiel Ophé.B Design Graphique" width="720" height="416" class="brand-mark__img" />
       </a>
 
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#affiches">Affiches</a>
-        <a href="#sur-mesure">Sur mesure</a>
-        <a href="#contact">Contact</a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <a href="galerie.html" class="nav-link">Galerie</a>
+        <a href="sur-mesure.html" class="nav-link">Sur mesure</a>
+        <a href="atelier.html" class="nav-link">Atelier</a>
       </nav>
 
-      <button type="button" class="nav-cart" id="cartTrigger" aria-label="Ouvrir le panier">
-        <span class="nav-cart__label">Panier</span>
-        <span class="nav-cart__count" id="cartCount">0</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="cartTrigger" aria-label="Ouvrir le panier">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></g></svg>
+          <span>Panier</span>
+          <span class="cart-trigger__count" data-cart-count>0</span>
+        </button>
+
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 12h16M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
 
-    <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile" aria-hidden="true">
-      <div class="mobile-nav__inner">
-        <a href="#affiches" class="mobile-nav__link">Affiches</a>
-        <a href="#sur-mesure" class="mobile-nav__link">Sur mesure</a>
-        <a href="#contact" class="mobile-nav__link">Contact</a>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile" aria-hidden="true">
+      <div class="mobile-menu__links">
+        <a href="galerie.html" class="mobile-menu__link">
+          <span>Galerie</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg>
+        </a>
+        <a href="sur-mesure.html" class="mobile-menu__link">
+          <span>Sur mesure</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg>
+        </a>
+        <a href="atelier.html" class="mobile-menu__link">
+          <span>Atelier</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg>
+        </a>
       </div>
     </nav>
   </header>
 
-  <main id="top">
-    <!-- Hero épuré -->
-    <section class="hero" aria-label="ophé.b">
-      <div class="hero-stage">
-        <div class="hero-media" id="heroMedia"></div>
-        <div class="hero-scrim" aria-hidden="true"></div>
-
-        <div class="hero-controls" aria-label="Changer l’affiche présentée">
-          <div class="hero-dots" id="heroDots"></div>
-          <button type="button" class="hero-arrow" id="heroNextBtn" aria-label="Affiche suivante">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="hero-panel">
-        <div class="hero-panel__inner">
-          <h1 class="hero-wordmark">ophé.b</h1>
-          <p class="hero-tagline">Affiches &amp; illustrations.</p>
-          <a href="#affiches" class="pill-btn pill-btn--dark">Découvrir</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Galerie : affiches entières en carré sur fond blanc -->
-    <section class="gallery-section" id="affiches" aria-labelledby="galleryTitle">
-      <div class="wrap">
-        <div class="gallery-head">
-          <h2 class="section-title" id="galleryTitle">Affiches</h2>
-          <div class="filter-group" id="filterGroup" role="tablist" aria-label="Filtrer les œuvres"></div>
+  <main id="main">
+    <!-- 1. HERO PLEIN CADRE ILLUSTRÉ (Perrotin × Univers Ophé.B : métier + fond illustré + minimalisme) -->
+    <section class="expo-hero" aria-label="Ophé.B, Illustratrice et Graphiste">
+      <div class="expo-hero__stage" id="expoHeroStage">
+        <!-- Tableau mural 1 : Trio rose, corail et solaire -->
+        <div class="expo-wall is-active" data-expo-wall="0">
+          <a href="oeuvres/summer-2026.html" class="expo-wall__pane expo-wall__pane--side" aria-label="Voir Summer 2026">
+            <img src="assets/artworks/summer-2026.jpg" alt="Illustration Summer 2026 par Ophé.B" width="736" height="1058" fetchpriority="high" />
+          </a>
+          <a href="oeuvres/coin-coin-queen.html" class="expo-wall__pane" aria-label="Voir Coin Coin Queen">
+            <img src="assets/artworks/coin-coin-queen.jpg" alt="Illustration Coin Coin Queen par Ophé.B" width="923" height="1154" fetchpriority="high" />
+          </a>
+          <a href="oeuvres/halloween.html" class="expo-wall__pane expo-wall__pane--side" aria-label="Voir Halloween">
+            <img src="assets/artworks/halloween.jpg" alt="Illustration Halloween par Ophé.B" width="960" height="1280" fetchpriority="high" />
+          </a>
         </div>
 
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </section>
+        <!-- Tableau mural 2 : Trio humour, musique et nature -->
+        <div class="expo-wall" data-expo-wall="1">
+          <a href="oeuvres/homard-toilettes.html" class="expo-wall__pane expo-wall__pane--side" aria-label="Voir Homard sur ses toilettes">
+            <img src="assets/artworks/homard-toilettes.jpg" alt="Illustration Homard sur ses toilettes par Ophé.B" width="923" height="1153" />
+          </a>
+          <a href="oeuvres/fete-la-musique.html" class="expo-wall__pane" aria-label="Voir Fête la Musique">
+            <img src="assets/artworks/fete-la-musique.jpg" alt="Illustration Fête la Musique par Ophé.B" width="898" height="1272" />
+          </a>
+          <a href="oeuvres/boobs-gang.html" class="expo-wall__pane expo-wall__pane--side" aria-label="Voir Boobs Gang">
+            <img src="assets/artworks/boobs-gang.jpg" alt="Illustration Boobs Gang Octobre Rose par Ophé.B" width="960" height="1280" />
+          </a>
+        </div>
 
-    <!-- Sur mesure -->
-    <section class="custom-section" id="sur-mesure" aria-labelledby="customTitle">
-      <div class="wrap">
-        <div class="custom-banner reveal">
-          <div class="custom-banner__media">
-            <img src="assets/commission-leandre.jpg" alt="Affiche de naissance personnalisée Léandre encadrée" />
+        <div class="expo-hero__scrim" aria-hidden="true"></div>
+
+        <div class="expo-hero__overlay">
+          <div class="container expo-hero__bar">
+            <div class="expo-hero__identity">
+              <h1 class="display-title expo-hero__title">ILLUSTRATRICE &amp; GRAPHISTE</h1>
+              <p class="expo-hero__meta">Ophé.B · Loire (42)</p>
+            </div>
+
+            <div class="expo-hero__nav">
+              <a href="galerie.html" class="expo-hero__link">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg>
+                <span>Galerie</span>
+              </a>
+              <a href="sur-mesure.html" class="expo-hero__link">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg>
+                <span>Sur mesure</span>
+              </a>
+            </div>
           </div>
-          <div class="custom-banner__content">
-            <h2 class="custom-title" id="customTitle">Sur mesure</h2>
-            <p class="custom-sub">Affiches de naissance &amp; commandes uniques.</p>
-            <button type="button" class="pill-btn pill-btn--dark" id="openCommissionBtn">Commander</button>
+        </div>
+      </div>
+
+      <div class="expo-hero__dashes" role="tablist" aria-label="Changer l’accrochage">
+        <button type="button" role="tab" aria-selected="true" aria-label="Accrochage 1" class="hero-dash is-active" data-expo-dash="0"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Accrochage 2" class="hero-dash" data-expo-dash="1"></button>
+      </div>
+    </section>
+
+    <!-- 2. ÉTAGÈRE D'ŒUVRES (Artsper : ratio naturel, alignement bas, zéro carte lourde) -->
+    <section class="shelf-section" aria-labelledby="shelfHeading">
+      <div class="container">
+        <div class="section-rail-head">
+          <h2 class="display-title rail-title" id="shelfHeading">ŒUVRES DISPONIBLES</h2>
+
+          <div class="rail-controls">
+            <a href="galerie.html" class="text-link">→ Galerie</a>
+            <div class="shelf-arrows">
+              <button type="button" class="circle-btn" id="shelfPrev" aria-label="Faire défiler vers la gauche">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 19l-7-7l7-7m7 7H5"/></svg>
+              </button>
+              <button type="button" class="circle-btn" id="shelfNext" aria-label="Faire défiler vers la droite">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"/></svg>
+              </button>
+            </div>
           </div>
+        </div>
+
+        <div class="shelf-track" id="shelfTrack">
+          <a href="oeuvres/summer-2026.html" class="shelf-card">
+            <div class="shelf-card__frame">
+              <img src="assets/artworks/summer-2026.jpg" alt="Affiche Summer 2026 par Ophé.B" width="736" height="1058" loading="lazy" class="vt-summer-2026" />
+            </div>
+            <div class="shelf-card__caption">
+              <span class="shelf-card__title">Summer 2026</span>
+              <span class="shelf-card__sub">Tirage signé · A4 à 50×70</span>
+              <span class="shelf-card__price">28&nbsp;€</span>
+            </div>
+          </a>
+
+          <a href="oeuvres/homard-toilettes.html" class="shelf-card">
+            <div class="shelf-card__frame">
+              <img src="assets/artworks/homard-toilettes.jpg" alt="Affiche Homard sur ses toilettes par Ophé.B" width="923" height="1153" loading="lazy" class="vt-homard-toilettes" />
+            </div>
+            <div class="shelf-card__caption">
+              <span class="shelf-card__title">Homard sur ses toilettes</span>
+              <span class="shelf-card__sub">Tirage signé · A4 à 50×70</span>
+              <span class="shelf-card__price">28&nbsp;€</span>
+            </div>
+          </a>
+
+          <a href="oeuvres/coin-coin-queen.html" class="shelf-card">
+            <div class="shelf-card__frame">
+              <img src="assets/artworks/coin-coin-queen.jpg" alt="Affiche Coin Coin Queen par Ophé.B" width="923" height="1154" loading="lazy" class="vt-coin-coin-queen" />
+            </div>
+            <div class="shelf-card__caption">
+              <span class="shelf-card__title">Coin Coin Queen</span>
+              <span class="shelf-card__sub">Tirage signé · A4 à 50×70</span>
+              <span class="shelf-card__price">28&nbsp;€</span>
+            </div>
+          </a>
+
+          <a href="oeuvres/halloween.html" class="shelf-card">
+            <div class="shelf-card__frame">
+              <img src="assets/artworks/halloween.jpg" alt="Affiche Halloween par Ophé.B" width="960" height="1280" loading="lazy" class="vt-halloween" />
+            </div>
+            <div class="shelf-card__caption">
+              <span class="shelf-card__title">Halloween</span>
+              <span class="shelf-card__sub">Tirage signé · A4 à 50×70</span>
+              <span class="shelf-card__price">28&nbsp;€</span>
+            </div>
+          </a>
+
+          <a href="oeuvres/fete-la-musique.html" class="shelf-card">
+            <div class="shelf-card__frame">
+              <img src="assets/artworks/fete-la-musique.jpg" alt="Affiche Fête la Musique par Ophé.B" width="898" height="1272" loading="lazy" class="vt-fete-la-musique" />
+            </div>
+            <div class="shelf-card__caption">
+              <span class="shelf-card__title">Fête la Musique</span>
+              <span class="shelf-card__sub">Tirage signé · A4 à 50×70</span>
+              <span class="shelf-card__price">28&nbsp;€</span>
+            </div>
+          </a>
+
+          <a href="oeuvres/fete-musique-vinyle.html" class="shelf-card">
+            <div class="shelf-card__frame">
+              <img src="assets/artworks/fete-musique-vinyle.jpg" alt="Affiche Fête de la Musique Vinyle par Ophé.B" width="1027" height="1280" loading="lazy" class="vt-fete-musique-vinyle" />
+            </div>
+            <div class="shelf-card__caption">
+              <span class="shelf-card__title">Fête de la Musique (Vinyle)</span>
+              <span class="shelf-card__sub">Tirage signé · A4 à 50×70</span>
+              <span class="shelf-card__price">28&nbsp;€</span>
+            </div>
+          </a>
+
+          <a href="oeuvres/boobs-gang.html" class="shelf-card">
+            <div class="shelf-card__frame">
+              <img src="assets/artworks/boobs-gang.jpg" alt="Affiche Boobs Gang Octobre Rose par Ophé.B" width="960" height="1280" loading="lazy" class="vt-boobs-gang" />
+            </div>
+            <div class="shelf-card__caption">
+              <span class="shelf-card__title">Boobs Gang (Octobre Rose)</span>
+              <span class="shelf-card__sub">Édition solidaire · Signée</span>
+              <span class="shelf-card__price">28&nbsp;€</span>
+            </div>
+          </a>
+
+          <a href="oeuvres/coeur-artichaut.html" class="shelf-card">
+            <div class="shelf-card__frame">
+              <img src="assets/artworks/coeur-artichaut.jpg" alt="Affiche Cœur d’Artichaut par Ophé.B" width="756" height="1024" loading="lazy" class="vt-coeur-artichaut" />
+            </div>
+            <div class="shelf-card__caption">
+              <span class="shelf-card__title">Cœur d’Artichaut</span>
+              <span class="shelf-card__sub">Papier vergé 290 g · Signée</span>
+              <span class="shelf-card__price">30&nbsp;€</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="shelf-progress" aria-hidden="true">
+          <div class="shelf-progress__fill" id="shelfProgressFill"></div>
         </div>
       </div>
     </section>
 
-    <!-- Contact & sceau signature -->
-    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
-      <div class="wrap contact-inner reveal">
-        <div class="seal-wrap" aria-hidden="true">
-          <svg viewBox="0 0 240 240" width="140" height="140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <path id="topArc" d="M 42,120 A 78,78 0 1,1 198,120" />
-            </defs>
-            <circle cx="120" cy="120" r="118" fill="#EB6FA3" />
-            <path d="M26 146 C68 82, 128 190, 174 112 C190 86, 206 132, 214 116" stroke="rgba(255,255,255,0.42)" stroke-width="1.5" stroke-linecap="round" />
-            <text font-family="Nunito, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3.4" fill="rgba(255,255,255,0.95)">
-              <textPath href="#topArc" startOffset="50%" text-anchor="middle">DESIGN GRAPHIQUE</textPath>
-            </text>
-            <text x="120" y="138" text-anchor="middle" fill="#FFFFFF" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="58" letter-spacing="-2">ophé.b</text>
-          </svg>
+    <!-- 3. GRILLE ASYMÉTRIQUE EXPOSITION (Perrotin : 3 colonnes pures, zéro encadré artificiel) -->
+    <section class="perrotin-section cv-auto" aria-labelledby="expoHeading">
+      <div class="container">
+        <div class="section-rail-head section-rail-head--split">
+          <h2 class="display-title rail-title" id="expoHeading">EN SITUATION &amp; PROJETS</h2>
+          <a href="sur-mesure.html" class="text-link">→ Sur mesure</a>
         </div>
 
-        <h2 class="contact-title" id="contactTitle">Loire (42)</h2>
+        <div class="perrotin-grid">
+          <a href="oeuvres/boobs-gang.html" class="perrotin-card perrotin-card--tall">
+            <div class="perrotin-card__media">
+              <img src="assets/artworks/boobs-gang.jpg" alt="Affiche Boobs Gang Octobre Rose par Ophé.B" width="960" height="1280" loading="lazy" />
+            </div>
+            <div class="perrotin-card__caption">
+              <h3 class="perrotin-card__title">BOOBS GANG</h3>
+              <div class="perrotin-card__aside">
+                OCTOBRE ROSE
+                <span>DÈS 28&nbsp;€</span>
+              </div>
+            </div>
+          </a>
 
-        <div class="contact-links">
-          <a href="https://www.instagram.com/ophe__b/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--dark">@ophe__b</a>
-          <a href="mailto:bonjour@opheb-atelier.fr" class="pill-btn pill-btn--soft">bonjour@opheb-atelier.fr</a>
+          <div class="perrotin-stack">
+            <a href="oeuvres/summer-2026.html" class="perrotin-card perrotin-card--wide">
+              <div class="perrotin-card__media">
+                <img src="assets/hero-summer.jpg" alt="Affiche Summer 2026 encadrée dans un salon lumineux" width="1344" height="756" loading="lazy" />
+              </div>
+              <div class="perrotin-card__caption">
+                <h3 class="perrotin-card__title">SUMMER 2026</h3>
+                <div class="perrotin-card__aside">
+                  EN SITUATION
+                  <span>DÈS 28&nbsp;€</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="oeuvres/leandre-naissance.html" class="perrotin-card perrotin-card--wide">
+              <div class="perrotin-card__media">
+                <img src="assets/commission-leandre.jpg" alt="Affiche de naissance sur mesure Léandre encadrée" width="1344" height="756" loading="lazy" />
+              </div>
+              <div class="perrotin-card__caption">
+                <h3 class="perrotin-card__title">LÉANDRE</h3>
+                <div class="perrotin-card__aside">
+                  SUR MESURE
+                  <span>DÈS 65&nbsp;€</span>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <a href="atelier.html" class="perrotin-card perrotin-card--tall">
+            <div class="perrotin-card__media">
+              <img src="assets/studio/quai-astree.jpg" alt="Identité visuelle Quai d’Astrée par Ophé.B" width="720" height="900" loading="lazy" class="img-pos-quai" />
+            </div>
+            <div class="perrotin-card__caption">
+              <h3 class="perrotin-card__title">QUAI D’ASTRÉE</h3>
+              <div class="perrotin-card__aside">
+                IDENTITÉ VISUELLE
+                <span>LOIRE (42)</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BANDE ATELIER SOBRE (signature Ophé.B rose + liens directs) -->
+    <section class="atelier-band cv-auto" aria-label="À propos d’Ophé.B">
+      <div class="container atelier-band__grid">
+        <div class="atelier-band__seal">
+          <img src="assets/brand/logo-opheb-white.png" alt="Logo officiel Ophé.B Design Graphique" width="720" height="416" loading="lazy" />
+        </div>
+
+        <div class="atelier-band__copy">
+          <p class="atelier-band__lead">
+            Graphisme, illustrations et identité visuelle dans la Loire (42). Tirages signés sur papier coton 300&nbsp;g et créations sur mesure.
+          </p>
+          <div class="atelier-band__links">
+            <a href="atelier.html" class="text-link">→ Découvrir l’atelier</a>
+            <a href="sur-mesure.html" class="text-link">→ Un projet ? Contacte-moi</a>
+            <a href="https://www.instagram.com/ophe__b/" target="_blank" rel="noopener noreferrer" class="text-link">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg>
+              <span>@ophe__b</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-row">
-      <span>© 2026 ophé.b</span>
-      <span>Graphisme · Illustrations</span>
+  <!-- FOOTER GALERIE -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-wordmark" aria-label="Ophé.B">OPHÉ.B</a>
+
+        <div class="footer-cols">
+          <ul class="footer-list">
+            <li><a href="galerie.html">Galerie</a></li>
+            <li><a href="sur-mesure.html">Sur mesure</a></li>
+            <li><a href="atelier.html">Atelier</a></li>
+          </ul>
+          <ul class="footer-list">
+            <li><a href="https://www.instagram.com/ophe__b/" target="_blank" rel="noopener noreferrer"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg><span>@ophe__b</span></a></li>
+            <li><a href="mailto:bonjour@opheb-atelier.fr" data-client-slot="email"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg><span>bonjour@opheb-atelier.fr</span></a></li>
+            <li><span><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg><span>Loire (42), France</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Ophé.B · Graphisme et illustrations</span>
+        <span class="footer-legal-links"><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></span>
+      </div>
     </div>
   </footer>
 
-  <!-- Modale œuvre -->
-  <div class="overlay" id="artworkModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div class="overlay__bg" data-close="artworkModal"></div>
-    <div class="modal-card">
-      <button type="button" class="close-pill" data-close="artworkModal" aria-label="Fermer">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
-      </button>
-
-      <div class="modal-grid">
-        <div class="modal-visual" id="modalVisual">
-          <div class="modal-stage">
-            <div class="art-frame frame-none" id="artFrame" data-scale="a4">
-              <img id="modalImg" src="" alt="" />
-            </div>
-          </div>
-          <div class="frame-pills" id="framePills"></div>
-        </div>
-
-        <div class="modal-info">
-          <div>
-            <h2 class="modal-title" id="modalTitle">Titre</h2>
-            <p class="modal-quote" id="modalQuote"></p>
-          </div>
-
-          <div class="option-group">
-            <span class="option-label">Format <em id="modalDims"></em></span>
-            <div class="format-pills" id="formatPills"></div>
-          </div>
-
-          <p class="modal-spec" id="modalSpec"></p>
-
-          <button type="button" class="pill-btn pill-btn--dark pill-btn--wide" id="addToCartBtn">
-            Ajouter — 28 €
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tiroir panier -->
-  <aside class="drawer-wrap" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Panier" aria-hidden="true">
-    <div class="overlay__bg" data-close="cartDrawer"></div>
-    <div class="drawer-card">
+  <!-- TIROIR PANIER GLOBAL -->
+  <aside class="layer layer--drawer" id="cartLayer" role="dialog" aria-modal="true" aria-label="Panier" aria-hidden="true">
+    <div class="layer__backdrop" data-close="cartLayer"></div>
+    <div class="drawer-panel">
       <div class="drawer-head">
         <h2>Panier</h2>
-        <button type="button" class="close-pill close-pill--inline" data-close="cartDrawer" aria-label="Fermer le panier">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+        <button type="button" class="icon-btn" data-close="cartLayer" aria-label="Fermer le panier">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
+      </div>
+
+      <div class="shipping-meter is-hidden" id="shippingMeter">
+        <p class="shipping-meter__text" id="shippingMeterText"></p>
+        <div class="shipping-meter__track">
+          <div class="shipping-meter__fill" id="shippingMeterFill"></div>
+        </div>
       </div>
 
       <div class="drawer-body" id="cartItems"></div>
 
-      <div class="drawer-foot" id="cartFoot">
-        <div class="drawer-total">
-          <span>Total</span>
-          <strong id="cartTotal">0 €</strong>
+      <div class="drawer-foot is-hidden" id="cartFoot">
+        <div class="drawer-line">
+          <span>Sous-total</span>
+          <span id="cartSubtotal">0&nbsp;€</span>
         </div>
-        <button type="button" class="pill-btn pill-btn--dark pill-btn--wide" id="checkoutBtn">Commander</button>
+        <div class="drawer-line">
+          <span>Livraison</span>
+          <span id="cartShipping">6&nbsp;€</span>
+        </div>
+        <div class="drawer-line drawer-line--total">
+          <span>Total</span>
+          <span id="cartTotal">0&nbsp;€</span>
+        </div>
+        <button type="button" class="btn-gallery btn-gallery--wide" id="checkoutBtn">Finaliser la commande</button>
       </div>
     </div>
   </aside>
 
-  <!-- Modale commande -->
-  <div class="overlay" id="commissionModal" role="dialog" aria-modal="true" aria-labelledby="formTitle" aria-hidden="true">
-    <div class="overlay__bg" data-close="commissionModal"></div>
-    <div class="modal-card modal-card--narrow">
-      <button type="button" class="close-pill" data-close="commissionModal" aria-label="Fermer">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
-      </button>
-
-      <div id="formWrap">
-        <h2 class="modal-title" id="formTitle">Votre projet</h2>
-        <form class="soft-form" id="commissionForm">
-          <input type="text" name="name" required placeholder="Votre prénom" />
-          <input type="text" name="contact" required placeholder="E-mail ou @instagram" />
-          <textarea name="message" rows="4" required placeholder="Prénom, date, couleurs, idée…"></textarea>
-          <button type="submit" class="pill-btn pill-btn--dark pill-btn--wide">Préparer le message</button>
-        </form>
+  <!-- MODALE RÉCAPITULATIF COMMANDE -->
+  <div class="layer layer--modal" id="recapLayer" role="dialog" aria-modal="true" aria-labelledby="recapHeading" aria-hidden="true">
+    <div class="layer__backdrop" data-close="recapLayer"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 class="display-title" id="recapHeading">VOTRE COMMANDE</h2>
+        <button type="button" class="icon-btn" data-close="recapLayer" aria-label="Fermer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
-
-      <div class="recap-wrap is-hidden" id="recapWrap">
-        <h2 class="modal-title">Prêt à envoyer</h2>
-        <pre class="recap-text" id="recapText"></pre>
-        <div class="recap-actions">
-          <button type="button" class="pill-btn pill-btn--dark" id="copyBtn">Copier</button>
-          <a href="https://www.instagram.com/ophe__b/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--soft">Ouvrir @ophe__b</a>
-        </div>
+      <pre class="recap-pre" id="recapPre"></pre>
+      <div class="recap-actions">
+        <button type="button" class="btn-gallery btn-gallery--wide" id="recapCopyBtn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g></svg>
+          <span>Copier le message</span>
+        </button>
+        <a href="mailto:bonjour@opheb-atelier.fr" class="btn-gallery btn-gallery--ghost" id="recapMailBtn">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg>
+          <span>E-mail</span>
+        </a>
+        <a href="https://www.instagram.com/ophe__b/" target="_blank" rel="noopener noreferrer" class="btn-gallery btn-gallery--ghost">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg>
+          <span>@ophe__b</span>
+        </a>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=20261220-3"></script>
-  <script src="js/app.js?v=20261220-3"></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/site.js" defer></script>
 </body>
 </html>

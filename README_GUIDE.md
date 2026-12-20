@@ -1,20 +1,18 @@
-# ophé.b — Site Galerie & Boutique d’Affiches
+# Ophé.B · Galerie d’Affiches & Illustrations
 
-Site vitrine et boutique **épuré, arrondi et artistique** conçu pour **Ophé.B** (`@ophe__b`, Loire 42).
+Site galerie multi-pages conçu sur mesure pour **Ophé.B** (`@ophe__b`, Loire 42).
 
-## Structure du dossier
+## Architecture
 
-- `index.html` — Structure HTML5 (hero plein écran, galerie arrondie, bannière sur mesure, sceau & contact).
-- `css/tokens.css` — Palette douce crème (`#F9F5F0`), encre cacao (`#1E191B`), rose signature (`#EB6FA3`), arrondis et typographies (*Bricolage Grotesque*, *DM Sans*, *Fraunces*).
-- `css/style.css` — Mises en page fluides, transitions douces et fenêtres arrondies.
-- `js/data.js` — **Catalogue centralisé** (slides hero, affiches, formats, cadres, prix et contact).
-- `js/app.js` — Carrousel plein écran, filtres, simulateur d’encadrement, panier `localStorage` et formulaire sur mesure.
-- `assets/` — Scènes plein écran galerie (`hero-*.jpg`, `commission-leandre.jpg`) et affiches (`assets/artworks/`).
+- `index.html` : accueil exposition (hero diptyque, bande noire interactive *Sélection*, accrochage *Sur mesure* et *Identité*).
+- `galerie.html` : onglet galerie dédié avec filtres par série et bascule **Grille / Index**.
+- `oeuvres/*.html` : **9 pages dédiées** (une vraie page par affiche avec simulateur de format et d’encadrement, vue en situation, zoom plein écran et ajout au panier).
+- `sur-mesure.html` : commandes personnalisées (affiches de naissance et projets uniques).
+- `atelier.html` : présentation de l’atelier, logo officiel, projets d’identité visuelle (*Quai d’Astrée*, *Juliette*) et contact.
+- `mentions-legales.html` et `politique-confidentialite.html` : informations légales (LCEN / RGPD).
+- `styles/tokens.css`, `styles/base-floor.css`, `styles/gallery.css` : palette OKLCH WCAG 2.2 AA, typographies *Bricolage Grotesque* et *DM Sans* (Bunny Fonts), View Transitions natives.
+- `js/catalog.js` et `js/site.js` : catalogue centralisé, panier persistant avec barre livraison offerte (dès 65 €), simulateur d’encadrement et récapitulatif de commande multi-canaux.
 
-## Ouvrir en local
+## Modifier les prix, les œuvres ou l’e-mail
 
-Téléchargez le dossier complet depuis Google Drive, puis double-cliquez sur `index.html` dans votre navigateur.
-
-## Modifier les prix, textes ou l’e-mail
-
-Éditez simplement `js/data.js` (`email`, `formats`, `artworks`). Pour une netteté maximale, remplacez les fichiers dans `assets/artworks/` par les exports HD d’origine en gardant les mêmes noms.
+Mettez à jour `js/catalog.js` et les pages HTML concernées dans `oeuvres/` si vous modifiez un titre ou un tarif.

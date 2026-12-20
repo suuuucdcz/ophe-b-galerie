@@ -1,0 +1,277 @@
+/* ==========================================================================
+   No-AI-Slop Studio — Socle CSS Fondamental (base-floor.css)
+   Inclure APRÈS tokens.css. Applique automatiquement les règles du Hard Floor :
+   - overflow-x: clip (zéro scroll horizontal)
+   - Surfaces navigateur thématisées (::selection, caret, scrollbar)
+   - Focus clavier instantané et accessible (WCAG 2.2 § 2.4.11)
+   - Équilibre typographique (balance, pretty, tabular-nums, measure)
+   - Respect strict de prefers-reduced-motion
+   - Conteneur plafonné pour écrans 1920px+
+   ========================================================================== */
+
+@layer reset, base, components, utilities;
+
+@layer reset {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-border-strong, oklch(65% 0.01 250)) transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body, 1rem);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    caret-color: var(--color-accent, var(--color-brand));
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  /* Surfaces navigateur thématisées */
+  ::selection {
+    background-color: var(--color-accent, var(--color-brand));
+    color: var(--color-accent-ink, var(--color-brand-ink));
+  }
+
+  /* Hiérarchie & équilibre typographique */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+    margin-block: 0;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+    max-width: 65ch;
+  }
+
+  /* Chiffres tabulaires pour prix, horaires, métriques et tableaux */
+  table,
+  time,
+  .tabular,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Liens propres */
+  a {
+    color: inherit;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  /* Focus clavier instantané, visible, jamais masqué sous un header sticky */
+  :focus-visible {
+    outline: 2px solid var(--color-focus, var(--color-accent));
+    outline-offset: 3px;
+    transition: none;
+  }
+
+  [id],
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    scroll-margin-top: calc(var(--header-height, 5rem) + 1.5rem);
+  }
+
+  /* Skip link accessible (WCAG 2.2) */
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: -100%;
+    z-index: 999;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    border-radius: var(--radius-sm, 4px);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    inset-block-start: 1rem;
+  }
+
+  /* Conteneur plafonné pour 1920px+ */
+  .container {
+    width: 100%;
+    max-width: var(--container-max, 1380px);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3.5vw, 3rem);
+  }
+
+  /* Emplacement réservé sous les champs pour erreurs inline (zéro CLS) */
+  .field-error {
+    display: block;
+    min-height: 1lh;
+    font-size: 0.875rem;
+    color: var(--color-danger);
+    margin-top: 0.25rem;
+  }
+
+  /* Micro-feedback tactile sur boutons (Emil Kowalski / Rauno craft) */
+  button:not(:disabled),
+  .btn:not([aria-disabled="true"]) {
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+
+  button:not(:disabled):active,
+  .btn:not([aria-disabled="true"]):active {
+    transform: scale(0.97);
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* Champ honeypot anti-spam accessible uniquement aux bots */
+  .hp-field {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Rendu différé natif pour sections lourdes sous le fold (gain INP/LCP) */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 560px;
+  }
+
+  /* Conteneur tableau défilant propre sur téléphone (0 scroll horizontal sur body) */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Barre d'action téléphone collante (Thumb Zone + encoche iOS/Android) */
+  .mobile-sticky-bar {
+    display: none;
+  }
+}
+
+/* Garanties Téléphone (320px–767px) : 0 zoom forcé iOS Safari, cibles tactiles >= 44px, barre pouce */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+
+  .mobile-sticky-bar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 60;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    background: var(--color-surface, var(--color-bg));
+    border-top: 1px solid var(--color-border);
+  }
+
+  body.has-mobile-bar {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (pointer: coarse) {
+  button,
+  .btn,
+  summary,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Transitions multi-pages natives 0 Ko JS (progressif sur navigateurs compatibles) */
+@view-transition {
+  navigation: auto;
+}
+
+/* Respect strict de la préférence système de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Indexation temps réel pour citations moteurs IA (ChatGPT Search, Perplexity, Claude)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# Crawlers d'entraînement brut des modèles (mode: block)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://suuuucdcz.github.io/ophe-b-galerie/sitemap.xml

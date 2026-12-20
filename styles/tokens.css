@@ -1,0 +1,94 @@
+/* ==========================================================================
+   No-AI-Slop Studio — Design Tokens (OKLCH + WCAG 2.2 AA vérifiés)
+   Brand: #EB6FA3 | Accent: auto | Mood: warm | Mode: light
+   ========================================================================== */
+
+:root {
+  --hue-neutral: 355.7;
+  --color-bg: oklch(98.45% 0.0026 355.7); /* #FAFAF8 */
+  --color-surface: oklch(94.65% 0.0050 355.7); /* #F0ECED */
+  --color-surface-elevated: oklch(99.50% 0.0027 355.7); /* #FFFDFD */
+  --color-ink: oklch(20.01% 0.0062 337.9); /* #181517 */
+  --color-ink-muted: oklch(42.00% 0.0044 355.7); /* #4F4C4D */
+  --color-border: oklch(86.45% 0.0052 355.7); /* #D5D1D2 */
+  --color-border-strong: oklch(64.45% 0.0056 355.7); /* #908C8D */
+  --color-brand: oklch(70.28% 0.1622 355.7); /* #EB6FA3 */
+  --color-brand-hover: oklch(64.28% 0.1622 355.7); /* #D65C91 */
+  --color-brand-ink: oklch(16.00% 0.0140 355.7); /* #120B0D */
+  --color-brand-text: oklch(56.78% 0.1622 355.7); /* #BC457A */
+  --color-accent: oklch(56.00% 0.1622 30.7); /* #C14534 */
+  --color-accent-ink: oklch(98.00% 0.0060 30.7); /* #FCF7F6 */
+  --color-accent-text: oklch(56.00% 0.1622 30.7); /* #C14534 */
+  --color-band-bg: oklch(21.00% 0.0869 355.7); /* #33001A */
+  --color-band-ink: oklch(98.00% 0.0060 355.7); /* #FCF7F8 */
+  --color-focus: oklch(56.78% 0.1622 355.7); /* #BC457A */
+  --color-tone-tangerine: oklch(66.81% 0.1809 39.3); /* #ED6432 */
+  --color-tone-tangerine-ink: oklch(16.00% 0.0140 39.3); /* #130B09 */
+  --color-tone-tangerine-text: oklch(56.31% 0.1794 39.3); /* #C74200 */
+  --color-tone-sauge: oklch(49.60% 0.0564 146.3); /* #4D6B4F */
+  --color-tone-sauge-ink: oklch(98.00% 0.0060 146.3); /* #F6FAF6 */
+  --color-tone-sauge-text: oklch(49.60% 0.0564 146.3); /* #4D6B4F */
+  --color-tone-soleil: oklch(85.34% 0.1480 90.3); /* #F4CA4B */
+  --color-tone-soleil-ink: oklch(16.00% 0.0140 90.3); /* #100D07 */
+  --color-tone-soleil-text: oklch(53.84% 0.1101 90.3); /* #876A00 */
+  --color-success: oklch(52.00% 0.1400 150.0); /* #0A7E3A */
+  --color-warning: oklch(52.00% 0.1115 72.0); /* #905C00 */
+  --color-danger: oklch(52.00% 0.1400 26.0); /* #AB413C */
+  --color-info: oklch(52.00% 0.1235 242.0); /* #006FA9 */
+
+  /* Profondeur studio : filet translucide, halo atmosphérique & ombres multicouches (calibrés clair/sombre) */
+  --color-hairline: oklch(20% 0.01 355.7 / 0.09);
+  --glow-ambient: radial-gradient(ellipse 75% 55% at 50% 0%, oklch(64% 0.09 355.7 / 0.13), transparent 72%);
+  --shadow-sm: inset 0 1px 0 oklch(100% 0 0 / 0.55), 0 1px 2px oklch(18% 0.01 355.7 / 0.06);
+  --shadow-md: inset 0 1px 0 oklch(100% 0 0 / 0.6), 0 2px 4px oklch(18% 0.01 355.7 / 0.05), 0 12px 28px -8px oklch(18% 0.01 355.7 / 0.11);
+  --shadow-lg: inset 0 1px 0 oklch(100% 0 0 / 0.65), 0 4px 8px oklch(18% 0.01 355.7 / 0.05), 0 24px 56px -14px oklch(18% 0.01 355.7 / 0.16);
+  --shadow-btn: inset 0 1px 0 oklch(100% 0 0 / 0.24), 0 1px 2px oklch(18% 0.01 355.7 / 0.12), 0 8px 18px -6px oklch(18% 0.02 355.7 / 0.22);
+
+  /* Typographie sourcée en temps réel (zéro police préréglée) */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Grammaire visuelle & chorégraphie distillées en temps réel depuis https://wallofart.com/ */
+  --text-h1-live: clamp(2.75rem, 4.5vw + 0.8rem, 4.75rem);
+  --text-h2-live: clamp(1.96rem, 2.4vw + 0.65rem, 2.88rem);
+  --weight-display: 800;
+  --tracking-display: -0.029em;
+  --leading-display: 0.97;
+  --radius-media-live: 0px;
+  --nav-height-live: 68px;
+  --ease-live: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast-live: 209ms;
+  --dur-base-live: 360ms;
+  --dur-reveal-live: 720ms;
+
+  /* Échelle fluide */
+  --text-display: clamp(2.4rem, 4.6vw + 1rem, 4.5rem);
+  --text-h2: clamp(1.8rem, 2.8vw + 0.75rem, 2.9rem);
+  --text-h3: clamp(1.25rem, 1.4vw + 0.5rem, 1.65rem);
+  --text-body: clamp(1rem, 0.25vw + 0.95rem, 1.125rem);
+  --text-sm: 0.875rem;
+
+  /* Espacements (base 4px non-linéaire) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-9: 6rem;     /* 96px */
+  --space-10: 8rem;    /* 128px */
+
+  /* Silhouettes & Formes (sharp — alignées sur l'ADN du logo) */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 9999px;
+  --radius-arch: 999px 999px 16px 16px;
+  --container-max: 1380px;
+  --header-height: 4.75rem;
+}
+

@@ -1,0 +1,10 @@
+# Sources locales et fichiers d'atelier (non publiés sur GitHub Pages)
+image_insta/
+.no-ai-slop/
+DESIGN.md
+design-tokens.json
+
+# Système & éditeur
+.DS_Store
+Thumbs.db
+*.tmp
