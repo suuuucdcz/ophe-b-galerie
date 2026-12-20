@@ -51,7 +51,7 @@
     toast._t = setTimeout(() => el.classList.remove('show'), 2500);
   }
 
-  /* 1. Header pleine largeur + menu mobile */
+  /* 1. Barre pleine largeur & menu mobile */
   function initNav() {
     const header = $('#siteHeader');
     const burger = $('#mobileMenuBtn');
@@ -64,7 +64,6 @@
     function setMenu(open) {
       header.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
       mobileNav.setAttribute('aria-hidden', String(!open));
     }
 
@@ -87,11 +86,10 @@
     });
   }
 
-  /* 2. Hero galerie avec crossfade doux et légende synchronisée */
+  /* 2. Hero crossfade doux */
   function initHero() {
     const media = $('#heroMedia');
     const dots = $('#heroDots');
-    const caption = $('#heroCaption');
 
     media.innerHTML = D.heroSlides.map((s, i) => `
       <img src="${s.image}" alt="${s.alt}" class="hero-slide ${i === 0 ? 'is-active' : ''}" />
@@ -104,10 +102,8 @@
     let timer;
     function setSlide(idx) {
       state.slide = (idx + D.heroSlides.length) % D.heroSlides.length;
-      const current = D.heroSlides[state.slide];
       $$('.hero-slide', media).forEach((img, i) => img.classList.toggle('is-active', i === state.slide));
       $$('.hero-dot', dots).forEach((dot, i) => dot.classList.toggle('is-active', i === state.slide));
-      if (caption && current) caption.textContent = current.caption || current.label;
       clearInterval(timer);
       timer = setInterval(() => setSlide(state.slide + 1), 6200);
     }
@@ -120,7 +116,7 @@
     timer = setInterval(() => setSlide(state.slide + 1), 6200);
   }
 
-  /* 3. Apparition douce sans jamais laisser une carte invisible */
+  /* 3. Apparition douce */
   let io;
   function revealVisible() {
     const nodes = $$('.art-card:not(.is-in), .reveal:not(.is-in)');
@@ -167,28 +163,30 @@
 
   function renderGallery() {
     const grid = $('#galleryGrid');
+    const section = $('.gallery-section');
     const items = state.filter === 'all'
       ? D.artworks
       : D.artworks.filter((a) => a.category === state.filter);
 
     grid.innerHTML = items.map((art) => `
-      <button type="button" class="art-card" data-art="${art.id}" style="--art-accent: ${art.accent || '#EB6FA3'}">
+      <button type="button" class="art-card" data-art="${art.id}" data-aura="${art.aura}">
         <div class="art-card__plate">
-          <span class="art-card__badge">N° ${art.num}</span>
-          <span class="art-card__pigment" aria-hidden="true"></span>
           <img src="${art.image}" alt="${art.title}" loading="lazy" />
         </div>
         <div class="art-card__meta">
-          <div class="art-card__titles">
-            <span class="art-card__title">${art.title}</span>
-            <span class="art-card__cat">${art.categoryLabel || ''}</span>
-          </div>
+          <span class="art-card__title">${art.title}</span>
           <span class="art-card__price">${art.isCustom ? 'Dès ' : ''}${eur(art.prices.a4)}</span>
         </div>
       </button>
     `).join('');
 
     $$('.art-card', grid).forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        section.style.backgroundColor = card.dataset.aura;
+      });
+      card.addEventListener('mouseleave', () => {
+        section.style.backgroundColor = '';
+      });
       card.addEventListener('click', () => openArtwork(card.dataset.art));
     });
 
@@ -212,7 +210,6 @@
     const fmt = getFmt(state.format);
     const total = priceOf(art, state.format, state.frame);
 
-    $('#modalNum').textContent = `N° ${art.num} · ${art.categoryLabel || ''}`;
     $('#modalImg').src = art.image;
     $('#modalImg').alt = art.title;
     $('#modalTitle').textContent = art.title;
@@ -242,8 +239,8 @@
     }));
 
     $('#addToCartBtn').textContent = art.isCustom
-      ? `Commander sur mesure — Dès ${eur(total)}`
-      : `Ajouter au panier — ${eur(total)}`;
+      ? `Commander — Dès ${eur(total)}`
+      : `Ajouter — ${eur(total)}`;
   }
 
   /* 6. Panier */
@@ -374,7 +371,6 @@
     $('#addToCartBtn').addEventListener('click', addToCart);
     $('#cartTrigger').addEventListener('click', () => openLayer('cartDrawer'));
     $('#openCommissionBtn').addEventListener('click', openForm);
-    $('#heroCommissionBtn').addEventListener('click', openForm);
 
     $('#checkoutBtn').addEventListener('click', () => {
       let total = 0;

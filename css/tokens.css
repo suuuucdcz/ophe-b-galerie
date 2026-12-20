@@ -1,46 +1,41 @@
 :root {
-  /* Surfaces galerie d'art & papier coton */
-  --bg: #FAF7F2;
-  --bg-soft: #F2ECE3;
+  /* Surfaces chaudes papier coton & blanc galerie */
+  --bg: #FAF5EE;
+  --bg-soft: #F2EAE0;
   --white: #FFFFFF;
-  --card: #FFFFFF;
-  --header-bg: rgba(255, 255, 255, 0.96);
+  --header-bg: rgba(250, 245, 238, 0.94);
 
-  /* Encres (inspirées du trait noir d'Ophé.B) */
-  --ink: #1D1719;
-  --ink-soft: #4F4649;
-  --ink-muted: #7C7074;
-  --line: rgba(29, 23, 25, 0.11);
-  --line-strong: rgba(29, 23, 25, 0.22);
+  /* Encres douces (cacao chaud) */
+  --ink: #231C1E;
+  --ink-soft: #594E52;
+  --ink-muted: #8C7F84;
+  --line: rgba(35, 28, 30, 0.08);
+  --line-strong: rgba(35, 28, 30, 0.15);
 
-  /* Palette pigments extraite des œuvres d'Ophé.B */
+  /* Palette organique Ophé.B */
   --rose: #EB6FA3;
-  --rose-deep: #D34F88;
-  --rose-soft: #FDF0F6;
-  --solar: #F06438;
-  --sun: #F4D046;
-  --leaf: #2E6D49;
+  --rose-deep: #D35189;
+  --rose-soft: #FCEEF4;
 
-  /* Ombres galerie subtiles */
-  --shadow-print: 0 12px 26px -10px rgba(29, 23, 25, 0.22), 0 2px 6px rgba(29, 23, 25, 0.08);
-  --shadow-print-hover: 0 22px 38px -12px rgba(29, 23, 25, 0.28), 0 4px 10px rgba(29, 23, 25, 0.1);
-  --shadow-modal: 0 36px 80px -18px rgba(29, 23, 25, 0.3);
+  /* Ombres organiques très légères */
+  --shadow-plate: 0 12px 34px -20px rgba(35, 28, 30, 0.14);
+  --shadow-plate-hover: 0 24px 48px -22px rgba(35, 28, 30, 0.2);
+  --shadow-print: 0 10px 22px -8px rgba(35, 28, 30, 0.18), 0 2px 6px rgba(35, 28, 30, 0.06);
+  --shadow-modal: 0 36px 84px -20px rgba(35, 28, 30, 0.26);
 
-  /* Typographies : éditorial galerie + caractère pop rond */
-  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-logo: 'Fraunces', Georgia, serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Polices organiques fidèles à l'univers d'Ophé.B */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Géométrie galerie (arêtes nettes & cadres précis) */
-  --r-none: 0px;
-  --r-xs: 2px;
-  --r-sm: 6px;
+  /* Arrondis doux & organiques */
+  --r-sm: 14px;
+  --r-md: 22px;
   --r-pill: 999px;
 
-  /* Rythme & dimensions */
-  --nav-h: 68px;
-  --max-w: 1360px;
-  --gutter: clamp(1rem, 3.6vw, 3.5rem);
+  /* Rythme */
+  --nav-h: 66px;
+  --max-w: 1320px;
+  --gutter: clamp(1rem, 3.8vw, 3.6rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }

@@ -10,22 +10,19 @@ window.OPHE_DATA = {
       id: 'summer-2026',
       image: 'assets/hero-summer.jpg',
       alt: 'Affiche Summer 2026 encadrée dans un salon lumineux',
-      label: 'Summer 2026',
-      caption: 'N° 01 — Summer 2026'
+      label: 'Summer 2026'
     },
     {
       id: 'homard-toilettes',
       image: 'assets/hero-homard.jpg',
       alt: 'Illustration Homard sur ses toilettes encadrée sur mur crème',
-      label: 'Homard sur ses toilettes',
-      caption: 'N° 02 — Homard sur ses toilettes'
+      label: 'Homard sur ses toilettes'
     },
     {
       id: 'coin-coin-queen',
       image: 'assets/hero-queen.jpg',
       alt: 'Affiche Coin Coin Queen sur mur courbé ensoleillé',
-      label: 'Coin Coin Queen',
-      caption: 'N° 04 — Coin Coin Queen'
+      label: 'Coin Coin Queen'
     }
   ],
 
@@ -52,81 +49,63 @@ window.OPHE_DATA = {
   artworks: [
     {
       id: 'summer-2026',
-      num: '01',
       title: 'Summer 2026',
       category: 'pop',
-      categoryLabel: 'Pop solaire',
       image: 'assets/artworks/summer-2026.jpg',
-      accent: '#F06438',
-      aura: '#FDF3EE',
+      aura: '#FCF1EC',
       quote: 'Duo rose poudré & orange solaire.',
-      spec: 'Papier coton mat 300 g · Tirage signé',
+      spec: 'Papier coton mat 300 g · Signée',
       prices: { a4: 28, a3: 42, '50x70': 68 }
     },
     {
       id: 'homard-toilettes',
-      num: '02',
       title: 'Homard sur ses toilettes',
       category: 'pop',
-      categoryLabel: 'Illustration pop',
       image: 'assets/artworks/homard-toilettes.jpg',
-      accent: '#E95B3D',
-      aura: '#FCF1EC',
+      aura: '#FBEEE8',
       quote: '« Juste un homard qui te souhaite une belle journée. »',
-      spec: 'Papier coton mat 300 g · Tirage signé',
+      spec: 'Papier coton mat 300 g · Signée',
       prices: { a4: 28, a3: 42, '50x70': 68 }
     },
     {
       id: 'coeur-artichaut',
-      num: '03',
       title: 'Cœur d’Artichaut',
       category: 'nature',
-      categoryLabel: 'Botanique',
       image: 'assets/artworks/coeur-artichaut.jpg',
-      accent: '#2E6D49',
-      aura: '#F1F5EE',
+      aura: '#EFF3EB',
       quote: '« Feuille après feuille, la nature révèle son plus beau secret. »',
-      spec: 'Papier vergé naturel 290 g · Tirage signé',
+      spec: 'Papier vergé naturel 290 g · Signée',
       prices: { a4: 30, a3: 45, '50x70': 72 }
     },
     {
       id: 'coin-coin-queen',
-      num: '04',
       title: 'Coin Coin Queen',
       category: 'pop',
-      categoryLabel: 'Pop signature',
       image: 'assets/artworks/coin-coin-queen.jpg',
-      accent: '#EB6FA3',
-      aura: '#FDF0F6',
+      aura: '#FDEFF5',
       quote: 'Couronne, lunettes cœur et rose signature.',
-      spec: 'Papier coton mat 300 g · Tirage signé',
+      spec: 'Papier coton mat 300 g · Signée',
       prices: { a4: 28, a3: 42, '50x70': 68 }
     },
     {
       id: 'fete-la-musique',
-      num: '05',
       title: 'Fête la Musique',
       category: 'pop',
-      categoryLabel: 'Pop rétro',
       image: 'assets/artworks/fete-la-musique.jpg',
-      accent: '#E3B92B',
-      aura: '#FCF8E6',
+      aura: '#FCF6E2',
       quote: '« Que la musique fasse vibrer vos cœurs ! »',
-      spec: 'Papier coton mat 300 g · Tirage signé',
+      spec: 'Papier coton mat 300 g · Signée',
       prices: { a4: 28, a3: 42, '50x70': 68 }
     },
     {
       id: 'leandre-naissance',
-      num: '06',
       title: 'Léandre',
       category: 'custom',
-      categoryLabel: 'Sur mesure',
       isCustom: true,
       image: 'assets/artworks/leandre-naissance.jpg',
-      accent: '#98A852',
-      aura: '#F4F6EA',
+      aura: '#F2F4E8',
       quote: 'Affiche de naissance imaginée sur mesure.',
-      spec: 'Création unique · Prénom, date & univers au choix',
+      spec: 'Création unique · Prénom & date',
       prices: { a4: 65, a3: 85, '50x70': 115 }
     }
   ]
