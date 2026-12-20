@@ -14,6 +14,8 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const eur = (n) => `${n}\u00A0€`;
+  const priceLabel = () => C.priceLabel || 'Prix à définir';
+  const shortPriceLabel = () => C.shortPriceLabel || 'À définir';
 
   /* Validation stricte du préfixe relatif ('' ou '../' uniquement) */
   function getBase() {
@@ -31,9 +33,11 @@
   const hasFrm = (id) => C.frames.some((f) => f.id === id);
 
   function priceOf(art, fmtId, frmId) {
-    const base = (art.prices && art.prices[fmtId]) || getFmt(fmtId).price;
-    const add = getFrm(frmId).add ? getFmt(fmtId).frameAdd : 0;
-    return base + add;
+    const fmt = getFmt(fmtId);
+    const base = art.prices && typeof art.prices[fmtId] === 'number' ? art.prices[fmtId] : fmt.price;
+    if (typeof base !== 'number') return null;
+    if (!getFrm(frmId).add) return base;
+    return typeof fmt.frameAdd === 'number' ? base + fmt.frameAdd : null;
   }
 
   /* Nettoyage strict des entrées texte (suppression des caractères de contrôle) */
@@ -338,7 +342,13 @@
       const frm = getFrm(selectedFrm);
       const total = priceOf(art, selectedFmt, selectedFrm);
 
-      if (livePrice) livePrice.textContent = art.isCustom ? `Dès ${eur(total)}` : eur(total);
+      if (livePrice) {
+        if (total === null) {
+          livePrice.textContent = art.isCustom ? 'Sur devis' : priceLabel();
+        } else {
+          livePrice.textContent = art.isCustom ? `Dès ${eur(total)}` : eur(total);
+        }
+      }
       if (dimsHint) dimsHint.textContent = fmt.dims;
       if (frameHint) frameHint.textContent = frm.full;
 
@@ -360,14 +370,17 @@
         btn.setAttribute('aria-pressed', String(active));
         const addEl = $('.frame-swatch__add', btn);
         if (addEl) {
-          addEl.textContent = id === 'none' ? 'Inclus' : `+${eur(fmt.frameAdd)}`;
+          if (id === 'none') addEl.textContent = 'Inclus';
+          else addEl.textContent = typeof fmt.frameAdd === 'number' ? `+${eur(fmt.frameAdd)}` : 'Option';
         }
       });
 
       if (buyBtn) {
-        buyBtn.textContent = art.isCustom
-          ? `Demander ce sur-mesure · Dès ${eur(total)}`
-          : `Ajouter au panier · ${eur(total)}`;
+        if (art.isCustom) {
+          buyBtn.textContent = total === null ? 'Demander ce sur-mesure' : `Demander ce sur-mesure · Dès ${eur(total)}`;
+        } else {
+          buyBtn.textContent = total === null ? 'Ajouter au panier' : `Ajouter au panier · ${eur(total)}`;
+        }
       }
     }
 
@@ -596,6 +609,7 @@
     if (meter) meter.classList.remove('is-hidden');
 
     let subtotal = 0;
+    let allPriced = true;
     const fragment = document.createDocumentFragment();
 
     cart.forEach((item) => {
@@ -604,8 +618,9 @@
       const fmt = getFmt(item.format);
       const frm = getFrm(item.frame);
       const unit = priceOf(art, item.format, item.frame);
-      const lineTotal = unit * item.qty;
-      subtotal += lineTotal;
+      const lineTotal = typeof unit === 'number' ? unit * item.qty : null;
+      if (lineTotal === null) allPriced = false;
+      else subtotal += lineTotal;
 
       const minusBtn = el('button', { type: 'button', 'aria-label': `Retirer un exemplaire de ${art.title}`, text: '−' });
       const plusBtn = el('button', { type: 'button', 'aria-label': `Ajouter un exemplaire de ${art.title}`, text: '+' });
@@ -631,7 +646,7 @@
           ])
         ]),
         el('div', { class: 'cart-row__end' }, [
-          el('span', { text: eur(lineTotal) }),
+          el('span', { text: lineTotal === null ? shortPriceLabel() : eur(lineTotal) }),
           delBtn
         ])
       ]);
@@ -640,25 +655,43 @@
 
     body.replaceChildren(fragment);
 
-    const isFree = subtotal >= C.freeShippingThreshold;
-    const remaining = Math.max(0, C.freeShippingThreshold - subtotal);
-    const shipping = isFree ? 0 : C.shippingFee;
-    const pct = Math.min(100, Math.round((subtotal / C.freeShippingThreshold) * 100));
+    const hasShippingRules = allPriced && typeof C.freeShippingThreshold === 'number' && typeof C.shippingFee === 'number';
+    const meterTrack = meter ? $('.shipping-meter__track', meter) : null;
 
     if (meter && meterText && meterFill) {
-      meter.classList.toggle('is-free', isFree);
-      meterText.textContent = isFree
-        ? 'Livraison offerte sur votre commande.'
-        : `Plus que ${eur(remaining)} pour la livraison offerte (dès ${eur(C.freeShippingThreshold)}).`;
-      meterFill.style.width = `${pct}%`;
+      if (hasShippingRules) {
+        const isFree = subtotal >= C.freeShippingThreshold;
+        const remaining = Math.max(0, C.freeShippingThreshold - subtotal);
+        const pct = Math.min(100, Math.round((subtotal / C.freeShippingThreshold) * 100));
+        meter.classList.toggle('is-free', isFree);
+        meterText.textContent = isFree
+          ? 'Livraison offerte sur votre commande.'
+          : `Plus que ${eur(remaining)} pour la livraison offerte (dès ${eur(C.freeShippingThreshold)}).`;
+        meterFill.style.width = `${pct}%`;
+        if (meterTrack) meterTrack.classList.remove('is-hidden');
+      } else {
+        meter.classList.remove('is-free');
+        meterText.textContent = 'Tarifs à définir avec l’artiste.';
+        if (meterTrack) meterTrack.classList.add('is-hidden');
+      }
     }
 
     const subEl = $('#cartSubtotal');
     const shipEl = $('#cartShipping');
     const totEl = $('#cartTotal');
-    if (subEl) subEl.textContent = eur(subtotal);
-    if (shipEl) shipEl.textContent = isFree ? 'Offerte' : eur(shipping);
-    if (totEl) totEl.textContent = eur(subtotal + shipping);
+    const countRowEl = $('#cartItemCount');
+    if (countRowEl) countRowEl.textContent = `${totalCount} ${totalCount > 1 ? 'tirages' : 'tirage'}`;
+    if (hasShippingRules) {
+      const isFree = subtotal >= C.freeShippingThreshold;
+      const shipping = isFree ? 0 : C.shippingFee;
+      if (subEl) subEl.textContent = eur(subtotal);
+      if (shipEl) shipEl.textContent = isFree ? 'Offerte' : eur(shipping);
+      if (totEl) totEl.textContent = eur(subtotal + shipping);
+    } else {
+      if (subEl) subEl.textContent = shortPriceLabel();
+      if (shipEl) shipEl.textContent = shortPriceLabel();
+      if (totEl) totEl.textContent = shortPriceLabel();
+    }
   }
 
   function updateQty(key, delta) {
@@ -701,30 +734,46 @@
       checkoutBtn.addEventListener('click', () => {
         if (!cart.length) return;
         let subtotal = 0;
+        let allPriced = true;
         const lines = cart.map((item) => {
           const art = getArt(item.id);
           const fmt = getFmt(item.format);
           const frm = getFrm(item.frame);
           const unit = priceOf(art, item.format, item.frame);
+          if (typeof unit !== 'number') {
+            allPriced = false;
+            return `• ${item.qty}× ${art.title} · ${fmt.label} (${frm.full})`;
+          }
           subtotal += unit * item.qty;
           return `• ${item.qty}× ${art.title} · ${fmt.label} (${frm.full}) : ${eur(unit * item.qty)}`;
         });
-        const isFree = subtotal >= C.freeShippingThreshold;
-        const shipping = isFree ? 0 : C.shippingFee;
-        const msg = [
+
+        const hasShippingRules = allPriced && typeof C.freeShippingThreshold === 'number' && typeof C.shippingFee === 'number';
+        const msgLines = [
           'Bonjour Ophé.B,',
           '',
-          'Je souhaite commander les tirages suivants :',
+          hasShippingRules
+            ? 'Je souhaite commander les tirages suivants :'
+            : 'Je suis intéressé·e par les tirages suivants :',
           ...lines,
-          '',
-          `Sous-total : ${eur(subtotal)}`,
-          `Livraison : ${isFree ? 'Offerte' : eur(shipping)}`,
-          `Total estimé : ${eur(subtotal + shipping)}`,
-          '',
-          'Merci !'
-        ].join('\n');
+          ''
+        ];
+
+        if (hasShippingRules) {
+          const isFree = subtotal >= C.freeShippingThreshold;
+          const shipping = isFree ? 0 : C.shippingFee;
+          msgLines.push(
+            `Sous-total : ${eur(subtotal)}`,
+            `Livraison : ${isFree ? 'Offerte' : eur(shipping)}`,
+            `Total estimé : ${eur(subtotal + shipping)}`
+          );
+        } else {
+          msgLines.push('Tarif et frais de livraison à confirmer ensemble.');
+        }
+        msgLines.push('', 'Merci !');
+
         closeLayer('cartLayer');
-        openOrderRecap(msg, 'Commande d’affiches · Ophé.B');
+        openOrderRecap(msgLines.join('\n'), 'Demande de tirages · Ophé.B');
       });
     }
 

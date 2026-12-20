@@ -11,7 +11,7 @@ Site galerie multi-pages statique conçu sur mesure pour **Ophé.B** (`@ophe__b`
 - `atelier.html` : présentation de l’atelier, logo officiel, coordonnées avec icônes directes et réalisations d’identité visuelle (*Quai d’Astrée*, *Juliette*).
 - `mentions-legales.html` et `politique-confidentialite.html` : informations légales (LCEN / RGPD).
 - `styles/tokens.css`, `styles/base-floor.css`, `styles/gallery.css` : palette OKLCH WCAG 2.2 AA, typographies *Bricolage Grotesque* et *DM Sans* (Bunny Fonts), transitions natives entre pages.
-- `js/catalog.js` et `js/site.js` : catalogue figé (`Object.freeze`), panier local validé avec jauge livraison offerte dès 65 €, simulateur d’encadrement et récapitulatif de commande sans `innerHTML`.
+- `js/catalog.js` et `js/site.js` : catalogue figé (`Object.freeze`) prêt à recevoir la grille tarifaire définitive de l’artiste, panier local validé, simulateur d’encadrement et récapitulatif de demande sans `innerHTML`.
 - `_headers`, `.well-known/security.txt`, `robots.txt`, `sitemap.xml`, `llms.txt` : durcissement CSP/en-têtes et indexation propre.
 
 ## Modifier les prix, les œuvres ou l’e-mail

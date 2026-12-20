@@ -9,19 +9,23 @@
     return Object.freeze(obj);
   }
 
+  /* Tarifs volontairement laissés à null en attente de validation par l'artiste.
+     Renseignez des montants numériques (en €) dès que la grille tarifaire est fixée. */
   const CATALOG = {
     brand: 'Ophé.B',
     instagram: 'https://www.instagram.com/ophe__b/',
     handle: '@ophe__b',
     email: 'bonjour@opheb-atelier.fr',
     location: 'Loire (42), France',
-    freeShippingThreshold: 65,
-    shippingFee: 6,
+    priceLabel: 'Prix à définir',
+    shortPriceLabel: 'À définir',
+    freeShippingThreshold: null,
+    shippingFee: null,
 
     formats: [
-      { id: 'a4', label: 'A4', dims: '21 × 29,7 cm', price: 28, frameAdd: 22 },
-      { id: 'a3', label: 'A3', dims: '29,7 × 42 cm', price: 42, frameAdd: 32 },
-      { id: '50x70', label: '50 × 70', dims: '50 × 70 cm', price: 68, frameAdd: 48 }
+      { id: 'a4', label: 'A4', dims: '21 × 29,7 cm', price: null, frameAdd: null },
+      { id: 'a3', label: 'A3', dims: '29,7 × 42 cm', price: null, frameAdd: null },
+      { id: '50x70', label: '50 × 70', dims: '50 × 70 cm', price: null, frameAdd: null }
     ],
 
     frames: [
@@ -40,7 +44,7 @@
         image: 'assets/artworks/summer-2026.jpg',
         w: 736,
         h: 1058,
-        prices: { a4: 28, a3: 42, '50x70': 68 }
+        prices: null
       },
       {
         id: 'homard-toilettes',
@@ -50,7 +54,7 @@
         image: 'assets/artworks/homard-toilettes.jpg',
         w: 923,
         h: 1153,
-        prices: { a4: 28, a3: 42, '50x70': 68 }
+        prices: null
       },
       {
         id: 'coin-coin-queen',
@@ -60,7 +64,7 @@
         image: 'assets/artworks/coin-coin-queen.jpg',
         w: 923,
         h: 1154,
-        prices: { a4: 28, a3: 42, '50x70': 68 }
+        prices: null
       },
       {
         id: 'halloween',
@@ -70,7 +74,7 @@
         image: 'assets/artworks/halloween.jpg',
         w: 960,
         h: 1280,
-        prices: { a4: 28, a3: 42, '50x70': 68 }
+        prices: null
       },
       {
         id: 'fete-la-musique',
@@ -80,7 +84,7 @@
         image: 'assets/artworks/fete-la-musique.jpg',
         w: 898,
         h: 1272,
-        prices: { a4: 28, a3: 42, '50x70': 68 }
+        prices: null
       },
       {
         id: 'fete-musique-vinyle',
@@ -90,7 +94,7 @@
         image: 'assets/artworks/fete-musique-vinyle.jpg',
         w: 1027,
         h: 1280,
-        prices: { a4: 28, a3: 42, '50x70': 68 }
+        prices: null
       },
       {
         id: 'boobs-gang',
@@ -100,7 +104,7 @@
         image: 'assets/artworks/boobs-gang.jpg',
         w: 960,
         h: 1280,
-        prices: { a4: 28, a3: 42, '50x70': 68 }
+        prices: null
       },
       {
         id: 'coeur-artichaut',
@@ -110,7 +114,7 @@
         image: 'assets/artworks/coeur-artichaut.jpg',
         w: 756,
         h: 1024,
-        prices: { a4: 30, a3: 45, '50x70': 72 }
+        prices: null
       },
       {
         id: 'leandre-naissance',
@@ -121,7 +125,7 @@
         image: 'assets/artworks/leandre-naissance.jpg',
         w: 656,
         h: 916,
-        prices: { a4: 65, a3: 85, '50x70': 115 }
+        prices: null
       }
     ]
   };
