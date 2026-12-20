@@ -1,0 +1,43 @@
+:root {
+  /* Surfaces douces & chaleureuses */
+  --bg: #F9F5F0;
+  --bg-soft: #F1EBE3;
+  --card: #FFFFFF;
+  --glass: rgba(249, 245, 240, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+
+  /* Encres */
+  --ink: #1E191B;
+  --ink-soft: #544B4E;
+  --ink-muted: #84787C;
+  --line: rgba(30, 25, 27, 0.08);
+  --line-strong: rgba(30, 25, 27, 0.16);
+
+  /* Rose signature Ophé.B (#EB6FA3) */
+  --rose: #EB6FA3;
+  --rose-deep: #D3508A;
+  --rose-soft: #FBEBF2;
+
+  /* Ombres organiques très douces */
+  --shadow-soft: 0 20px 55px -24px rgba(30, 25, 27, 0.16);
+  --shadow-hover: 0 32px 72px -22px rgba(30, 25, 27, 0.24);
+  --shadow-pill: 0 10px 30px -10px rgba(30, 25, 27, 0.14);
+  --shadow-modal: 0 40px 100px -20px rgba(30, 25, 27, 0.28);
+
+  /* Typographies rondes, contemporaines & artistiques */
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-logo: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Arrondis généreux */
+  --r-sm: 14px;
+  --r-md: 24px;
+  --r-lg: 32px;
+  --r-pill: 999px;
+
+  /* Rythme & transitions */
+  --max-w: 1380px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
