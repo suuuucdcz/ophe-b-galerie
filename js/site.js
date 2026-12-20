@@ -174,7 +174,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Accueil : Mur illustré plein cadre + Étagère horizontale (Artsper)
+     2. Accueil : Mur illustré plein cadre + Étagère horizontale
      ------------------------------------------------------------------------ */
   function initExpoHero() {
     const stage = $('#expoHeroStage');
@@ -221,8 +221,8 @@
 
     function updateProgress() {
       if (!fill) return;
-      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
-      const ratio = track.scrollLeft / maxScroll;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      const ratio = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
       fill.style.transform = `translateX(${Math.round(ratio * 194)}%)`;
     }
 
@@ -236,7 +236,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Page Galerie : Menu déroulant de styles + Grille
+     3. Page Galerie : Menu déroulant de styles + Grille
      ------------------------------------------------------------------------ */
   function initGalleryPage() {
     const grid = $('#galleryGrid');
@@ -310,7 +310,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Page dédiée pour chaque tableau : Formats, Cadres, Vue salon, Zoom, Achat
+     4. Page dédiée pour chaque tableau : Formats, Cadres, Vue salon, Zoom, Achat
      ------------------------------------------------------------------------ */
   function initArtworkPage() {
     const root = $('#artworkPage');
@@ -443,7 +443,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Page Sur mesure : Pré-remplissage validé + Formulaire sécurisé
+     5. Page Sur mesure : Pré-remplissage validé + Formulaire sécurisé
      ------------------------------------------------------------------------ */
   function initCustomPage() {
     const form = $('#customProjectForm');
@@ -493,7 +493,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Modales, Focus Trap clavier, Panier Global & Récapitulatif
+     6. Modales, Focus Trap clavier, Panier Global & Récapitulatif
      ------------------------------------------------------------------------ */
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   let activeLayerId = null;
@@ -507,7 +507,7 @@
     layer.classList.add('is-open');
     layer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-scroll-locked');
-    const closeBtn = $('[data-close]', layer);
+    const closeBtn = $('button[data-close]', layer);
     if (closeBtn) closeBtn.focus();
   }
 

@@ -1,12 +1,7 @@
 /* ==========================================================================
-   No-AI-Slop Studio — Socle CSS Fondamental (base-floor.css)
-   Inclure APRÈS tokens.css. Applique automatiquement les règles du Hard Floor :
-   - overflow-x: clip (zéro scroll horizontal)
-   - Surfaces navigateur thématisées (::selection, caret, scrollbar)
-   - Focus clavier instantané et accessible (WCAG 2.2 § 2.4.11)
-   - Équilibre typographique (balance, pretty, tabular-nums, measure)
-   - Respect strict de prefers-reduced-motion
-   - Conteneur plafonné pour écrans 1920px+
+   Ophé.B — Socle CSS fondamental (base-floor.css)
+   Inclure après tokens.css : reset, accessibilité clavier WCAG 2.2,
+   typographie équilibrée et respect de prefers-reduced-motion.
    ========================================================================== */
 
 @layer reset, base, components, utilities;
@@ -159,7 +154,7 @@
     margin-top: 0.25rem;
   }
 
-  /* Micro-feedback tactile sur boutons (Emil Kowalski / Rauno craft) */
+  /* Micro-feedback tactile sur boutons */
   button:not(:disabled),
   .btn:not([aria-disabled="true"]) {
     transition:

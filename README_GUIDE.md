@@ -1,18 +1,19 @@
-# Ophé.B · Galerie d’Affiches & Illustrations
+# Ophé.B · Illustratrice & Graphiste
 
-Site galerie multi-pages conçu sur mesure pour **Ophé.B** (`@ophe__b`, Loire 42).
+Site galerie multi-pages statique conçu sur mesure pour **Ophé.B** (`@ophe__b`, Loire 42) et hébergé sur GitHub Pages.
 
 ## Architecture
 
-- `index.html` : accueil exposition (hero diptyque, bande noire interactive *Sélection*, accrochage *Sur mesure* et *Identité*).
-- `galerie.html` : onglet galerie dédié avec filtres par série et bascule **Grille / Index**.
-- `oeuvres/*.html` : **9 pages dédiées** (une vraie page par affiche avec simulateur de format et d’encadrement, vue en situation, zoom plein écran et ajout au panier).
-- `sur-mesure.html` : commandes personnalisées (affiches de naissance et projets uniques).
-- `atelier.html` : présentation de l’atelier, logo officiel, projets d’identité visuelle (*Quai d’Astrée*, *Juliette*) et contact.
+- `index.html` : accueil galerie (mur illustré plein cadre, étagère d’œuvres disponibles, grille d’exposition *En situation & projets* et présentation de l’atelier).
+- `galerie.html` : onglet galerie dédié en grille avec menu déroulant par style (*Tout*, *Pop & Humour*, *Musique & Nature*, *Sur mesure*).
+- `oeuvres/*.html` : **9 pages dédiées** (une fiche par affiche avec choix du format, simulateur d’encadrement *Nu / Chêne / Noyer / Noir*, vue en situation, plein écran et ajout au panier).
+- `sur-mesure.html` : formulaire direct pour toute création sur mesure (identité visuelle, carte de visite, faire-part, affiche ou illustration).
+- `atelier.html` : présentation de l’atelier, logo officiel, coordonnées avec icônes directes et réalisations d’identité visuelle (*Quai d’Astrée*, *Juliette*).
 - `mentions-legales.html` et `politique-confidentialite.html` : informations légales (LCEN / RGPD).
-- `styles/tokens.css`, `styles/base-floor.css`, `styles/gallery.css` : palette OKLCH WCAG 2.2 AA, typographies *Bricolage Grotesque* et *DM Sans* (Bunny Fonts), View Transitions natives.
-- `js/catalog.js` et `js/site.js` : catalogue centralisé, panier persistant avec barre livraison offerte (dès 65 €), simulateur d’encadrement et récapitulatif de commande multi-canaux.
+- `styles/tokens.css`, `styles/base-floor.css`, `styles/gallery.css` : palette OKLCH WCAG 2.2 AA, typographies *Bricolage Grotesque* et *DM Sans* (Bunny Fonts), transitions natives entre pages.
+- `js/catalog.js` et `js/site.js` : catalogue figé (`Object.freeze`), panier local validé avec jauge livraison offerte dès 65 €, simulateur d’encadrement et récapitulatif de commande sans `innerHTML`.
+- `_headers`, `.well-known/security.txt`, `robots.txt`, `sitemap.xml`, `llms.txt` : durcissement CSP/en-têtes et indexation propre.
 
 ## Modifier les prix, les œuvres ou l’e-mail
 
-Mettez à jour `js/catalog.js` et les pages HTML concernées dans `oeuvres/` si vous modifiez un titre ou un tarif.
+Mettez à jour `js/catalog.js` et les pages HTML concernées (notamment `oeuvres/` pour un titre ou un tarif).

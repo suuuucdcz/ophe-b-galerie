@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Ophé.B — Galerie d'Art & Affiches (Perrotin × Artsper × Wall of Art)
-   Tokens : styles/tokens.css (OKLCH WCAG 2.2 AA + motion live)
+   Ophé.B — Galerie d'Art & Boutique d'Affiches
+   Tokens : styles/tokens.css (OKLCH WCAG 2.2 AA)
    ========================================================================== */
 
 :root {
@@ -34,18 +34,6 @@
 
   .is-hidden {
     display: none !important;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
   }
 
   .icon {
@@ -183,7 +171,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     HEADER GALERIE ÉPURÉ (Perrotin 68px desktop / 60px mobile aligné bord à bord)
+     HEADER GALERIE ÉPURÉ (68px desktop / 60px mobile)
      ------------------------------------------------------------------------ */
   .site-header {
     position: sticky;
@@ -368,8 +356,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     ACCUEIL 1 — HERO PLEIN CADRE ILLUSTRÉ (Perrotin × Univers Ophé.B)
-     Fond 100 % illustré + métier uniquement + zéro pavé texte
+     ACCUEIL 1 — HERO PLEIN CADRE ILLUSTRÉ
      ------------------------------------------------------------------------ */
   .expo-hero {
     position: relative;
@@ -500,7 +487,7 @@
     transform: translateX(3px);
   }
 
-  /* Barres fines de progression (Artsper) */
+  /* Barres fines de navigation de l'accrochage */
   .expo-hero__dashes {
     display: flex;
     align-items: center;
@@ -534,7 +521,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     ACCUEIL 2 — ÉTAGÈRE D'ŒUVRES (Artsper : alignement bas, ratio naturel)
+     ACCUEIL 2 — ÉTAGÈRE D'ŒUVRES DISPONIBLES
      ------------------------------------------------------------------------ */
   .shelf-section {
     padding-block: clamp(2rem, 4.5vw, 3.75rem) clamp(3rem, 6vw, 4.75rem);
@@ -686,65 +673,64 @@
   }
 
   /* ------------------------------------------------------------------------
-     ACCUEIL 3 — GRILLE ASYMÉTRIQUE EXPOSITION (Perrotin 3 colonnes pures)
-     Zéro carte grisée, zéro ombre, légende fendue gauche / droite
+     ACCUEIL 3 — GRILLE ASYMÉTRIQUE EXPOSITION (3 colonnes)
      ------------------------------------------------------------------------ */
-  .perrotin-section {
+  .showcase-section {
     padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(3.5rem, 7vw, 5.5rem);
   }
 
-  .perrotin-grid {
+  .showcase-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
     align-items: stretch;
   }
 
-  .perrotin-stack {
+  .showcase-stack {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     justify-content: space-between;
   }
 
-  .perrotin-card {
+  .showcase-card {
     display: flex;
     flex-direction: column;
     text-decoration: none;
     color: var(--color-ink);
   }
 
-  .perrotin-card--tall {
+  .showcase-card--tall {
     height: 100%;
   }
 
-  .perrotin-card__media {
+  .showcase-card__media {
     width: 100%;
     overflow: hidden;
     background-color: var(--color-surface);
   }
 
-  .perrotin-card--tall .perrotin-card__media {
+  .showcase-card--tall .showcase-card__media {
     flex: 1;
     aspect-ratio: 3 / 4.2;
   }
 
-  .perrotin-card--wide .perrotin-card__media {
+  .showcase-card--wide .showcase-card__media {
     aspect-ratio: 16 / 10;
   }
 
-  .perrotin-card__media img {
+  .showcase-card__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform var(--dur-reveal-live) var(--ease-live);
   }
 
-  .perrotin-card:hover .perrotin-card__media img {
+  .showcase-card:hover .showcase-card__media img {
     transform: scale(1.03);
   }
 
-  .perrotin-card__caption {
+  .showcase-card__caption {
     padding-top: 0.75rem;
     display: flex;
     align-items: flex-start;
@@ -752,7 +738,7 @@
     gap: 1rem;
   }
 
-  .perrotin-card__title {
+  .showcase-card__title {
     margin: 0;
     font-family: var(--font-display);
     font-size: clamp(1rem, 1.2vw, 1.18rem);
@@ -763,11 +749,11 @@
     transition: color var(--dur-fast-live) var(--ease-live);
   }
 
-  .perrotin-card:hover .perrotin-card__title {
+  .showcase-card:hover .showcase-card__title {
     color: var(--color-brand-text);
   }
 
-  .perrotin-card__aside {
+  .showcase-card__aside {
     text-align: right;
     font-size: 0.74rem;
     font-weight: 600;
@@ -777,7 +763,7 @@
     flex-shrink: 0;
   }
 
-  .perrotin-card__aside span {
+  .showcase-card__aside span {
     display: block;
     color: var(--color-ink-muted);
     font-weight: 500;
@@ -967,24 +953,9 @@
     border-bottom: 1px solid var(--color-hairline);
   }
 
-  .page-header__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem 2.5rem;
-  }
-
   .page-title {
     font-size: clamp(2rem, 4.8vw, 4rem);
     margin: 0;
-  }
-
-  .page-subtitle {
-    margin: 0.65rem 0 0;
-    font-size: 0.98rem;
-    color: var(--color-ink-muted);
-    max-width: 48ch;
   }
 
   .gallery-main {
@@ -1118,7 +1089,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     PAGE DÉDIÉE POUR CHAQUE TABLEAU (Wall of Art × 197 Historias)
+     PAGE DÉDIÉE POUR CHAQUE ŒUVRE
      ------------------------------------------------------------------------ */
   .artwork-topbar {
     border-bottom: 1px solid var(--color-hairline);
@@ -1649,22 +1620,35 @@
     align-items: start;
   }
 
-  .steps-minimal {
+  .contact-list,
+  .legal-list {
     list-style: none;
     margin: 1.5rem 0 0;
     padding: 0;
     border-top: 1px solid var(--color-hairline);
   }
 
-  .steps-minimal li {
+  .contact-list li,
+  .legal-list li {
     display: grid;
     grid-template-columns: 2.2rem minmax(0, 1fr);
-    align-items: center;
     gap: 0.75rem;
     padding-block: 0.95rem;
     border-bottom: 1px solid var(--color-hairline);
     font-size: 0.92rem;
     color: var(--color-ink-muted);
+  }
+
+  .contact-list li {
+    align-items: center;
+  }
+
+  .legal-list li {
+    align-items: baseline;
+  }
+
+  .legal-list strong {
+    color: var(--color-ink);
   }
 
   .contact-icon-badge {
@@ -1699,10 +1683,6 @@
   .contact-row-sub {
     font-size: 0.84rem;
     color: var(--color-ink-muted);
-  }
-
-  .steps-minimal strong {
-    color: var(--color-ink);
   }
 
   .gallery-form {
@@ -2269,7 +2249,7 @@
       display: flex;
     }
 
-    .perrotin-grid {
+    .showcase-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -2283,7 +2263,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     RESPONSIVE MOBILE (<= 720px) — Discipline Perrotin & Artsper
+     RESPONSIVE MOBILE (<= 720px)
      ------------------------------------------------------------------------ */
   @media (max-width: 720px) {
     :root {
@@ -2382,7 +2362,7 @@
       font-size: 0.8rem;
     }
 
-    /* Étagère Artsper mobile : 2 œuvres complètes + aperçu suivant au swipe */
+    /* Étagère mobile : 2 œuvres complètes + aperçu suivant au swipe */
     .shelf-arrows {
       display: none;
     }
@@ -2413,8 +2393,8 @@
       font-size: 0.86rem;
     }
 
-    /* Grille Perrotin mobile : carrousel horizontal fluide avec peek à droite */
-    .perrotin-grid {
+    /* Grille d'exposition mobile : carrousel horizontal fluide avec aperçu à droite */
+    .showcase-grid {
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
@@ -2423,27 +2403,27 @@
       padding-bottom: 0.5rem;
     }
 
-    .perrotin-grid::-webkit-scrollbar {
+    .showcase-grid::-webkit-scrollbar {
       display: none;
     }
 
-    .perrotin-grid > .perrotin-card,
-    .perrotin-stack {
+    .showcase-grid > .showcase-card,
+    .showcase-stack {
       flex: 0 0 80%;
       scroll-snap-align: start;
     }
 
-    .perrotin-stack {
+    .showcase-stack {
       display: contents;
     }
 
-    .perrotin-stack > .perrotin-card {
+    .showcase-stack > .showcase-card {
       flex: 0 0 80%;
       scroll-snap-align: start;
     }
 
-    .perrotin-card--tall .perrotin-card__media,
-    .perrotin-card--wide .perrotin-card__media {
+    .showcase-card--tall .showcase-card__media,
+    .showcase-card--wide .showcase-card__media {
       flex: none;
       aspect-ratio: 4 / 5;
     }

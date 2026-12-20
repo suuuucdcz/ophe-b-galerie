@@ -1,6 +1,5 @@
 /* ==========================================================================
-   No-AI-Slop Studio — Design Tokens (OKLCH + WCAG 2.2 AA vérifiés)
-   Brand: #EB6FA3 | Accent: auto | Mood: warm | Mode: light
+   Ophé.B — Design Tokens (OKLCH + contrastes WCAG 2.2 AA)
    ========================================================================== */
 
 :root {
@@ -44,12 +43,12 @@
   --shadow-lg: inset 0 1px 0 oklch(100% 0 0 / 0.65), 0 4px 8px oklch(18% 0.01 355.7 / 0.05), 0 24px 56px -14px oklch(18% 0.01 355.7 / 0.16);
   --shadow-btn: inset 0 1px 0 oklch(100% 0 0 / 0.24), 0 1px 2px oklch(18% 0.01 355.7 / 0.12), 0 8px 18px -6px oklch(18% 0.02 355.7 / 0.22);
 
-  /* Typographie sourcée en temps réel (zéro police préréglée) */
+  /* Typographie */
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Grammaire visuelle & chorégraphie distillées en temps réel depuis https://wallofart.com/ */
+  /* Échelle display et cadence d'animation */
   --text-h1-live: clamp(2.75rem, 4.5vw + 0.8rem, 4.75rem);
   --text-h2-live: clamp(1.96rem, 2.4vw + 0.65rem, 2.88rem);
   --weight-display: 800;

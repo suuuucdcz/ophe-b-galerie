@@ -58,9 +58,9 @@
     </div>
     <nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile" aria-hidden="true">
       <div class="mobile-menu__links">
-        <a href="galerie.html" class="mobile-menu__link"><span>Galerie</span></a>
-        <a href="sur-mesure.html" class="mobile-menu__link"><span>Sur mesure</span></a>
-        <a href="atelier.html" class="mobile-menu__link"><span>Atelier</span></a>
+        <a href="galerie.html" class="mobile-menu__link"><span>Galerie</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a>
+        <a href="sur-mesure.html" class="mobile-menu__link"><span>Sur mesure</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a>
+        <a href="atelier.html" class="mobile-menu__link"><span>Atelier</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a>
       </div>
     </nav>
   </header>
@@ -83,7 +83,7 @@
     </section>
 
     <section class="container legal-section">
-      <ol class="steps-minimal">
+      <ol class="legal-list">
         <li><span class="catalog-code">01</span><span><strong>Zéro traceur publicitaire</strong> : ce site n’utilise aucun cookie publicitaire ni outil d’analyse tiers. Les polices sont chargées via Bunny Fonts (sans suivi).</span></li>
         <li><span class="catalog-code">02</span><span><strong>Panier local</strong> : le contenu de votre panier est enregistré uniquement dans votre navigateur (stockage local) pour préserver votre sélection entre les pages.</span></li>
         <li><span class="catalog-code">03</span><span><strong>Demandes de commande</strong> : le formulaire sur mesure prépare un message localement sans l’envoyer à un serveur tiers. Les informations transmises par e-mail ou Instagram servent exclusivement au suivi de votre commande. Contact RGPD : <a href="mailto:bonjour@opheb-atelier.fr" data-client-slot="email">bonjour@opheb-atelier.fr</a>.</span></li>
@@ -115,11 +115,18 @@
     </div>
   </footer>
 
+  <!-- TIROIR PANIER -->
   <aside class="layer layer--drawer" id="cartLayer" role="dialog" aria-modal="true" aria-label="Panier" aria-hidden="true">
     <div class="layer__backdrop" data-close="cartLayer"></div>
     <div class="drawer-panel">
-      <div class="drawer-head"><h2>Panier</h2><button type="button" class="icon-btn" data-close="cartLayer" aria-label="Fermer le panier"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
-      <div class="shipping-meter is-hidden" id="shippingMeter"><p class="shipping-meter__text" id="shippingMeterText"></p><div class="shipping-meter__track"><div class="shipping-meter__fill" id="shippingMeterFill"></div></div></div>
+      <div class="drawer-head">
+        <h2>Panier</h2>
+        <button type="button" class="icon-btn" data-close="cartLayer" aria-label="Fermer le panier"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="shipping-meter is-hidden" id="shippingMeter">
+        <p class="shipping-meter__text" id="shippingMeterText"></p>
+        <div class="shipping-meter__track"><div class="shipping-meter__fill" id="shippingMeterFill"></div></div>
+      </div>
       <div class="drawer-body" id="cartItems"></div>
       <div class="drawer-foot is-hidden" id="cartFoot">
         <div class="drawer-line"><span>Sous-total</span><span id="cartSubtotal">0&nbsp;€</span></div>
@@ -130,10 +137,14 @@
     </div>
   </aside>
 
+  <!-- MODALE RÉCAPITULATIF -->
   <div class="layer layer--modal" id="recapLayer" role="dialog" aria-modal="true" aria-labelledby="recapHeading" aria-hidden="true">
     <div class="layer__backdrop" data-close="recapLayer"></div>
     <div class="modal-box">
-      <div class="modal-head"><h2 class="display-title" id="recapHeading">VOTRE COMMANDE</h2><button type="button" class="icon-btn" data-close="recapLayer" aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+      <div class="modal-head">
+        <h2 class="display-title" id="recapHeading">VOTRE COMMANDE</h2>
+        <button type="button" class="icon-btn" data-close="recapLayer" aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
       <pre class="recap-pre" id="recapPre"></pre>
       <div class="recap-actions">
         <button type="button" class="btn-gallery btn-gallery--wide" id="recapCopyBtn">
