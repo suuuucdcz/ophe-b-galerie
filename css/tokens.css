@@ -1,43 +1,46 @@
 :root {
-  /* Surfaces douces & chaleureuses */
-  --bg: #F9F5F0;
-  --bg-soft: #F1EBE3;
+  /* Surfaces galerie d'art & papier coton */
+  --bg: #FAF7F2;
+  --bg-soft: #F2ECE3;
+  --white: #FFFFFF;
   --card: #FFFFFF;
-  --glass: rgba(249, 245, 240, 0.72);
-  --glass-strong: rgba(255, 255, 255, 0.88);
+  --header-bg: rgba(255, 255, 255, 0.96);
 
-  /* Encres */
-  --ink: #1E191B;
-  --ink-soft: #544B4E;
-  --ink-muted: #84787C;
-  --line: rgba(30, 25, 27, 0.08);
-  --line-strong: rgba(30, 25, 27, 0.16);
+  /* Encres (inspirées du trait noir d'Ophé.B) */
+  --ink: #1D1719;
+  --ink-soft: #4F4649;
+  --ink-muted: #7C7074;
+  --line: rgba(29, 23, 25, 0.11);
+  --line-strong: rgba(29, 23, 25, 0.22);
 
-  /* Rose signature Ophé.B (#EB6FA3) */
+  /* Palette pigments extraite des œuvres d'Ophé.B */
   --rose: #EB6FA3;
-  --rose-deep: #D3508A;
-  --rose-soft: #FBEBF2;
+  --rose-deep: #D34F88;
+  --rose-soft: #FDF0F6;
+  --solar: #F06438;
+  --sun: #F4D046;
+  --leaf: #2E6D49;
 
-  /* Ombres organiques très douces */
-  --shadow-soft: 0 20px 55px -24px rgba(30, 25, 27, 0.16);
-  --shadow-hover: 0 32px 72px -22px rgba(30, 25, 27, 0.24);
-  --shadow-pill: 0 10px 30px -10px rgba(30, 25, 27, 0.14);
-  --shadow-modal: 0 40px 100px -20px rgba(30, 25, 27, 0.28);
+  /* Ombres galerie subtiles */
+  --shadow-print: 0 12px 26px -10px rgba(29, 23, 25, 0.22), 0 2px 6px rgba(29, 23, 25, 0.08);
+  --shadow-print-hover: 0 22px 38px -12px rgba(29, 23, 25, 0.28), 0 4px 10px rgba(29, 23, 25, 0.1);
+  --shadow-modal: 0 36px 80px -18px rgba(29, 23, 25, 0.3);
 
-  /* Typographies rondes, contemporaines & artistiques */
+  /* Typographies : éditorial galerie + caractère pop rond */
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-logo: 'Fraunces', Georgia, serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Arrondis généreux */
-  --r-sm: 14px;
-  --r-md: 24px;
-  --r-lg: 32px;
+  /* Géométrie galerie (arêtes nettes & cadres précis) */
+  --r-none: 0px;
+  --r-xs: 2px;
+  --r-sm: 6px;
   --r-pill: 999px;
 
-  /* Rythme & transitions */
-  --max-w: 1380px;
-  --gutter: clamp(1.25rem, 4vw, 4rem);
+  /* Rythme & dimensions */
+  --nav-h: 68px;
+  --max-w: 1360px;
+  --gutter: clamp(1rem, 3.6vw, 3.5rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }

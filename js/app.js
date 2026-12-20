@@ -51,18 +51,47 @@
     toast._t = setTimeout(() => el.classList.remove('show'), 2500);
   }
 
-  /* 1. Navigation flottante */
+  /* 1. Header pleine largeur + menu mobile */
   function initNav() {
-    const nav = $('#floatingNav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    const header = $('#siteHeader');
+    const burger = $('#mobileMenuBtn');
+    const mobileNav = $('#mobileNav');
+
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    function setMenu(open) {
+      header.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      mobileNav.setAttribute('aria-hidden', String(!open));
+    }
+
+    burger.addEventListener('click', () => {
+      setMenu(!header.classList.contains('menu-open'));
+    });
+
+    $$('.mobile-nav a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 720) setMenu(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('menu-open')) {
+        setMenu(false);
+      }
+    });
   }
 
-  /* 2. Hero plein écran avec crossfade doux */
+  /* 2. Hero galerie avec crossfade doux et légende synchronisée */
   function initHero() {
     const media = $('#heroMedia');
     const dots = $('#heroDots');
+    const caption = $('#heroCaption');
 
     media.innerHTML = D.heroSlides.map((s, i) => `
       <img src="${s.image}" alt="${s.alt}" class="hero-slide ${i === 0 ? 'is-active' : ''}" />
@@ -75,8 +104,10 @@
     let timer;
     function setSlide(idx) {
       state.slide = (idx + D.heroSlides.length) % D.heroSlides.length;
+      const current = D.heroSlides[state.slide];
       $$('.hero-slide', media).forEach((img, i) => img.classList.toggle('is-active', i === state.slide));
       $$('.hero-dot', dots).forEach((dot, i) => dot.classList.toggle('is-active', i === state.slide));
+      if (caption && current) caption.textContent = current.caption || current.label;
       clearInterval(timer);
       timer = setInterval(() => setSlide(state.slide + 1), 6200);
     }
@@ -109,11 +140,10 @@
     }
     nodes.forEach((el, i) => {
       const r = el.getBoundingClientRect();
+      el.style.transitionDelay = `${(i % 3) * 65}ms`;
       if (r.top < window.innerHeight + 60) {
-        el.style.transitionDelay = `${(i % 2) * 80}ms`;
         requestAnimationFrame(() => el.classList.add('is-in'));
       } else {
-        el.style.transitionDelay = `${(i % 2) * 80}ms`;
         io.observe(el);
       }
     });
@@ -137,30 +167,28 @@
 
   function renderGallery() {
     const grid = $('#galleryGrid');
-    const section = $('.gallery-section');
     const items = state.filter === 'all'
       ? D.artworks
       : D.artworks.filter((a) => a.category === state.filter);
 
     grid.innerHTML = items.map((art) => `
-      <button type="button" class="art-card" data-art="${art.id}" data-aura="${art.aura}">
+      <button type="button" class="art-card" data-art="${art.id}" style="--art-accent: ${art.accent || '#EB6FA3'}">
         <div class="art-card__plate">
-          <img src="${art.image}" alt="${art.title}" />
+          <span class="art-card__badge">N° ${art.num}</span>
+          <span class="art-card__pigment" aria-hidden="true"></span>
+          <img src="${art.image}" alt="${art.title}" loading="lazy" />
         </div>
         <div class="art-card__meta">
-          <span class="art-card__title">${art.title}</span>
+          <div class="art-card__titles">
+            <span class="art-card__title">${art.title}</span>
+            <span class="art-card__cat">${art.categoryLabel || ''}</span>
+          </div>
           <span class="art-card__price">${art.isCustom ? 'Dès ' : ''}${eur(art.prices.a4)}</span>
         </div>
       </button>
     `).join('');
 
     $$('.art-card', grid).forEach((card) => {
-      card.addEventListener('mouseenter', () => {
-        section.style.backgroundColor = card.dataset.aura;
-      });
-      card.addEventListener('mouseleave', () => {
-        section.style.backgroundColor = '';
-      });
       card.addEventListener('click', () => openArtwork(card.dataset.art));
     });
 
@@ -184,6 +212,7 @@
     const fmt = getFmt(state.format);
     const total = priceOf(art, state.format, state.frame);
 
+    $('#modalNum').textContent = `N° ${art.num} · ${art.categoryLabel || ''}`;
     $('#modalImg').src = art.image;
     $('#modalImg').alt = art.title;
     $('#modalTitle').textContent = art.title;
@@ -213,8 +242,8 @@
     }));
 
     $('#addToCartBtn').textContent = art.isCustom
-      ? `Commander — Dès ${eur(total)}`
-      : `Ajouter — ${eur(total)}`;
+      ? `Commander sur mesure — Dès ${eur(total)}`
+      : `Ajouter au panier — ${eur(total)}`;
   }
 
   /* 6. Panier */
@@ -345,6 +374,7 @@
     $('#addToCartBtn').addEventListener('click', addToCart);
     $('#cartTrigger').addEventListener('click', () => openLayer('cartDrawer'));
     $('#openCommissionBtn').addEventListener('click', openForm);
+    $('#heroCommissionBtn').addEventListener('click', openForm);
 
     $('#checkoutBtn').addEventListener('click', () => {
       let total = 0;
