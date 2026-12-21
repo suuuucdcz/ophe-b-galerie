@@ -109,6 +109,7 @@ function sanitizePayload(data) {
     shippingFee: safeNum(data.shippingFee),
     shopOpen: data.shopOpen !== false,
     vacationNotice: data.vacationNotice ? cleanText(data.vacationNotice, 240, true) : null,
+    stripeEnabled: Boolean(data.stripeEnabled),
     formats: sanitizeFormats(data.formats),
     frames: FALLBACK_CATALOG.frames,
     artworks

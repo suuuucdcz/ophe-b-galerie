@@ -3,6 +3,7 @@
    ========================================================================== */
 
 import { hydrateCatalog, subscribeCatalog } from './config/catalog.js';
+import { clearCart } from './core/cart-store.js';
 import { $, $$ } from './core/dom.js';
 import { initHeader } from './ui/header.js';
 import { initLayers } from './ui/layers.js';
@@ -44,5 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if ($('#customProjectForm')) {
     loadPage(() => import('./pages/custom.js'), ({ initCustomPage }) => initCustomPage());
+  }
+  if ($('#orderConfirmedSection')) {
+    clearCart();
   }
 });

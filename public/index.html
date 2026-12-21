@@ -10,9 +10,12 @@
   <meta name="theme-color" content="#FAFAF8" />
   <link rel="canonical" href="https://ophe-b-galerie.netlify.app/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://ophe-b-galerie.netlify.app/" />
   <meta property="og:title" content="Ophé.B · Illustratrice &amp; Graphiste" />
   <meta property="og:description" content="Affiches signées, illustrations originales, commandes sur mesure et identité visuelle par Ophé.B (Loire 42)." />
   <meta property="og:image" content="https://ophe-b-galerie.netlify.app/assets/artworks/coin-coin-queen.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/brand/logo-opheb-seal.png" />
 
   <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
@@ -26,17 +29,37 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ArtGallery",
-      "name": "Ophé.B, Illustratrice et Graphiste",
-      "description": "Galerie d’affiches illustrées signées, commandes sur mesure et identité visuelle dans la Loire (42).",
-      "url": "https://ophe-b-galerie.netlify.app/",
-      "image": "https://ophe-b-galerie.netlify.app/assets/artworks/coin-coin-queen.jpg",
-      "sameAs": ["https://www.instagram.com/ophe__b/"],
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "Loire",
-        "addressCountry": "FR"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Ophé.B · Illustratrice & Graphiste",
+          "url": "https://ophe-b-galerie.netlify.app/",
+          "inLanguage": "fr-FR"
+        },
+        {
+          "@type": "ArtGallery",
+          "name": "Ophé.B, Illustratrice et Graphiste",
+          "description": "Galerie d’affiches illustrées signées, commandes sur mesure et identité visuelle dans la Loire (42).",
+          "url": "https://ophe-b-galerie.netlify.app/",
+          "image": "https://ophe-b-galerie.netlify.app/assets/artworks/coin-coin-queen.jpg",
+          "sameAs": ["https://www.instagram.com/ophe__b/"],
+          "areaServed": ["Loire (42)", "Auvergne-Rhône-Alpes", "France"],
+          "knowsAbout": ["Illustration", "Graphisme", "Identité visuelle", "Affiches d’art signées", "Création sur mesure"],
+          "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "Loire",
+            "addressCountry": "FR"
+          }
+        },
+        {
+          "@type": "Person",
+          "name": "Ophé.B",
+          "jobTitle": "Illustratrice et Graphiste",
+          "url": "https://ophe-b-galerie.netlify.app/atelier.html",
+          "sameAs": ["https://www.instagram.com/ophe__b/"],
+          "knowsAbout": ["Design graphique", "Illustration", "Identité visuelle", "Affiches personnalisées"]
+        }
+      ]
     }
   </script>
 </head>
@@ -372,7 +395,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Ophé.B · Graphisme et illustrations</span>
-        <span class="footer-legal-links"><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></span>
+        <span class="footer-legal-links"><a href="cgv.html">CGV</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></span>
       </div>
     </div>
   </footer>

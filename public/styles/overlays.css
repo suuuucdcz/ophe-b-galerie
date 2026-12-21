@@ -245,6 +245,30 @@
     margin-bottom: 0.35rem;
   }
 
+  .drawer-cgv {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--color-ink-muted);
+    margin-bottom: 0.2rem;
+    cursor: pointer;
+  }
+
+  .drawer-cgv input {
+    margin-top: 0.15rem;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--color-ink);
+  }
+
+  .drawer-cgv a {
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+
   /* Modales & Lightbox */
   .layer--modal {
     align-items: center;

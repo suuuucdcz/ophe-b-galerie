@@ -71,6 +71,7 @@ export const FALLBACK_CATALOG = deepFreeze({
   shippingFee: null,
   shopOpen: true,
   vacationNotice: null,
+  stripeEnabled: false,
 
   formats: [
     { id: 'a4', label: 'A4', dims: '21 × 29,7 cm', price: null, frameAdd: null },

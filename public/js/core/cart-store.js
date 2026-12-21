@@ -133,6 +133,11 @@ export function removeCartItem(key) {
   persist();
 }
 
+export function clearCart() {
+  items = [];
+  persist();
+}
+
 export function buildCartMessage() {
   const cat = getCatalog();
   let subtotal = 0;

@@ -168,6 +168,7 @@ export default async (req: Request, _context: Context): Promise<Response> => {
       shippingFee: centsToEur(s?.shipping_fee_cents),
       shopOpen: s?.shop_open ?? true,
       vacationNotice: s?.vacation_notice ?? null,
+      stripeEnabled: Boolean(Netlify.env.get("STRIPE_SECRET_KEY")),
       formats: [
         { id: "a4", label: "A4", dims: "21 × 29,7 cm", price: null, frameAdd: centsToEur(s?.frame_add_a4_cents) },
         { id: "a3", label: "A3", dims: "29,7 × 42 cm", price: null, frameAdd: centsToEur(s?.frame_add_a3_cents) },

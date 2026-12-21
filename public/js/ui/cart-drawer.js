@@ -1,9 +1,17 @@
 /* ==========================================================================
-   Interface tiroir panier & actions récapitulatif (rendu DOM sans innerHTML)
+   Interface tiroir panier, récapitulatif & bascule Stripe Checkout sécurisée
    ========================================================================== */
 
-import { artworkHref, getArt, getCatalog, getFmt, getFrm, priceOf } from '../config/catalog.js';
-import { $, $$, assetUrl, el, eur, showToast } from '../core/dom.js';
+import {
+  artworkHref,
+  getArt,
+  getCatalog,
+  getFmt,
+  getFrm,
+  priceOf,
+  subscribeCatalog
+} from '../config/catalog.js';
+import { $, $$, assetUrl, el, eur, pageUrl, showToast } from '../core/dom.js';
 import {
   buildCartMessage,
   getCart,
@@ -13,12 +21,97 @@ import {
 } from '../core/cart-store.js';
 import { closeLayer, openLayer, openOrderRecap } from './layers.js';
 
+let stripeModeActive = false;
+
 export function bumpCartBadge() {
   const trigger = $('#cartTrigger');
   if (!trigger) return;
   trigger.classList.remove('is-bumped');
   void trigger.offsetWidth;
   trigger.classList.add('is-bumped');
+}
+
+function ensureCgvCheckbox(foot, checkoutBtn, show) {
+  let box = $('#drawerCgvLabel', foot);
+  if (!show) {
+    if (box) box.classList.add('is-hidden');
+    return;
+  }
+  if (!box) {
+    const input = el('input', { type: 'checkbox', id: 'drawerCgvInput' });
+    const link = el('a', {
+      href: pageUrl('cgv.html'),
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      text: 'Conditions Générales de Vente'
+    });
+    box = el('label', { class: 'drawer-cgv', id: 'drawerCgvLabel' }, [
+      input,
+      el('span', null, ['J’accepte les ', link, '.'])
+    ]);
+    foot.insertBefore(box, checkoutBtn);
+  }
+  box.classList.remove('is-hidden');
+}
+
+function updateShippingMeter(cat, subtotal, hasShippingRules) {
+  const meter = $('#shippingMeter');
+  const meterText = $('#shippingMeterText');
+  const meterFill = $('#shippingMeterFill');
+  if (!meter || !meterText || !meterFill) return;
+
+  const meterTrack = $('.shipping-meter__track', meter);
+  if (hasShippingRules) {
+    const isFree = subtotal >= cat.freeShippingThreshold;
+    const remaining = Math.max(0, cat.freeShippingThreshold - subtotal);
+    const pct = Math.min(100, Math.round((subtotal / cat.freeShippingThreshold) * 100));
+    meter.classList.toggle('is-free', isFree);
+    meterText.textContent = isFree
+      ? 'Livraison offerte sur votre commande.'
+      : `Plus que ${eur(remaining)} pour la livraison offerte (dès ${eur(cat.freeShippingThreshold)}).`;
+    meterFill.style.width = `${pct}%`;
+    if (meterTrack) meterTrack.classList.remove('is-hidden');
+  } else {
+    meter.classList.remove('is-free');
+    meterText.textContent = 'Tarifs à définir avec l’artiste.';
+    if (meterTrack) meterTrack.classList.add('is-hidden');
+  }
+}
+
+function buildCartRow(item, shortLabel) {
+  const art = getArt(item.id);
+  if (!art) return null;
+
+  const fmt = getFmt(item.format);
+  const frm = getFrm(item.frame);
+  const unit = priceOf(art, item.format, item.frame);
+  const lineTotal = typeof unit === 'number' ? unit * item.qty : null;
+
+  const minusBtn = el('button', { type: 'button', 'aria-label': `Retirer un exemplaire de ${art.title}`, text: '−' });
+  const plusBtn = el('button', { type: 'button', 'aria-label': `Ajouter un exemplaire de ${art.title}`, text: '+' });
+  const delBtn = el('button', { type: 'button', class: 'cart-row__remove', text: 'Retirer' });
+
+  minusBtn.addEventListener('click', () => updateCartQty(item.key, -1));
+  plusBtn.addEventListener('click', () => updateCartQty(item.key, 1));
+  delBtn.addEventListener('click', () => removeCartItem(item.key));
+
+  const fmtText = fmt.id === '50x70' ? fmt.dims : `${fmt.label} (${fmt.dims})`;
+  const node = el('div', { class: 'cart-row' }, [
+    el('a', { class: 'cart-row__thumb', href: artworkHref(art) }, [
+      el('img', { src: assetUrl(art.image), alt: art.title, width: art.w, height: art.h })
+    ]),
+    el('div', null, [
+      el('h3', { class: 'cart-row__title', text: art.title }),
+      el('p', { class: 'cart-row__spec', text: `${fmtText} · ${frm.full}` }),
+      el('div', { class: 'qty-box' }, [minusBtn, el('span', { text: String(item.qty) }), plusBtn])
+    ]),
+    el('div', { class: 'cart-row__end' }, [
+      el('span', { text: lineTotal === null ? shortLabel : eur(lineTotal) }),
+      delBtn
+    ])
+  ]);
+
+  return { node, lineTotal };
 }
 
 function renderCart(items) {
@@ -31,11 +124,11 @@ function renderCart(items) {
   const body = $('#cartItems');
   const foot = $('#cartFoot');
   const meter = $('#shippingMeter');
-  const meterText = $('#shippingMeterText');
-  const meterFill = $('#shippingMeterFill');
+  const checkoutBtn = $('#checkoutBtn');
   if (!body || !foot) return;
 
   if (!items.length) {
+    stripeModeActive = false;
     body.replaceChildren(
       el('p', { class: 'cart-empty', text: 'Votre panier est vide. Parcourez la galerie pour choisir un tirage.' })
     );
@@ -53,41 +146,11 @@ function renderCart(items) {
   const fragment = document.createDocumentFragment();
 
   items.forEach((item) => {
-    const art = getArt(item.id);
-    if (!art) return;
-    const fmt = getFmt(item.format);
-    const frm = getFrm(item.frame);
-    const unit = priceOf(art, item.format, item.frame);
-    const lineTotal = typeof unit === 'number' ? unit * item.qty : null;
-    if (lineTotal === null) allPriced = false;
-    else subtotal += lineTotal;
-
-    const minusBtn = el('button', { type: 'button', 'aria-label': `Retirer un exemplaire de ${art.title}`, text: '−' });
-    const plusBtn = el('button', { type: 'button', 'aria-label': `Ajouter un exemplaire de ${art.title}`, text: '+' });
-    const delBtn = el('button', { type: 'button', class: 'cart-row__remove', text: 'Retirer' });
-
-    minusBtn.addEventListener('click', () => updateCartQty(item.key, -1));
-    plusBtn.addEventListener('click', () => updateCartQty(item.key, 1));
-    delBtn.addEventListener('click', () => removeCartItem(item.key));
-
-    const fmtText = fmt.id === '50x70' ? fmt.dims : `${fmt.label} (${fmt.dims})`;
-
-    fragment.appendChild(
-      el('div', { class: 'cart-row' }, [
-        el('a', { class: 'cart-row__thumb', href: artworkHref(art) }, [
-          el('img', { src: assetUrl(art.image), alt: art.title, width: art.w, height: art.h })
-        ]),
-        el('div', null, [
-          el('h3', { class: 'cart-row__title', text: art.title }),
-          el('p', { class: 'cart-row__spec', text: `${fmtText} · ${frm.full}` }),
-          el('div', { class: 'qty-box' }, [minusBtn, el('span', { text: String(item.qty) }), plusBtn])
-        ]),
-        el('div', { class: 'cart-row__end' }, [
-          el('span', { text: lineTotal === null ? shortLabel : eur(lineTotal) }),
-          delBtn
-        ])
-      ])
-    );
+    const built = buildCartRow(item, shortLabel);
+    if (!built) return;
+    if (built.lineTotal === null) allPriced = false;
+    else subtotal += built.lineTotal;
+    fragment.appendChild(built.node);
   });
 
   body.replaceChildren(fragment);
@@ -97,46 +160,64 @@ function renderCart(items) {
     typeof cat.freeShippingThreshold === 'number' &&
     typeof cat.shippingFee === 'number';
 
-  const meterTrack = meter ? $('.shipping-meter__track', meter) : null;
-  if (meter && meterText && meterFill) {
-    if (hasShippingRules) {
-      const isFree = subtotal >= cat.freeShippingThreshold;
-      const remaining = Math.max(0, cat.freeShippingThreshold - subtotal);
-      const pct = Math.min(100, Math.round((subtotal / cat.freeShippingThreshold) * 100));
-      meter.classList.toggle('is-free', isFree);
-      meterText.textContent = isFree
-        ? 'Livraison offerte sur votre commande.'
-        : `Plus que ${eur(remaining)} pour la livraison offerte (dès ${eur(cat.freeShippingThreshold)}).`;
-      meterFill.style.width = `${pct}%`;
-      if (meterTrack) meterTrack.classList.remove('is-hidden');
-    } else {
-      meter.classList.remove('is-free');
-      meterText.textContent = 'Tarifs à définir avec l’artiste.';
-      if (meterTrack) meterTrack.classList.add('is-hidden');
-    }
-  }
+  updateShippingMeter(cat, subtotal, hasShippingRules);
 
   const countRowEl = $('#cartItemCount');
-  const subEl = $('#cartSubtotal');
-  const shipEl = $('#cartShipping');
   const totEl = $('#cartTotal');
   if (countRowEl) countRowEl.textContent = `${totalCount} ${totalCount > 1 ? 'tirages' : 'tirage'}`;
 
-  if (hasShippingRules) {
-    const isFree = subtotal >= cat.freeShippingThreshold;
-    const shipping = isFree ? 0 : cat.shippingFee;
-    if (subEl) subEl.textContent = eur(subtotal);
-    if (shipEl) shipEl.textContent = isFree ? 'Offerte' : eur(shipping);
-    if (totEl) totEl.textContent = eur(subtotal + shipping);
-  } else {
-    if (subEl) subEl.textContent = shortLabel;
-    if (shipEl) shipEl.textContent = shortLabel;
-    if (totEl) totEl.textContent = shortLabel;
+  let grandTotal = null;
+  if (allPriced) {
+    const shipping = hasShippingRules && subtotal < cat.freeShippingThreshold ? cat.shippingFee : 0;
+    grandTotal = subtotal + shipping;
+  }
+  if (totEl) totEl.textContent = grandTotal === null ? shortLabel : eur(grandTotal);
+
+  stripeModeActive = Boolean(cat.stripeEnabled && cat.shopOpen && allPriced);
+  if (checkoutBtn) {
+    ensureCgvCheckbox(foot, checkoutBtn, stripeModeActive);
+    checkoutBtn.textContent = stripeModeActive
+      ? `Payer par carte · ${eur(grandTotal)}`
+      : 'Demander confirmation';
+  }
+}
+
+async function startStripeCheckout(checkoutBtn) {
+  const cgvInput = $('#drawerCgvInput');
+  if (!cgvInput?.checked) {
+    showToast('Veuillez accepter les CGV avant le paiement.');
+    if (cgvInput) cgvInput.focus();
+    return;
+  }
+
+  const prevLabel = checkoutBtn.textContent;
+  checkoutBtn.disabled = true;
+  checkoutBtn.textContent = 'Redirection vers Stripe…';
+
+  try {
+    const res = await fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ items: getCart(), cgvAccepted: true })
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.url || !String(data.url).startsWith('https://checkout.stripe.com/')) {
+      showToast(data?.error || 'Impossible d’ouvrir le paiement Stripe.');
+      checkoutBtn.disabled = false;
+      checkoutBtn.textContent = prevLabel;
+      return;
+    }
+    window.location.href = data.url;
+  } catch {
+    showToast('Erreur réseau lors de la connexion à Stripe.');
+    checkoutBtn.disabled = false;
+    checkoutBtn.textContent = prevLabel;
   }
 }
 
 export function initCartDrawer() {
   subscribeCart(renderCart);
+  subscribeCatalog(() => renderCart(getCart()));
   renderCart(getCart());
 
   const cartBtn = $('#cartTrigger');
@@ -148,6 +229,10 @@ export function initCartDrawer() {
   if (checkoutBtn) {
     checkoutBtn.addEventListener('click', () => {
       if (!getCart().length) return;
+      if (stripeModeActive) {
+        void startStripeCheckout(checkoutBtn);
+        return;
+      }
       closeLayer('cartLayer');
       openOrderRecap(buildCartMessage(), 'Demande de tirages · Ophé.B');
     });
