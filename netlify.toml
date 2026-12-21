@@ -1,7 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  publish = "."
+  publish = "public"
 
 [functions]
   directory = "netlify/functions"
@@ -9,19 +9,24 @@
 
 [dev]
   port = 8888
-  publish = "."
+  publish = "public"
   framework = "#static"
 
 [context.deploy-preview]
-  command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > _headers"
+  command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > public/_headers"
 
 [context.branch-deploy]
-  command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > _headers"
+  command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > public/_headers"
+
+[[redirects]]
+  from = "/oeuvres/:slug"
+  to = "/oeuvre.html"
+  status = 200
 
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' https://zkqsokraeicxwomztrrv.supabase.co; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

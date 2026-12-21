@@ -1,0 +1,8 @@
+{
+  "name": "ophe-b-galerie",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@netlify/functions": "5.1.0"
+  }
+}
