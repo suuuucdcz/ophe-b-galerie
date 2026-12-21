@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Utilitaires DOM sûrs (zéro innerHTML), chemins relatifs & nettoyage texte
+   ========================================================================== */
+
+export const $ = (sel, root = document) => root.querySelector(sel);
+export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+export const eur = (n) => `${n}\u00A0€`;
+
+export const prefersReducedMotion = () =>
+  Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* Préfixe relatif strictement borné à '' ou '../' */
+export function getBase() {
+  return document.documentElement.dataset.base === '../' ? '../' : '';
+}
+
+export const assetUrl = (path) => `${getBase()}${path}`;
+export const pageUrl = (path) => `${getBase()}${path}`;
+
+/* Validation stricte des URLs pour attributs href/src (bloque javascript:/data:) */
+export function isSafeUrl(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return false;
+  if (/^(?:https:\/\/|mailto:|\/|\.\.?\/|[a-zA-Z0-9_-])/.test(value)) {
+    return !/^(?:javascript|data|vbscript):/i.test(value);
+  }
+  return false;
+}
+
+/* Suppression des caractères de contrôle et bornage strict de longueur */
+export function cleanText(raw, maxLen, singleLine = false) {
+  let str = String(raw || '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim();
+  if (singleLine) str = str.replace(/[\r\n]+/g, ' ');
+  return str.slice(0, maxLen);
+}
+
+/* Construction DOM déclarative durcie : bloque innerHTML, on* et URLs dangereuses */
+export function el(tag, attrs, children) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    Object.entries(attrs).forEach(([key, val]) => {
+      if (val === null || val === undefined || val === false) return;
+      if (/^on/i.test(key)) return;
+      if ((key === 'href' || key === 'src') && !isSafeUrl(val)) return;
+      if (key === 'class') node.className = String(val);
+      else if (key === 'text') node.textContent = String(val);
+      else node.setAttribute(key, val === true ? '' : String(val));
+    });
+  }
+  if (children) {
+    (Array.isArray(children) ? children : [children]).forEach((child) => {
+      if (child === null || child === undefined) return;
+      node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+    });
+  }
+  return node;
+}
+
+let toastTimer = null;
+
+export function showToast(message) {
+  const bar = $('#toastBar');
+  if (!bar) return;
+  bar.textContent = String(message || '');
+  bar.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => bar.classList.remove('is-visible'), 2600);
+}

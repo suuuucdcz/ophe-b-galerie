@@ -1,0 +1,531 @@
+/* ==========================================================================
+   Ophé.B — Fiche œuvre dédiée (scène, cadres, formats, accordéons)
+   ========================================================================== */
+
+@layer components {
+  .artwork-pager {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .artwork-pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .artwork-pager a:hover {
+    color: var(--color-ink);
+  }
+
+  .pager-label-short {
+    display: none;
+  }
+
+  .artwork-detail {
+    padding-block: clamp(1.75rem, 4vw, 3.25rem) clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .artwork-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 5vw, 4.75rem);
+    align-items: start;
+  }
+
+  .artwork-stage {
+    position: sticky;
+    top: calc(var(--nav-height-live) + 1.5rem);
+  }
+
+  /* Scène adaptative : container-type: size garantit un cadre sans débordement */
+  .artwork-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.5;
+    container-type: size;
+    background-color: var(--color-surface);
+    padding: clamp(1.5rem, 4.5vw, 3.75rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .artwork-canvas.is-room-mode {
+    padding: 0;
+  }
+
+  .artwork-frame-wrap {
+    --fw-pad: 0px;
+    --fw-border: 0px;
+    display: inline-block;
+    line-height: 0;
+    padding: var(--fw-pad);
+    border: var(--fw-border) solid transparent;
+    transition:
+      transform var(--dur-base-live) var(--ease-live),
+      padding var(--dur-base-live) var(--ease-live),
+      border-width var(--dur-base-live) var(--ease-live),
+      border-color var(--dur-fast-live) var(--ease-live),
+      background-color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .artwork-frame-wrap[data-scale="a4"] { transform: scale(0.84); }
+  .artwork-frame-wrap[data-scale="a3"] { transform: scale(0.93); }
+  .artwork-frame-wrap[data-scale="50x70"] { transform: scale(1); }
+
+  .artwork-frame-wrap img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(100cqw - 2 * var(--fw-pad) - 2 * var(--fw-border));
+    max-height: calc(100cqh - 2 * var(--fw-pad) - 2 * var(--fw-border));
+    object-fit: contain;
+  }
+
+  .artwork-frame-wrap.frame-none {
+    --fw-pad: 0px;
+    --fw-border: 0px;
+    background-color: transparent;
+    box-shadow: var(--shadow-print-wall);
+  }
+
+  .artwork-frame-wrap.frame-oak {
+    --fw-pad: clamp(10px, 2.8cqh, 16px);
+    --fw-border: clamp(9px, 2.4cqh, 14px);
+    background-color: var(--frame-mat);
+    border-color: var(--frame-oak);
+    box-shadow: var(--shadow-frame-inset), var(--shadow-print-wall);
+  }
+
+  .artwork-frame-wrap.frame-walnut {
+    --fw-pad: clamp(10px, 2.8cqh, 16px);
+    --fw-border: clamp(9px, 2.4cqh, 14px);
+    background-color: var(--frame-mat);
+    border-color: var(--frame-walnut);
+    box-shadow: var(--shadow-frame-inset), var(--shadow-print-wall);
+  }
+
+  .artwork-frame-wrap.frame-black {
+    --fw-pad: clamp(11px, 3cqh, 18px);
+    --fw-border: clamp(8px, 2.1cqh, 12px);
+    background-color: var(--frame-mat);
+    border-color: var(--frame-black);
+    box-shadow: var(--shadow-frame-inset), var(--shadow-print-wall);
+  }
+
+  .artwork-frame-wrap:not(.frame-none) img {
+    box-shadow: var(--shadow-print-bevel);
+  }
+
+  .artwork-room-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 66% center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-base-live) var(--ease-live);
+  }
+
+  .artwork-canvas.is-room-mode .artwork-room-img {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .artwork-canvas.is-room-mode .artwork-frame-wrap {
+    opacity: 0;
+  }
+
+  .stage-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+
+  .stage-tabs {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+
+  .stage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0 0.8rem;
+    border: 1px solid var(--color-hairline);
+    background-color: var(--color-surface-elevated);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast-live) var(--ease-live),
+      color var(--dur-fast-live) var(--ease-live),
+      border-color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .stage-pill.is-active,
+  .stage-pill:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  .stage-pill.is-active {
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  /* Bloc configuration & achat */
+  .artwork-buy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .artwork-buy__head {
+    border-bottom: 1px solid var(--color-hairline);
+    padding-bottom: 1.2rem;
+  }
+
+  .artwork-buy__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-top: 0.45rem;
+  }
+
+  .artwork-buy__title {
+    font-size: clamp(1.75rem, 3.2vw, 2.85rem);
+    margin: 0;
+  }
+
+  .artwork-buy__price {
+    font-family: var(--font-body);
+    font-size: clamp(0.88rem, 1.15vw, 1rem);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .artwork-buy__note {
+    margin: 0.65rem 0 0;
+    font-size: 0.96rem;
+    color: var(--color-ink-muted);
+  }
+
+  .option-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .option-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .option-head__hint {
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--color-ink-muted);
+  }
+
+  .size-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .size-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.72rem 0.8rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-elevated);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast-live) var(--ease-live),
+      border-color var(--dur-fast-live) var(--ease-live),
+      color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .size-chip:hover {
+    border-color: var(--color-ink);
+  }
+
+  .size-chip.is-active {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .size-chip__label {
+    font-weight: 700;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+
+  .size-chip__meta {
+    font-size: 0.74rem;
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .size-chip__price {
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.1rem;
+    white-space: nowrap;
+  }
+
+  .frame-swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .frame-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 0.55rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-elevated);
+    cursor: pointer;
+    text-align: left;
+    transition:
+      border-color var(--dur-fast-live) var(--ease-live),
+      background-color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .frame-swatch:hover {
+    border-color: var(--color-ink);
+  }
+
+  .frame-swatch.is-active {
+    border-color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+
+  .frame-swatch__corner {
+    width: 100%;
+    height: 32px;
+    background-color: var(--color-surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .frame-swatch__corner--oak::after,
+  .frame-swatch__corner--walnut::after,
+  .frame-swatch__corner--black::after {
+    content: "";
+    position: absolute;
+    inset: 6px 0 0 6px;
+    background-color: var(--frame-mat);
+  }
+
+  .frame-swatch__corner--oak::after {
+    box-shadow: inset 7px 7px 0 var(--frame-oak);
+  }
+
+  .frame-swatch__corner--walnut::after {
+    box-shadow: inset 7px 7px 0 var(--frame-walnut);
+  }
+
+  .frame-swatch__corner--black::after {
+    box-shadow: inset 7px 7px 0 var(--frame-black);
+  }
+
+  .frame-swatch__name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .frame-swatch__add {
+    font-size: 0.72rem;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .spec-accordions {
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .spec-acc {
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .spec-acc summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.95rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .spec-acc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .spec-acc__icon {
+    transition: transform var(--dur-fast-live) var(--ease-live);
+  }
+
+  .spec-acc[open] .spec-acc__icon {
+    transform: rotate(180deg);
+  }
+
+  .spec-acc__body {
+    padding-bottom: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+  }
+
+  .related-section {
+    border-top: 1px solid var(--color-hairline);
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  /* Responsive fiche œuvre */
+  @media (max-width: 960px) {
+    .artwork-split {
+      grid-template-columns: 1fr;
+    }
+
+    .artwork-stage {
+      position: static;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .pager-label-full {
+      display: none;
+    }
+
+    .pager-label-short {
+      display: inline;
+    }
+
+    .artwork-pager {
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .artwork-canvas {
+      aspect-ratio: 4 / 4.15;
+      padding: 1.25rem;
+    }
+
+    .stage-controls {
+      flex-wrap: nowrap;
+      gap: 0.4rem;
+    }
+
+    .stage-tabs {
+      gap: 0.35rem;
+    }
+
+    .stage-pill {
+      padding: 0 0.6rem;
+      font-size: 0.74rem;
+      gap: 0.3rem;
+      min-height: 36px;
+    }
+
+    .artwork-buy {
+      gap: 1.25rem;
+    }
+
+    .artwork-buy__top {
+      gap: 0.65rem;
+    }
+
+    .artwork-buy__title {
+      font-size: 1.55rem;
+      line-height: 1.02;
+    }
+
+    .artwork-buy__price {
+      font-size: 0.86rem;
+    }
+
+    .artwork-buy__note {
+      font-size: 0.9rem;
+    }
+
+    .size-grid {
+      gap: 0.45rem;
+    }
+
+    .size-chip {
+      padding: 0.62rem 0.5rem;
+    }
+
+    .size-chip__label {
+      font-size: 0.84rem;
+    }
+
+    .size-chip__meta {
+      font-size: 0.68rem;
+    }
+
+    .size-chip__price {
+      font-size: 0.8rem;
+    }
+
+    .frame-swatches {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.38rem;
+    }
+
+    .frame-swatch {
+      padding: 0.42rem 0.35rem;
+      gap: 0.28rem;
+    }
+
+    .frame-swatch__corner {
+      height: 24px;
+    }
+
+    .frame-swatch__name {
+      font-size: 0.74rem;
+    }
+
+    .frame-swatch__add {
+      font-size: 0.68rem;
+    }
+  }
+}

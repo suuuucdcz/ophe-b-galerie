@@ -1,0 +1,613 @@
+/* ==========================================================================
+   Ophé.B — Page d'accueil (hero mural, étagère, exposition, bande atelier)
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     1. Hero plein cadre illustré
+     ------------------------------------------------------------------------ */
+  .expo-hero {
+    position: relative;
+    width: 100%;
+  }
+
+  .expo-hero__stage {
+    position: relative;
+    width: 100%;
+    height: clamp(460px, calc(76svh - var(--nav-height-live)), 680px);
+    overflow: hidden;
+    background-color: var(--color-surface);
+  }
+
+  .expo-wall {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    background-color: var(--color-bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-reveal-live) var(--ease-live);
+  }
+
+  .expo-wall.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  .expo-wall__pane {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    background-color: var(--color-surface);
+  }
+
+  .expo-wall__pane img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    transform: scale(1.03);
+    transition: transform 1400ms var(--ease-live);
+  }
+
+  .expo-wall.is-active .expo-wall__pane img {
+    transform: scale(1);
+  }
+
+  .expo-wall__pane:hover img {
+    transform: scale(1.035);
+  }
+
+  .expo-hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--hero-scrim);
+    pointer-events: none;
+  }
+
+  .expo-hero__overlay {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 3;
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+    color: var(--hero-ink);
+    pointer-events: none;
+  }
+
+  .expo-hero__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 2.5rem;
+  }
+
+  .expo-hero__identity {
+    pointer-events: auto;
+  }
+
+  .expo-hero__title {
+    margin: 0;
+    font-size: clamp(2.15rem, 4.4vw + 0.45rem, 4.25rem);
+    color: var(--hero-ink);
+    overflow-wrap: normal;
+  }
+
+  .expo-hero__meta {
+    margin: 0.45rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hero-ink-soft);
+  }
+
+  .expo-hero__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    pointer-events: auto;
+  }
+
+  .expo-hero__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hero-ink);
+    text-decoration: none;
+    padding-bottom: 0.25rem;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color var(--dur-fast-live) var(--ease-live), transform var(--dur-fast-live) var(--ease-live);
+  }
+
+  .expo-hero__link:hover {
+    border-color: var(--color-brand);
+    transform: translateX(3px);
+  }
+
+  .expo-hero__dashes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-block: 0.9rem 0.4rem;
+  }
+
+  .hero-dash {
+    width: 44px;
+    height: 20px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hero-dash::before {
+    content: "";
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-border);
+    transition: background-color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .hero-dash.is-active::before,
+  .hero-dash:hover::before {
+    background-color: var(--color-ink);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Étagère d'œuvres disponibles
+     ------------------------------------------------------------------------ */
+  .shelf-section {
+    padding-block: clamp(2rem, 4.5vw, 3.75rem) clamp(3rem, 6vw, 4.75rem);
+  }
+
+  .section-rail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--color-hairline);
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .section-rail-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+  }
+
+  .rail-title {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+    letter-spacing: 0.04em;
+  }
+
+  .rail-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .shelf-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .circle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast-live) var(--ease-live),
+      border-color var(--dur-fast-live) var(--ease-live),
+      color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .circle-btn:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .shelf-track {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1.15rem, 2.2vw, 2rem);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+  }
+
+  .shelf-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shelf-card {
+    flex: 0 0 218px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .shelf-card__frame {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-surface);
+  }
+
+  .shelf-card__frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform var(--dur-reveal-live) var(--ease-live);
+  }
+
+  .shelf-card:hover .shelf-card__frame img {
+    transform: scale(1.03);
+  }
+
+  .shelf-card__caption {
+    padding-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .shelf-card__title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    transition: color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .shelf-card:hover .shelf-card__title {
+    color: var(--color-brand-text);
+  }
+
+  .shelf-card__sub {
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+  }
+
+  .shelf-card__price {
+    margin-top: 0.2rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shelf-progress {
+    margin-top: 1.5rem;
+    height: 2px;
+    width: 100%;
+    background-color: var(--color-hairline);
+    overflow: hidden;
+  }
+
+  .shelf-progress__fill {
+    height: 100%;
+    width: 34%;
+    background-color: var(--color-ink);
+    transition: transform var(--dur-fast-live) var(--ease-live);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Grille asymétrique d'exposition (3 colonnes)
+     ------------------------------------------------------------------------ */
+  .showcase-section {
+    padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .showcase-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: space-between;
+  }
+
+  .showcase-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .showcase-card--tall {
+    height: 100%;
+  }
+
+  .showcase-card__media {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-surface);
+  }
+
+  .showcase-card--tall .showcase-card__media {
+    flex: 1;
+    aspect-ratio: 3 / 4.2;
+  }
+
+  .showcase-card--wide .showcase-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .showcase-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-reveal-live) var(--ease-live);
+  }
+
+  .showcase-card:hover .showcase-card__media img {
+    transform: scale(1.03);
+  }
+
+  .showcase-card__caption {
+    padding-top: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .showcase-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.2vw, 1.18rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    transition: color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .showcase-card:hover .showcase-card__title {
+    color: var(--color-brand-text);
+  }
+
+  .showcase-card__aside {
+    text-align: right;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    flex-shrink: 0;
+  }
+
+  .showcase-card__aside span {
+    display: block;
+    color: var(--color-ink-muted);
+    font-weight: 500;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Bande Atelier
+     ------------------------------------------------------------------------ */
+  .atelier-band {
+    border-top: 1px solid var(--color-hairline);
+    padding-block: clamp(3rem, 6.5vw, 5rem);
+  }
+
+  .atelier-band__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .atelier-band__seal {
+    background-color: var(--color-brand);
+    padding: clamp(2rem, 4vw, 3.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .atelier-band__seal img {
+    width: min(240px, 78%);
+    height: auto;
+  }
+
+  .atelier-band__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .atelier-band__lead {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    max-width: 32ch;
+  }
+
+  .atelier-band__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 2rem;
+    padding-top: 0.35rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     Responsive accueil
+     ------------------------------------------------------------------------ */
+  @media (max-width: 960px) {
+    .atelier-band__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .section-rail-head--split {
+      display: flex;
+    }
+
+    .showcase-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .expo-hero__stage {
+      height: clamp(470px, calc(74svh - 60px), 620px);
+    }
+
+    .expo-wall {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .expo-wall__pane--side {
+      display: none;
+    }
+
+    .expo-wall__pane img {
+      object-position: center 22%;
+    }
+
+    .expo-hero__overlay {
+      padding-block: 1.5rem;
+    }
+
+    .expo-hero__bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .expo-hero__title {
+      font-size: clamp(1.95rem, 8.6vw, 2.55rem);
+      line-height: 0.96;
+    }
+
+    .expo-hero__meta {
+      font-size: 0.78rem;
+    }
+
+    .expo-hero__nav {
+      gap: 0.5rem 1.4rem;
+    }
+
+    .expo-hero__link {
+      font-size: 0.82rem;
+    }
+
+    .section-rail-head {
+      align-items: baseline;
+      flex-wrap: nowrap;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-rail-head .text-link {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rail-title {
+      font-size: 1rem;
+    }
+
+    .shelf-arrows {
+      display: none;
+    }
+
+    .shelf-track {
+      gap: 0.85rem;
+    }
+
+    .shelf-card {
+      flex: 0 0 150px;
+    }
+
+    .shelf-card__title {
+      font-size: 0.86rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shelf-card__sub {
+      font-size: 0.74rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shelf-card__price {
+      font-size: 0.86rem;
+    }
+
+    .showcase-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      gap: 0.85rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .showcase-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .showcase-grid > .showcase-card,
+    .showcase-stack {
+      flex: 0 0 80%;
+      scroll-snap-align: start;
+    }
+
+    .showcase-stack {
+      display: contents;
+    }
+
+    .showcase-stack > .showcase-card {
+      flex: 0 0 80%;
+      scroll-snap-align: start;
+    }
+
+    .showcase-card--tall .showcase-card__media,
+    .showcase-card--wide .showcase-card__media {
+      flex: none;
+      aspect-ratio: 4 / 5;
+    }
+  }
+}

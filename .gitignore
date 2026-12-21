@@ -1,10 +1,12 @@
-# Sources locales et fichiers d'atelier (non publiés sur GitHub Pages)
+.netlify/
+.env
+.env.*
 image_insta/
 .no-ai-slop/
 DESIGN.md
 design-tokens.json
-
-# Système & éditeur
 .DS_Store
 Thumbs.db
-*.tmp
+__pycache__/
+*.pyc
+node_modules/
