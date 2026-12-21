@@ -1,5 +1,19 @@
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function trimEndChar(raw: string, ch: string): string {
+  let end = raw.length;
+  while (end > 0 && raw[end - 1] === ch) end -= 1;
+  return raw.slice(0, end);
+}
+
+function isValidEmail(raw: string): boolean {
+  if (raw.length < 5 || raw.length > 120 || /\s/.test(raw)) return false;
+  const at = raw.indexOf("@");
+  if (at <= 0 || at !== raw.lastIndexOf("@")) return false;
+  const domain = raw.slice(at + 1);
+  const dot = domain.lastIndexOf(".");
+  return dot > 0 && dot < domain.length - 1;
+}
 
 const CATEGORY_LABELS: Record<string, string> = {
   pop: "Pop & Humour",
@@ -58,14 +72,14 @@ export function cleanStr(val: unknown, maxLen: number): string {
 }
 
 export function toSlug(raw: string): string {
-  return raw
+  const cleaned = raw
     .normalize("NFD")
     .replaceAll(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/g, "-")
-    .replace(/^-+/, "")
-    .replace(/-+$/, "")
-    .slice(0, 72);
+    .replaceAll(/[^a-z0-9]+/g, "-");
+  let start = 0;
+  while (start < cleaned.length && cleaned[start] === "-") start += 1;
+  return trimEndChar(cleaned.slice(start), "-").slice(0, 72);
 }
 
 export function eurToCents(raw: unknown): number | null {
@@ -92,7 +106,7 @@ export function isAllowedImageUrl(raw: string, supabaseUrl: string): boolean {
   const value = raw.trim();
   if (!value || value.includes("..")) return false;
   if (/^assets\/[a-zA-Z0-9_./-]+$/.test(value)) return true;
-  const prefix = `${supabaseUrl.replace(/\/+$/, "")}/storage/v1/object/public/artworks/`;
+  const prefix = `${trimEndChar(supabaseUrl, "/")}/storage/v1/object/public/artworks/`;
   if (value.startsWith(prefix)) {
     const rest = value.slice(prefix.length);
     return /^[a-zA-Z0-9_./-]+$/.test(rest);
@@ -186,7 +200,7 @@ export function validateSettingsPayload(
   raw: Record<string, unknown>
 ): { data: Record<string, unknown> } | { error: string } {
   const email = cleanStr(raw.contact_email, 120);
-  if (!EMAIL_RE.test(email)) return { error: "Adresse e-mail professionnelle invalide." };
+  if (!isValidEmail(email)) return { error: "Adresse e-mail professionnelle invalide." };
 
   const location = cleanStr(raw.location, 80);
   if (!location) return { error: "La localisation est obligatoire." };

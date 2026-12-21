@@ -54,14 +54,16 @@ export async function uploadAdminImage(file, slug) {
 }
 
 export function slugify(raw) {
-  return String(raw || '')
+  const cleaned = String(raw || '')
     .normalize('NFD')
     .replaceAll(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/g, '-')
-    .replace(/^-+/, '')
-    .replace(/-+$/, '')
-    .slice(0, 72);
+    .replaceAll(/[^a-z0-9]+/g, '-');
+  let start = 0;
+  let end = cleaned.length;
+  while (start < end && cleaned[start] === '-') start += 1;
+  while (end > start && cleaned[end - 1] === '-') end -= 1;
+  return cleaned.slice(start, end).slice(0, 72);
 }
 
 export function centsToInput(cents) {

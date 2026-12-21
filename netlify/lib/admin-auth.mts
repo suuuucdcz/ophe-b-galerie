@@ -15,11 +15,17 @@ export interface AdminSession {
   setCookieHeaders: string[];
 }
 
+function trimTrailingSlashes(raw: string): string {
+  let end = raw.length;
+  while (end > 0 && raw[end - 1] === "/") end -= 1;
+  return raw.slice(0, end);
+}
+
 export function getSupabaseConfig(): { url: string; key: string } | null {
   const url = Netlify.env.get("SUPABASE_URL");
   const key = Netlify.env.get("SUPABASE_PUBLISHABLE_KEY");
   if (!url || !key) return null;
-  return { url: url.replace(/\/+$/, ""), key };
+  return { url: trimTrailingSlashes(url), key };
 }
 
 export function jsonResponse(
