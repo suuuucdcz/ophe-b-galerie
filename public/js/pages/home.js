@@ -2,7 +2,7 @@
    Page Accueil : carrousel mural Hero, étagère & synchro tarifs live
    ========================================================================== */
 
-import { getArt, getCatalog, isCatalogHydrated, subscribeCatalog } from '../config/catalog.js';
+import { getArt, isCatalogHydrated, subscribeCatalog } from '../config/catalog.js';
 import { $, $$, prefersReducedMotion } from '../core/dom.js';
 import { formatTilePrice } from '../ui/art-tile.js';
 
@@ -84,6 +84,6 @@ function syncHomeCatalog() {
 export function initHomePage() {
   initExpoHero();
   initShelf();
-  if (isCatalogHydrated()) syncHomeCatalog(getCatalog());
-  subscribeCatalog(syncHomeCatalog);
+  if (isCatalogHydrated()) syncHomeCatalog();
+  subscribeCatalog(() => syncHomeCatalog());
 }
