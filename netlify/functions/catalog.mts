@@ -56,7 +56,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Content-Type": "application/json; charset=utf-8",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+  "Cache-Control": "public, max-age=15, stale-while-revalidate=60",
 };
 
 function centsToEur(value: number | null | undefined): number | null {

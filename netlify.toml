@@ -19,6 +19,11 @@
   command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > public/_headers"
 
 [[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
   from = "/oeuvres/:slug"
   to = "/oeuvre.html"
   status = 200
@@ -35,6 +40,13 @@
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "same-origin"
     X-Permitted-Cross-Domain-Policies = "none"
+
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
 
 [[headers]]
   for = "/assets/*"

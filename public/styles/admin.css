@@ -1,0 +1,486 @@
+/* ==========================================================================
+   Ophé.B — Espace Pro Atelier (/admin) — Mobile-first, sobre et lisible
+   ========================================================================== */
+
+@layer components {
+  .admin-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .admin-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 64px;
+  }
+
+  .admin-bar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .admin-bar__tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink-muted);
+  }
+
+  .admin-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .admin-shell {
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(3.5rem, 6vw, 5rem);
+    min-height: calc(100svh - 65px);
+  }
+
+  /* Écran de connexion */
+  .admin-login-wrap {
+    max-width: 420px;
+    margin: clamp(2rem, 8vh, 5rem) auto 0;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .admin-login-wrap h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin: 0 0 0.45rem;
+  }
+
+  .admin-login-sub {
+    margin: 0 0 1.5rem;
+    font-size: 0.92rem;
+    color: var(--color-ink-muted);
+  }
+
+  .admin-alert {
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-brand);
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand-text);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  /* Onglets navigation atelier */
+  .admin-tabs {
+    display: flex;
+    gap: 0.35rem;
+    border-bottom: 1px solid var(--color-hairline);
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .admin-tab {
+    position: relative;
+    padding: 0.75rem 1.05rem;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .admin-tab.is-active {
+    color: var(--color-ink);
+  }
+
+  .admin-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--color-ink);
+  }
+
+  /* En-tête de section */
+  .admin-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .admin-head h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  }
+
+  .admin-head__meta {
+    margin: 0.2rem 0 0;
+    font-size: 0.86rem;
+    color: var(--color-ink-muted);
+  }
+
+  /* Liste des œuvres */
+  .admin-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .admin-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .admin-row__thumb {
+    width: 64px;
+    height: 80px;
+    object-fit: cover;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .admin-row__info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .admin-row__title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-row__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .admin-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.5rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink-muted);
+    background-color: var(--color-bg);
+  }
+
+  .admin-pill--live {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  .admin-pill--warn {
+    border-color: var(--color-brand);
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand-text);
+  }
+
+  .admin-row__actions {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .admin-btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .admin-btn-sm:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .admin-btn-sm--danger {
+    border-color: var(--color-brand);
+    color: var(--color-brand-text);
+  }
+
+  .admin-btn-sm--danger:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-brand-ink);
+  }
+
+  /* Formulaires éditeur & réglages */
+  .admin-card {
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-hairline);
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+  }
+
+  .admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .admin-fieldset {
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+    padding: 1.15rem 0 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .admin-fieldset:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .admin-fieldset legend {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .admin-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .admin-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .admin-field label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .admin-field input,
+  .admin-field select,
+  .admin-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 0.94rem;
+  }
+
+  .admin-field textarea {
+    min-height: 88px;
+    resize: vertical;
+  }
+
+  .admin-hint {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+  }
+
+  .admin-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.4rem;
+  }
+
+  .admin-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .admin-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-ink);
+  }
+
+  /* Upload visuel */
+  .admin-upload-box {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.85rem;
+    background-color: var(--color-bg);
+    border: 1px dashed var(--color-border-strong);
+  }
+
+  .admin-upload-preview {
+    width: 96px;
+    height: 120px;
+    object-fit: cover;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .admin-upload-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .admin-upload-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Lignes formats & stocks */
+  .admin-variants {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .admin-variant-row {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: end;
+    padding: 0.75rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .admin-form-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .admin-form-footer__right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* Commandes */
+  .admin-order-card {
+    padding: 1rem;
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .admin-order-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .admin-order-items {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--color-ink-muted);
+  }
+
+  .admin-empty {
+    padding: 2.25rem 1.25rem;
+    text-align: center;
+    border: 1px solid var(--color-hairline);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-ink-muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 720px) {
+    .admin-row {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .admin-row__thumb {
+      width: 56px;
+      height: 70px;
+    }
+
+    .admin-row__actions {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+    }
+
+    .admin-grid-2,
+    .admin-grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    .admin-variant-row {
+      grid-template-columns: 1fr;
+    }
+
+    .admin-upload-box {
+      grid-template-columns: 76px minmax(0, 1fr);
+    }
+
+    .admin-upload-preview {
+      width: 76px;
+      height: 96px;
+    }
+  }
+}

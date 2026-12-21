@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr" data-base="/">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' https://zkqsokraeicxwomztrrv.supabase.co; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Espace Atelier · Ophé.B</title>
+  <meta name="description" content="Espace d’administration privé de la galerie Ophé.B." />
+  <meta name="theme-color" content="#FAFAF8" />
+  <link rel="icon" type="image/png" href="/assets/brand/logo-opheb-seal.png" />
+
+  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,500,600,700,800|dm-sans:400,500,600,700&display=swap" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base-floor.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+  <link rel="stylesheet" href="/styles/overlays.css" />
+  <link rel="stylesheet" href="/styles/admin.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <header class="admin-bar">
+    <div class="container admin-bar__inner">
+      <a href="/admin.html" class="admin-bar__brand" aria-label="Ophé.B, Espace Atelier">
+        <img src="/assets/brand/logo-opheb-ink.png" alt="Ophé.B" width="720" height="416" class="brand-mark__img" />
+        <span class="admin-bar__tag">Atelier</span>
+      </a>
+      <div class="admin-bar__actions">
+        <a href="/index.html" target="_blank" rel="noopener noreferrer" class="admin-btn-sm">Voir le site ↗</a>
+        <button type="button" id="logoutBtn" class="admin-btn-sm is-hidden">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="admin-shell">
+    <div class="container">
+      <!-- ÉCRAN DE CONNEXION -->
+      <section id="loginView" class="admin-login-wrap" aria-labelledby="loginTitle">
+        <h1 id="loginTitle" class="display-title">ESPACE ATELIER</h1>
+        <p class="admin-login-sub">Connectez-vous pour gérer vos œuvres, vos tarifs et vos stocks.</p>
+
+        <div id="loginError" class="admin-alert is-hidden" role="alert"></div>
+
+        <form id="loginForm" class="admin-form" novalidate>
+          <div class="admin-field">
+            <label for="loginEmail">Adresse e-mail</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="username" required />
+          </div>
+          <div class="admin-field">
+            <label for="loginPassword">Mot de passe</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn-gallery btn-gallery--wide">Se connecter</button>
+        </form>
+      </section>
+
+      <!-- TABLEAU DE BORD CONNECTÉ -->
+      <section id="appView" class="is-hidden" aria-label="Gestion de la galerie">
+        <nav class="admin-tabs" role="tablist" aria-label="Sections de l’atelier">
+          <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-admin-tab="artworks">Œuvres</button>
+          <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="settings">Boutique &amp; tarifs</button>
+          <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="orders">Commandes</button>
+        </nav>
+
+        <!-- ONGLET 1 : ŒUVRES -->
+        <div id="panelArtworks" role="tabpanel">
+          <div id="artworksListView">
+            <div class="admin-head">
+              <div>
+                <h2 class="display-title">VOS ŒUVRES</h2>
+                <p class="admin-head__meta" id="artworksCountMeta">Chargement…</p>
+              </div>
+              <button type="button" id="newArtworkBtn" class="btn-gallery">+ Nouvelle œuvre</button>
+            </div>
+            <div id="artworksList" class="admin-list"></div>
+          </div>
+
+          <div id="artworkEditorView" class="admin-card is-hidden">
+            <div class="admin-head">
+              <h2 class="display-title" id="editorHeading">NOUVELLE ŒUVRE</h2>
+              <button type="button" id="cancelEditBtn" class="admin-btn-sm">← Retour à la liste</button>
+            </div>
+
+            <div id="editorError" class="admin-alert is-hidden" role="alert"></div>
+
+            <form id="artworkForm" class="admin-form" novalidate>
+              <fieldset class="admin-fieldset">
+                <legend>Visuels</legend>
+                <div class="admin-upload-box">
+                  <img id="mainImgPreview" class="admin-upload-preview" src="/assets/artworks/summer-2026.jpg" alt="Aperçu principal" width="96" height="120" />
+                  <div class="admin-upload-controls">
+                    <div class="admin-upload-actions">
+                      <button type="button" id="pickMainImgBtn" class="admin-btn-sm">Choisir une photo</button>
+                      <input id="mainImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="is-hidden" />
+                    </div>
+                    <p class="admin-hint" id="mainImgStatus">JPG, PNG, WebP ou AVIF · 4 Mo max.</p>
+                  </div>
+                </div>
+
+                <div class="admin-upload-box">
+                  <img id="roomImgPreview" class="admin-upload-preview is-hidden" src="/assets/hero-summer.jpg" alt="Aperçu en situation" width="96" height="120" />
+                  <div class="admin-upload-controls">
+                    <div class="admin-upload-actions">
+                      <button type="button" id="pickRoomImgBtn" class="admin-btn-sm">Photo en situation (optionnel)</button>
+                      <button type="button" id="clearRoomImgBtn" class="admin-btn-sm is-hidden">Retirer</button>
+                      <input id="roomImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="is-hidden" />
+                    </div>
+                    <p class="admin-hint" id="roomImgStatus">Pour l’onglet « En situation » sur la fiche.</p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="admin-fieldset">
+                <legend>Présentation</legend>
+                <div class="admin-grid-2">
+                  <div class="admin-field">
+                    <label for="artTitle">Titre de l’œuvre</label>
+                    <input id="artTitle" name="title" type="text" maxlength="120" required />
+                  </div>
+                  <div class="admin-field">
+                    <label for="artCategory">Style</label>
+                    <select id="artCategory" name="category">
+                      <option value="pop">Pop &amp; Humour</option>
+                      <option value="musique-nature">Musique &amp; Nature</option>
+                      <option value="sur-mesure">Sur mesure</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="admin-grid-3">
+                  <div class="admin-field">
+                    <label for="artYear">Année</label>
+                    <input id="artYear" name="year" type="text" maxlength="8" value="2026" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="artNum">Numéro (ex. 10)</label>
+                    <input id="artNum" name="catalog_num" type="text" maxlength="6" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="artOrder">Ordre en galerie</label>
+                    <input id="artOrder" name="sort_order" type="number" min="1" max="9999" value="10" />
+                  </div>
+                </div>
+
+                <div class="admin-field">
+                  <label for="artSlug">Adresse web (slug)</label>
+                  <input id="artSlug" name="slug" type="text" maxlength="72" required />
+                  <p class="admin-hint">Lien public automatique : /oeuvres/<span id="slugPreview">mon-oeuvre</span></p>
+                </div>
+
+                <div class="admin-field">
+                  <label for="artNote">Description courte</label>
+                  <textarea id="artNote" name="note" maxlength="300" placeholder="Quelques mots sur l’illustration, l’inspiration ou l’édition."></textarea>
+                </div>
+
+                <div class="admin-field">
+                  <label for="artPaper">Papier &amp; tirage</label>
+                  <input id="artPaper" name="paper" type="text" maxlength="140" value="Papier coton mat 300 g · Tirage signé" />
+                </div>
+
+                <div class="admin-checks">
+                  <label class="admin-check"><input id="artPublished" type="checkbox" checked /><span>Publiée en galerie</span></label>
+                  <label class="admin-check"><input id="artCustom" type="checkbox" /><span>Création sur mesure (sur devis)</span></label>
+                  <label class="admin-check"><input id="artFeatured" type="checkbox" /><span>Mise en avant accueil</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="admin-fieldset">
+                <legend>Tarifs &amp; Gestion des stocks</legend>
+                <div class="admin-grid-2">
+                  <div class="admin-field">
+                    <label for="artStockMode">Mode de stock</label>
+                    <select id="artStockMode" name="stock_mode">
+                      <option value="on_demand">À la demande (illimité)</option>
+                      <option value="limited">Stock limité (exemplaires comptés)</option>
+                    </select>
+                  </div>
+                  <div class="admin-field is-hidden" id="outOfStockBehaviorField">
+                    <label for="artOutBehavior">Quand le stock arrive à 0</label>
+                    <select id="artOutBehavior" name="out_of_stock_behavior">
+                      <option value="show_sold_out">Laisser affiché avec « Épuisé »</option>
+                      <option value="hide">Masquer automatiquement de la galerie</option>
+                    </select>
+                  </div>
+                </div>
+
+                <p class="admin-hint">Laissez le prix vide pour afficher « Prix à définir » sur le site.</p>
+
+                <div class="admin-variants" id="variantsRows">
+                  <div class="admin-variant-row" data-format="a4">
+                    <label class="admin-check"><input type="checkbox" data-v-active checked /><span>A4</span></label>
+                    <div class="admin-field">
+                      <label for="priceA4">Prix A4 (€)</label>
+                      <input id="priceA4" type="number" step="0.01" min="0" max="9999" data-v-price placeholder="À définir" />
+                    </div>
+                    <div class="admin-field is-hidden" data-v-stock-wrap>
+                      <label for="stockA4">Stock A4</label>
+                      <input id="stockA4" type="number" min="0" max="9999" data-v-stock placeholder="0" />
+                    </div>
+                  </div>
+
+                  <div class="admin-variant-row" data-format="a3">
+                    <label class="admin-check"><input type="checkbox" data-v-active checked /><span>A3</span></label>
+                    <div class="admin-field">
+                      <label for="priceA3">Prix A3 (€)</label>
+                      <input id="priceA3" type="number" step="0.01" min="0" max="9999" data-v-price placeholder="À définir" />
+                    </div>
+                    <div class="admin-field is-hidden" data-v-stock-wrap>
+                      <label for="stockA3">Stock A3</label>
+                      <input id="stockA3" type="number" min="0" max="9999" data-v-stock placeholder="0" />
+                    </div>
+                  </div>
+
+                  <div class="admin-variant-row" data-format="50x70">
+                    <label class="admin-check"><input type="checkbox" data-v-active checked /><span>50 × 70</span></label>
+                    <div class="admin-field">
+                      <label for="price50x70">Prix 50 × 70 (€)</label>
+                      <input id="price50x70" type="number" step="0.01" min="0" max="9999" data-v-price placeholder="À définir" />
+                    </div>
+                    <div class="admin-field is-hidden" data-v-stock-wrap>
+                      <label for="stock50x70">Stock 50 × 70</label>
+                      <input id="stock50x70" type="number" min="0" max="9999" data-v-stock placeholder="0" />
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="admin-form-footer">
+                <button type="button" id="deleteArtworkBtn" class="admin-btn-sm admin-btn-sm--danger is-hidden">Supprimer</button>
+                <div class="admin-form-footer__right">
+                  <button type="button" id="cancelEditFootBtn" class="admin-btn-sm">Annuler</button>
+                  <button type="submit" id="saveArtworkBtn" class="btn-gallery">Enregistrer</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ONGLET 2 : BOUTIQUE & TARIFS GLOBAUX -->
+        <div id="panelSettings" class="admin-card is-hidden" role="tabpanel">
+          <div class="admin-head">
+            <div>
+              <h2 class="display-title">BOUTIQUE &amp; COORDONNÉES</h2>
+              <p class="admin-head__meta">Les changements s’appliquent automatiquement partout sur le site.</p>
+            </div>
+          </div>
+
+          <div id="settingsError" class="admin-alert is-hidden" role="alert"></div>
+
+          <form id="settingsForm" class="admin-form" novalidate>
+            <fieldset class="admin-fieldset">
+              <legend>Contact &amp; Ouverture</legend>
+              <div class="admin-grid-2">
+                <div class="admin-field">
+                  <label for="setEmail">Adresse e-mail professionnelle</label>
+                  <input id="setEmail" name="contact_email" type="email" maxlength="120" required />
+                </div>
+                <div class="admin-field">
+                  <label for="setLocation">Localisation affichée</label>
+                  <input id="setLocation" name="location" type="text" maxlength="80" required />
+                </div>
+              </div>
+              <div class="admin-checks">
+                <label class="admin-check"><input id="setShopOpen" type="checkbox" checked /><span>Boutique ouverte aux commandes</span></label>
+              </div>
+              <div class="admin-field">
+                <label for="setNotice">Message d’absence / vacances (optionnel)</label>
+                <input id="setNotice" name="vacation_notice" type="text" maxlength="240" placeholder="Ex. Expéditions de retour le 15 août" />
+              </div>
+            </fieldset>
+
+            <fieldset class="admin-fieldset">
+              <legend>Suppléments encadrement (€)</legend>
+              <p class="admin-hint">Laissez vide pour afficher « Option » tant que les tarifs cadres ne sont pas fixés.</p>
+              <div class="admin-grid-3">
+                <div class="admin-field">
+                  <label for="setFrameA4">Cadre A4 (€)</label>
+                  <input id="setFrameA4" type="number" step="0.01" min="0" max="9999" placeholder="Option" />
+                </div>
+                <div class="admin-field">
+                  <label for="setFrameA3">Cadre A3 (€)</label>
+                  <input id="setFrameA3" type="number" step="0.01" min="0" max="9999" placeholder="Option" />
+                </div>
+                <div class="admin-field">
+                  <label for="setFrame50x70">Cadre 50 × 70 (€)</label>
+                  <input id="setFrame50x70" type="number" step="0.01" min="0" max="9999" placeholder="Option" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="admin-fieldset">
+              <legend>Livraison (€)</legend>
+              <div class="admin-grid-2">
+                <div class="admin-field">
+                  <label for="setShipFee">Frais de port standard (€)</label>
+                  <input id="setShipFee" type="number" step="0.01" min="0" max="9999" placeholder="À définir" />
+                </div>
+                <div class="admin-field">
+                  <label for="setShipFree">Livraison offerte dès (€)</label>
+                  <input id="setShipFree" type="number" step="0.01" min="0" max="9999" placeholder="À définir" />
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="admin-form-footer">
+              <span></span>
+              <button type="submit" id="saveSettingsBtn" class="btn-gallery">Enregistrer les réglages</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ONGLET 3 : COMMANDES -->
+        <div id="panelOrders" class="is-hidden" role="tabpanel">
+          <div class="admin-head">
+            <div>
+              <h2 class="display-title">COMMANDES</h2>
+              <p class="admin-head__meta">Les paiements Stripe apparaîtront automatiquement ici dès l’activation de la brique paiement.</p>
+            </div>
+          </div>
+          <div id="ordersList" class="admin-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/admin/main.js"></script>
+</body>
+</html>
