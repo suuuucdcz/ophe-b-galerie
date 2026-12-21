@@ -1,4 +1,4 @@
 Contact: mailto:bonjour@opheb-atelier.fr
 Expires: 2027-12-20T00:00:00.000Z
 Preferred-Languages: fr, en
-Canonical: https://suuuucdcz.github.io/ophe-b-galerie/.well-known/security.txt
+Canonical: https://ophe-b-galerie.netlify.app/.well-known/security.txt

@@ -24,4 +24,4 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://suuuucdcz.github.io/ophe-b-galerie/sitemap.xml
+Sitemap: https://ophe-b-galerie.netlify.app/sitemap.xml
