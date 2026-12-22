@@ -317,7 +317,7 @@ begin
   from public.page_views_daily
   where view_date >= v_start;
 
-  select coalesce(jsonb_agg(jsonb_build_object('date', d.dt::text, 'views', coalesce(pv.v, 0)) order by d.dt), '[]'::jsonb)
+  select coalesce(jsonb_agg(jsonb_build_object('date', (d.dt::date)::text, 'views', coalesce(pv.v, 0)) order by d.dt), '[]'::jsonb)
   into v_daily
   from generate_series(v_start, v_today, interval '1 day') as d(dt)
   left join (
