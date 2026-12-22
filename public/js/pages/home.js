@@ -131,6 +131,11 @@ function syncHomeCatalog() {
     }
     card.classList.remove('is-hidden');
     card.setAttribute('href', artworkHref(art));
+    const imgEl = $('.showcase-card__media img', card);
+    if (imgEl) {
+      const targetSrc = card.classList.contains('showcase-card--wide') && art.roomImage ? art.roomImage : art.image;
+      imgEl.src = assetUrl(targetSrc);
+    }
     const titleEl = $('.showcase-card__title', card);
     if (titleEl) titleEl.textContent = art.title;
     const priceEl = $('.showcase-card__aside > span', card);

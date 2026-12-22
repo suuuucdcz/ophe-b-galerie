@@ -60,7 +60,9 @@ function absoluteImage(origin: string, imageUrl: string): string {
 
 function relImage(imageUrl: string): string {
   if (imageUrl.startsWith("https://")) return imageUrl;
-  return imageUrl.startsWith("/") ? imageUrl : `/${imageUrl}`;
+  const normalized = imageUrl.startsWith("/") ? imageUrl : `/${imageUrl}`;
+  const sep = normalized.includes("?") ? "&" : "?";
+  return `${normalized}${sep}v=20261222`;
 }
 
 function buildArtworkSchema(origin: string, art: SeoArtwork) {

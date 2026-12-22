@@ -70,7 +70,9 @@ export function createArtworksController(onUnauthorized) {
   };
 
   const syncImagePreviews = () => {
-    if (imageState.mainUrl) mainPreview.src = assetUrl(imageState.mainUrl);
+    const hasMain = Boolean(imageState.mainUrl);
+    if (hasMain) mainPreview.src = assetUrl(imageState.mainUrl);
+    mainPreview.classList.toggle('is-hidden', !hasMain);
     const hasRoom = Boolean(imageState.roomUrl);
     if (hasRoom) roomPreview.src = assetUrl(imageState.roomUrl);
     roomPreview.classList.toggle('is-hidden', !hasRoom);

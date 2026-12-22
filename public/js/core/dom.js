@@ -4,6 +4,7 @@
 
 const STORAGE_IMAGE_PREFIX =
   'https://zkqsokraeicxwomztrrv.supabase.co/storage/v1/object/public/artworks/';
+const ASSET_VERSION = '20261222';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -43,7 +44,8 @@ export function isSafeImageUrl(raw) {
 export function assetUrl(path) {
   const value = String(path || '').trim();
   if (value.startsWith(STORAGE_IMAGE_PREFIX)) return value;
-  return `${getBase()}${value}`;
+  const sep = value.includes('?') ? '&' : '?';
+  return `${getBase()}${value}${sep}v=${ASSET_VERSION}`;
 }
 
 export const pageUrl = (path) => `${getBase()}${path}`;
