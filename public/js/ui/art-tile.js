@@ -26,14 +26,17 @@ export function buildArtTile(art, index = 0) {
   ];
 
   if (art.roomImage) {
+    const rw = art.roomW || 1344;
+    const rh = art.roomH || 756;
+    const roomClass = rw <= rh ? 'art-tile__room is-room-centered' : 'art-tile__room';
     stageChildren.push(
       el('img', {
         src: assetUrl(art.roomImage),
         alt: '',
-        width: art.roomW || 1344,
-        height: art.roomH || 756,
+        width: rw,
+        height: rh,
         loading: 'lazy',
-        class: 'art-tile__room',
+        class: roomClass,
         'aria-hidden': 'true'
       })
     );

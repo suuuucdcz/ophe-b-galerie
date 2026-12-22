@@ -135,6 +135,10 @@
     transition: opacity var(--dur-base-live) var(--ease-live);
   }
 
+  .artwork-room-img.is-room-centered {
+    object-position: center;
+  }
+
   .artwork-canvas.is-room-mode .artwork-room-img {
     opacity: 1;
     pointer-events: auto;

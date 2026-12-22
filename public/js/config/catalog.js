@@ -7,7 +7,7 @@ import { deepFreeze, FALLBACK_CATALOG } from './catalog-fallback.js';
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CODE_RE = /^[a-z0-9-]+$/;
-const ALLOWED_CATS = new Set(['pop', 'musique-nature', 'sur-mesure']);
+const ALLOWED_CATS = new Set(['pop', 'nature', 'fetes', 'musique', 'solidaires', 'sur-mesure']);
 
 let activeCatalog = FALLBACK_CATALOG;
 let hydrated = false;

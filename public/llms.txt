@@ -23,20 +23,50 @@
 
 ## Pages principales
 - [Accueil · Ophé.B](https://ophe-b-galerie.netlify.app/): Présentation de l’atelier, sélection d’affiches encadrées et projets d’identité visuelle.
-- [Galerie d’affiches](https://ophe-b-galerie.netlify.app/galerie.html): Collection complète filtrable par style (Pop & Humour, Musique & Nature, Sur mesure).
+- [Galerie d’affiches](https://ophe-b-galerie.netlify.app/galerie.html): Collection complète filtrable en 6 catégories (Pop & Graphique, Nature & Lieux, Fêtes & Saisons, Musique, Éditions solidaires, Sur mesure).
 - [Création sur mesure](https://ophe-b-galerie.netlify.app/sur-mesure.html): Commande d’identité visuelle, carte de visite, affiche ou illustration unique.
 - [L’Atelier & Identité](https://ophe-b-galerie.netlify.app/atelier.html): Démarche artistique, réalisations de design graphique (*Quai d’Astrée*, *Juliette*) et contact direct.
 
-## Collection d’œuvres (catalogue initial)
+## Collection d’œuvres (27 créations)
+
+### Pop & Graphique
 - [Summer 2026](https://ophe-b-galerie.netlify.app/oeuvres/summer-2026): Duo rose poudré & orange solaire, crabe symétrique et palmiers d’été.
 - [Homard sur ses toilettes](https://ophe-b-galerie.netlify.app/oeuvres/homard-toilettes): Illustration pop et humour — « Juste un homard qui te souhaite une belle journée. »
 - [Coin Coin Queen](https://ophe-b-galerie.netlify.app/oeuvres/coin-coin-queen): Couronne, lunettes cœur et rose signature Ophé.B.
+- [Open Your Eyes](https://ophe-b-galerie.netlify.app/oeuvres/open-your-eyes): Timbre-poste terracotta, bocal curieux et tentacules de poulpe orange brillant.
+- [Orange](https://ophe-b-galerie.netlify.app/oeuvres/orange-portrait): Portrait de profil au trait noir organique, couronne de pétales et disques orange vif.
+
+### Nature & Lieux
+- [Chalmazel](https://ophe-b-galerie.netlify.app/oeuvres/chalmazel): Hommage à la station de ski de Chalmazel (Loire 42) — télésiège, sapins enneigés et chalet Les Épilobes.
+- [Un peu, beaucoup, à la folie](https://ophe-b-galerie.netlify.app/oeuvres/un-peu-beaucoup-a-la-folie): Marguerite rose dessinée sur lettrage bulle ton sur ton.
+- [Cœur d’Artichaut](https://ophe-b-galerie.netlify.app/oeuvres/coeur-artichaut): Illustration botanique sur papier vergé naturel 290 g.
+- [L’Oiseau](https://ophe-b-galerie.netlify.app/oeuvres/oiseau-botanique): Oiseau huppé bleu pétrole et rouille sur feuillage botanique blanc, fond pêche poudré.
+- [Combattant I (Magenta)](https://ophe-b-galerie.netlify.app/oeuvres/combattant-magenta): Série Combattants (01/03) sur fond noir profond.
+- [Combattant II (Violet)](https://ophe-b-galerie.netlify.app/oeuvres/combattant-violet): Série Combattants (02/03) sur fond noir profond.
+- [Combattant III (Azur)](https://ophe-b-galerie.netlify.app/oeuvres/combattant-azur): Série Combattants (03/03) sur fond noir profond.
+
+### Fêtes & Saisons
 - [Halloween](https://ophe-b-galerie.netlify.app/oeuvres/halloween): Damier ondulé rose, bouquet curieux et fantômes espiègles.
+- [Boo !](https://ophe-b-galerie.netlify.app/oeuvres/boo-halloween): Citrouille rose pop, fantôme complice, bougies allumées et fiole curieuse.
+- [Joyeuses Pâques](https://ophe-b-galerie.netlify.app/oeuvres/joyeuses-paques): Œuf ruban rose, oreilles de lapin, couronne de fleurs bleues et abeille.
+- [Happy Easter (Lapin & Tulipes)](https://ophe-b-galerie.netlify.app/oeuvres/happy-easter): Triptyque printanier rose et orange : lapin curieux, panier d’œufs et tulipes.
+- [Joyeuses Fêtes](https://ophe-b-galerie.netlify.app/oeuvres/joyeuses-fetes): Table de réveillon sur fond vert sauge, bougies torsadées et chat curieux.
+- [Joyeux Noël](https://ophe-b-galerie.netlify.app/oeuvres/joyeux-noel): Façades d’hiver sous la neige, fenêtres illuminées et bonhomme de neige.
+- [Carnaval](https://ophe-b-galerie.netlify.app/oeuvres/carnaval): Masque vénitien au trait blanc délicat sur drapé satin vert émeraude.
+
+### Musique
 - [Fête la Musique](https://ophe-b-galerie.netlify.app/oeuvres/fete-la-musique): Illustration musicale colorée — « Que la musique fasse vibrer vos cœurs ! »
 - [Fête de la Musique (Vinyle)](https://ophe-b-galerie.netlify.app/oeuvres/fete-musique-vinyle): Trait blanc organique et platine vinyle sur ambiance chaude.
-- [Boobs Gang (Octobre Rose)](https://ophe-b-galerie.netlify.app/oeuvres/boobs-gang): Édition solidaire Octobre Rose, marguerites dessinées à la main.
-- [Cœur d’Artichaut](https://ophe-b-galerie.netlify.app/oeuvres/coeur-artichaut): Illustration botanique sur papier vergé naturel 290 g.
+- [Fête de la Musique (Terracotta)](https://ophe-b-galerie.netlify.app/oeuvres/fete-musique-terracotta): Édition monochrome terracotta et pêche autour d’une platine vinyle Summer Vibes.
+
+### Éditions solidaires
+- [Boobs Gang (Marguerites)](https://ophe-b-galerie.netlify.app/oeuvres/boobs-gang): Édition solidaire Octobre Rose, marguerites dessinées à la main.
+- [Boobs Gang (Silhouettes)](https://ophe-b-galerie.netlify.app/oeuvres/boobs-gang-silhouettes): Édition solidaire Octobre Rose, fond rose framboise et traits blancs.
+- [Octobre Rose](https://ophe-b-galerie.netlify.app/oeuvres/octobre-rose): Affiche typographique solidaire rose sur blanc.
+
+### Sur mesure
 - [Léandre (Naissance)](https://ophe-b-galerie.netlify.app/oeuvres/leandre-naissance): Affiche de naissance illustrée sur mesure (prénom, date, animaux).
+- [Montgolfière (Naissance)](https://ophe-b-galerie.netlify.app/oeuvres/welcome-montgolfiere): Affiche de naissance personnalisable (montgolfière sauge, ourson et lapin).
 
 ## Informations légales & conformité
 - [Conditions Générales de Vente (CGV)](https://ophe-b-galerie.netlify.app/cgv.html)

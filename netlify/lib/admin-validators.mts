@@ -16,8 +16,11 @@ function isValidEmail(raw: string): boolean {
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
-  pop: "Pop & Humour",
-  "musique-nature": "Musique & Nature",
+  pop: "Pop & Graphique",
+  nature: "Nature & Lieux",
+  fetes: "Fêtes & Saisons",
+  musique: "Musique",
+  solidaires: "Éditions solidaires",
   "sur-mesure": "Sur mesure",
 };
 

@@ -19,6 +19,7 @@ import {
 import { classifyReferrer, normalizeTrackedPath } from '../netlify/functions/track.mts';
 import { eur, isSafeImageUrl, isSafeUrl } from '../public/js/core/dom.js';
 import { computeShipping } from '../public/js/config/catalog.js';
+import { FALLBACK_CATALOG } from '../public/js/config/catalog-fallback.js';
 
 describe('1. Currency formatting & strict price/shipping validation', () => {
   it('formats floating-point euro arithmetic without precision noise', () => {
@@ -208,5 +209,28 @@ describe('4. Upload magic-byte & URL security guards', () => {
       sb
     );
     assert.ok('error' in badArt);
+  });
+
+  it('accepts all 6 refined gallery categories and rejects removed legacy slugs', () => {
+    const sb = 'https://zkqsokraeicxwomztrrv.supabase.co';
+    const expectedCats = ['pop', 'nature', 'fetes', 'musique', 'solidaires', 'sur-mesure'];
+    for (const cat of expectedCats) {
+      const res = validateArtworkPayload(
+        { title: 'Test', category: cat, image_url: 'assets/artworks/chalmazel.jpg' },
+        sb
+      );
+      assert.ok('data' in res, `category ${cat} should be accepted`);
+    }
+
+    const legacy = validateArtworkPayload(
+      { title: 'Test', category: 'musique-nature', image_url: 'assets/artworks/chalmazel.jpg' },
+      sb
+    );
+    assert.ok('error' in legacy);
+
+    assert.equal(FALLBACK_CATALOG.artworks.length, 27);
+    for (const art of FALLBACK_CATALOG.artworks) {
+      assert.ok(expectedCats.includes(art.category), `fallback artwork ${art.id} has valid category ${art.category}`);
+    }
   });
 });

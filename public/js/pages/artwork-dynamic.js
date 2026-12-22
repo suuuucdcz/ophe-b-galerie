@@ -35,10 +35,13 @@ function syncDynamicImages(art) {
   const roomTab = $('[data-stage-mode="room"]');
   const hasRoom = Boolean(art.roomImage && roomImg);
   if (hasRoom) {
+    const rw = art.roomW || 1344;
+    const rh = art.roomH || 756;
     roomImg.src = assetUrl(art.roomImage);
     roomImg.alt = `${art.title} encadrée en situation`;
-    roomImg.width = art.roomW || 1344;
-    roomImg.height = art.roomH || 756;
+    roomImg.width = rw;
+    roomImg.height = rh;
+    roomImg.classList.toggle('is-room-centered', rw <= rh);
   }
   if (roomImg) roomImg.classList.toggle('is-hidden', !hasRoom);
   if (roomTab) roomTab.classList.toggle('is-hidden', !hasRoom);
