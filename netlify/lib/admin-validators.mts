@@ -114,6 +114,44 @@ export function isAllowedImageUrl(raw: string, supabaseUrl: string): boolean {
   return false;
 }
 
+function buildValidatedVariants(
+  rawVariants: unknown,
+  stockMode: "on_demand" | "limited"
+): { variants: ValidatedVariant[] } | { error: string } {
+  const variantByCode = new Map<string, Record<string, unknown>>();
+  if (Array.isArray(rawVariants)) {
+    for (const item of rawVariants) {
+      if (!item || typeof item !== "object") continue;
+      const code = cleanStr((item as Record<string, unknown>).format_code, 16);
+      if (Object.hasOwn(FORMAT_DEFAULTS, code)) {
+        variantByCode.set(code, item as Record<string, unknown>);
+      }
+    }
+  }
+
+  const variants: ValidatedVariant[] = [];
+  for (const [code, meta] of Object.entries(FORMAT_DEFAULTS)) {
+    const entry = variantByCode.get(code) || {};
+    const priceCents = eurToCents(entry.price_eur);
+    if (priceCents !== null && priceCents < 100) {
+      return {
+        error: `Le prix du format ${meta.label} doit être d’au moins 1 € (ou laissé vide pour « Prix à définir »).`,
+      };
+    }
+    variants.push({
+      format_code: code,
+      format_label: meta.label,
+      dimensions_label: meta.dims,
+      price_cents: priceCents,
+      frame_add_cents: null,
+      stock_qty: stockMode === "limited" ? parseStockQty(entry.stock_qty) ?? 0 : null,
+      sort_order: meta.sort_order,
+      is_active: entry.is_active !== false,
+    });
+  }
+  return { variants };
+}
+
 export function validateArtworkPayload(
   raw: Record<string, unknown>,
   supabaseUrl: string
@@ -141,31 +179,8 @@ export function validateArtworkPayload(
 
   const stockMode = raw.stock_mode === "limited" ? "limited" : "on_demand";
   const outBehavior = raw.out_of_stock_behavior === "hide" ? "hide" : "show_sold_out";
-
-  const rawVariants = Array.isArray(raw.variants) ? raw.variants : [];
-  const variantByCode = new Map<string, Record<string, unknown>>();
-  for (const item of rawVariants) {
-    if (item && typeof item === "object") {
-      const code = cleanStr((item as Record<string, unknown>).format_code, 16);
-      if (Object.hasOwn(FORMAT_DEFAULTS, code)) {
-        variantByCode.set(code, item as Record<string, unknown>);
-      }
-    }
-  }
-
-  const variants: ValidatedVariant[] = Object.entries(FORMAT_DEFAULTS).map(([code, meta]) => {
-    const entry = variantByCode.get(code) || {};
-    return {
-      format_code: code,
-      format_label: meta.label,
-      dimensions_label: meta.dims,
-      price_cents: eurToCents(entry.price_eur),
-      frame_add_cents: null,
-      stock_qty: stockMode === "limited" ? parseStockQty(entry.stock_qty) ?? 0 : null,
-      sort_order: meta.sort_order,
-      is_active: entry.is_active !== false,
-    };
-  });
+  const builtVariants = buildValidatedVariants(raw.variants, stockMode);
+  if ("error" in builtVariants) return builtVariants;
 
   return {
     data: {
@@ -191,7 +206,7 @@ export function validateArtworkPayload(
         stock_mode: stockMode,
         out_of_stock_behavior: outBehavior,
       },
-      variants,
+      variants: builtVariants.variants,
     },
   };
 }

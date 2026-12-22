@@ -4,7 +4,7 @@
 
 import { hydrateCatalog, subscribeCatalog } from './config/catalog.js';
 import { clearCart } from './core/cart-store.js';
-import { $, $$ } from './core/dom.js';
+import { $, $$, el } from './core/dom.js';
 import { initHeader } from './ui/header.js';
 import { initLayers } from './ui/layers.js';
 import { initCartDrawer } from './ui/cart-drawer.js';
@@ -26,12 +26,37 @@ function syncContactSlots(cat) {
   });
 }
 
+function syncShopNotice(cat) {
+  const existing = $('#shopNoticeBar');
+  const message =
+    cat.vacationNotice ||
+    (cat.shopOpen === false ? 'La boutique en ligne est momentanément en pause.' : '');
+  if (!message) {
+    if (existing) existing.remove();
+    return;
+  }
+  if (existing) {
+    const textEl = $('p', existing);
+    if (textEl) textEl.textContent = message;
+    return;
+  }
+  const header = $('#siteHeader');
+  if (!header) return;
+  const bar = el('div', { class: 'shop-notice-bar', id: 'shopNoticeBar', role: 'status' }, [
+    el('p', { class: 'container', text: message })
+  ]);
+  header.insertAdjacentElement('afterend', bar);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initLayers();
   initCartDrawer();
 
-  subscribeCatalog(syncContactSlots);
+  subscribeCatalog((cat) => {
+    syncContactSlots(cat);
+    syncShopNotice(cat);
+  });
   void hydrateCatalog();
 
   if ($('#expoHeroStage') || $('#shelfTrack')) {

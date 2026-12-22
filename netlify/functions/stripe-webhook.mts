@@ -46,6 +46,9 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   }
 
   const rawBody = await req.text();
+  if (rawBody.length > 512_000) {
+    return jsonResponse({ error: "Payload webhook trop volumineux." }, 413);
+  }
   const sigHeader = req.headers.get("stripe-signature") || "";
 
   if (!verifyStripeSignature(rawBody, sigHeader, webhookSecret)) {

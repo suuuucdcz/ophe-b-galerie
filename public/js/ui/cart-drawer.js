@@ -4,6 +4,7 @@
 
 import {
   artworkHref,
+  computeShipping,
   getArt,
   getCatalog,
   getFmt,
@@ -52,16 +53,6 @@ function ensureCgvCheckbox(foot, checkoutBtn, show) {
     foot.insertBefore(box, checkoutBtn);
   }
   box.classList.remove('is-hidden');
-}
-
-function computeShipping(cat, subtotal) {
-  const fee = typeof cat.shippingFee === 'number' && cat.shippingFee > 0 ? cat.shippingFee : 0;
-  const threshold =
-    typeof cat.freeShippingThreshold === 'number' && cat.freeShippingThreshold > 0
-      ? cat.freeShippingThreshold
-      : null;
-  const shipping = threshold !== null && subtotal >= threshold ? 0 : fee;
-  return { fee, threshold, shipping };
 }
 
 function updateShippingMeter(subtotal, allPriced, ship) {

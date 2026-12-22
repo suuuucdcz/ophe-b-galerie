@@ -149,8 +149,9 @@ export function verifyStripeSignature(
     if (key === "v1" && /^[0-9a-f]{64}$/i.test(val)) signatures.push(val);
   }
 
+  if (!/^\d{9,12}$/.test(timestamp) || !signatures.length) return false;
   const tsNum = Number(timestamp);
-  if (!Number.isInteger(tsNum) || !signatures.length) return false;
+  if (!Number.isSafeInteger(tsNum)) return false;
 
   const nowSec = Math.floor(Date.now() / 1000);
   if (Math.abs(nowSec - tsNum) > toleranceSeconds) return false;

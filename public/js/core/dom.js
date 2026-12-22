@@ -22,9 +22,12 @@ export function getBase() {
 
 export function isSafeImageUrl(raw) {
   const value = String(raw || '').trim();
-  if (!value) return false;
-  if (value.startsWith(STORAGE_IMAGE_PREFIX)) return true;
-  if (/^(?:assets\/[a-zA-Z0-9_./-]+)$/.test(value) && !value.includes('..')) return true;
+  if (!value || value.includes('..')) return false;
+  if (value.startsWith(STORAGE_IMAGE_PREFIX)) {
+    const rest = value.slice(STORAGE_IMAGE_PREFIX.length);
+    return /^[a-zA-Z0-9_./-]+$/.test(rest);
+  }
+  if (/^(?:assets\/[a-zA-Z0-9_./-]+)$/.test(value)) return true;
   return false;
 }
 

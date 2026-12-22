@@ -10,6 +10,7 @@ import {
   hasFmt,
   hasFrm,
   hydrateCatalog,
+  isFormatActive,
   isVariantSoldOut,
   priceOf,
   subscribeCatalog,
@@ -46,15 +47,50 @@ function formatReassuranceText(art, selectedFmt, soldOut) {
   return hasPrice ? `${art.paper} · Tirage contrôlé à l’atelier.` : `${art.paper} · Prix à définir avec l’artiste.`;
 }
 
+function pickDefaultFormat(art, currentFmt) {
+  if (isFormatActive(art, currentFmt)) return currentFmt;
+  const active = getCatalog().formats.find((f) => isFormatActive(art, f.id));
+  return active ? active.id : currentFmt;
+}
+
+function syncStaticShellMetadata(root, art) {
+  const titleEl = $('.artwork-buy__title', root);
+  if (titleEl) titleEl.textContent = art.title;
+  const codeEl = $('.artwork-buy__head .catalog-code', root);
+  if (codeEl) codeEl.textContent = `N° ${art.num} · ${art.categoryLabel} · ${art.year}`;
+  const noteEl = $('.artwork-buy__note', root);
+  if (noteEl) noteEl.textContent = art.note;
+  const crumb = $('.breadcrumb > span:last-child');
+  if (crumb) crumb.textContent = `N° ${art.num} · ${art.title}`;
+
+  const printImg = $('#artworkFrameWrap img', root);
+  if (printImg) {
+    printImg.src = assetUrl(art.image);
+    printImg.alt = `Illustration ${art.title} signée Ophé.B`;
+  }
+  const roomImg = $('.artwork-room-img', root);
+  const roomTab = $('[data-stage-mode="room"]', root);
+  const hasRoom = Boolean(art.roomImage && roomImg);
+  if (hasRoom) {
+    roomImg.src = assetUrl(art.roomImage);
+    roomImg.alt = `${art.title} encadrée en situation`;
+  }
+  if (roomImg) roomImg.classList.toggle('is-hidden', !hasRoom);
+  if (roomTab) roomTab.classList.toggle('is-hidden', !hasRoom);
+}
+
 function syncFormatChips(sizeBtns, art, selectedFmt) {
   const shortLabel = getCatalog().shortPriceLabel || 'À définir';
   sizeBtns.forEach((btn) => {
     const id = btn.dataset.selectFormat;
+    const isEnabled = Boolean(id && isFormatActive(art, id));
+    btn.classList.toggle('is-hidden', !isEnabled);
+    if (!isEnabled) return;
     const active = id === selectedFmt;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-pressed', String(active));
     const priceEl = $('.size-chip__price', btn);
-    if (!priceEl || !id) return;
+    if (!priceEl) return;
     const base = priceOf(art, id, 'none');
     if (isVariantSoldOut(art, id)) priceEl.textContent = 'Épuisé';
     else priceEl.textContent = base === null ? shortLabel : eur(base);
@@ -120,12 +156,14 @@ export async function initArtworkPage() {
   };
 
   const syncUI = () => {
+    selectedFmt = pickDefaultFormat(art, selectedFmt);
     const fmt = getFmt(selectedFmt);
     const frm = getFrm(selectedFrm);
     const total = priceOf(art, selectedFmt, selectedFrm);
     const soldOut = isVariantSoldOut(art, selectedFmt);
 
     if (isDynamic) populateDynamicShell(art);
+    else syncStaticShellMetadata(root, art);
     if (livePrice) livePrice.textContent = soldOut ? 'Épuisé' : formatPriceText(art, total);
     if (dimsHint) dimsHint.textContent = fmt.dims;
     if (frameHint) frameHint.textContent = frm.full;
@@ -210,7 +248,7 @@ export async function initArtworkPage() {
     if (fresh) {
       art = fresh;
       syncUI();
-    } else if (isDynamic) {
+    } else {
       renderNotFound(root);
     }
   });

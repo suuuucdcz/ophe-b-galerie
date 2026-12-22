@@ -67,7 +67,10 @@ async function createArtwork(
   });
 
   if (!varRes.ok) {
-    return jsonResponse({ error: "Œuvre créée, mais erreur lors de l’enregistrement des formats." }, 502, cookies);
+    await supabaseRest(`artworks?id=eq.${artworkId}`, token, { method: "DELETE" }).catch(
+      () => undefined
+    );
+    return jsonResponse({ error: "Erreur lors de l’enregistrement des formats ; création annulée." }, 502, cookies);
   }
 
   return jsonResponse({ id: artworkId, slug: parsed.data.artwork.slug }, 201, cookies);
@@ -92,7 +95,10 @@ async function updateArtwork(
 
   const patchRes = await supabaseRest(`artworks?id=eq.${id}`, token, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Prefer: "return=representation",
+    },
     body: JSON.stringify(parsed.data.artwork),
   });
 
@@ -100,6 +106,11 @@ async function updateArtwork(
     const status = patchRes.status === 409 ? 409 : 400;
     const msg = status === 409 ? "Une autre œuvre utilise déjà ce slug." : "Mise à jour impossible.";
     return jsonResponse({ error: msg }, status, cookies);
+  }
+
+  const updatedRows = (await patchRes.json()) as Array<{ id: number }>;
+  if (!updatedRows.length) {
+    return jsonResponse({ error: "Œuvre introuvable." }, 404, cookies);
   }
 
   const variantsPayload = parsed.data.variants.map((v) => ({ ...v, artwork_id: id }));
@@ -120,8 +131,13 @@ async function updateArtwork(
 }
 
 async function deleteArtwork(id: number, token: string, cookies: string[]): Promise<Response> {
-  const res = await supabaseRest(`artworks?id=eq.${id}`, token, { method: "DELETE" });
+  const res = await supabaseRest(`artworks?id=eq.${id}`, token, {
+    method: "DELETE",
+    headers: { Prefer: "return=representation" },
+  });
   if (!res.ok) return jsonResponse({ error: "Suppression impossible." }, 502, cookies);
+  const deletedRows = (await res.json()) as Array<{ id: number }>;
+  if (!deletedRows.length) return jsonResponse({ error: "Œuvre introuvable." }, 404, cookies);
   return jsonResponse({ deleted: true }, 200, cookies);
 }
 

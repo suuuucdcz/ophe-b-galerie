@@ -76,6 +76,8 @@ function syncHomeCatalog() {
       return;
     }
     card.classList.remove('is-hidden');
+    const titleEl = $('.showcase-card__title, .shelf-item__title', card);
+    if (titleEl) titleEl.textContent = art.title;
     const priceEl = $('.showcase-card__price, .shelf-item__price', card);
     if (priceEl) priceEl.textContent = formatTilePrice(art);
   });

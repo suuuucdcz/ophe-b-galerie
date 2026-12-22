@@ -45,6 +45,13 @@ export default async (req: Request, context: Context): Promise<Response> => {
   }
 
   const buffer = new Uint8Array(await file.arrayBuffer());
+  if (buffer.byteLength <= 0 || buffer.byteLength > MAX_IMAGE_BYTES) {
+    return jsonResponse(
+      { error: "L’image doit peser moins de 4 Mo." },
+      400,
+      setCookieHeaders
+    );
+  }
   const detected = detectImageMagic(buffer);
   if (!detected) {
     return jsonResponse(
@@ -87,4 +94,10 @@ export default async (req: Request, context: Context): Promise<Response> => {
 export const config: Config = {
   path: "/api/admin/upload",
   method: "POST",
+  rateLimit: {
+    action: "rate_limit",
+    aggregateBy: "ip",
+    windowSize: 300,
+    windowLimit: 30,
+  },
 };

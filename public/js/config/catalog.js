@@ -52,6 +52,10 @@ function sanitizeArtwork(raw, idx) {
   const roomImg = raw.roomImage && isSafeImageUrl(raw.roomImage) ? String(raw.roomImage).trim() : null;
   const stockMode = raw.stockMode === 'limited' ? 'limited' : 'on_demand';
 
+  const activeFormats = Array.isArray(raw.variants)
+    ? raw.variants.map((v) => String(v?.id || '')).filter((code) => CODE_RE.test(code))
+    : null;
+
   return {
     id,
     num: cleanText(raw.num || String(idx + 1).padStart(2, '0'), 6, true),
@@ -72,6 +76,7 @@ function sanitizeArtwork(raw, idx) {
     stockMode,
     outOfStockBehavior: raw.outOfStockBehavior === 'hide' ? 'hide' : 'show_sold_out',
     inStock: stockMode === 'limited' ? Boolean(raw.inStock) : true,
+    activeFormats,
     prices: sanitizePrices(raw.prices),
     stock: sanitizeStock(raw.stock)
   };
@@ -149,11 +154,29 @@ export function variantStockOf(art, fmtId) {
   return art.inStock ? null : 0;
 }
 
+export function isFormatActive(art, fmtId) {
+  if (!art) return false;
+  if (!Array.isArray(art.activeFormats)) return true;
+  return art.activeFormats.includes(fmtId);
+}
+
 export function isVariantSoldOut(art, fmtId) {
-  if (!art || art.isCustom || art.stockMode !== 'limited') return false;
+  if (!art || art.isCustom) return false;
+  if (!isFormatActive(art, fmtId)) return true;
+  if (art.stockMode !== 'limited') return false;
   const qty = variantStockOf(art, fmtId);
   if (typeof qty === 'number') return qty <= 0;
   return !art.inStock;
+}
+
+export function computeShipping(cat, subtotal) {
+  const fee = typeof cat.shippingFee === 'number' && cat.shippingFee > 0 ? cat.shippingFee : 0;
+  const threshold =
+    typeof cat.freeShippingThreshold === 'number' && cat.freeShippingThreshold > 0
+      ? cat.freeShippingThreshold
+      : null;
+  const shipping = threshold !== null && subtotal >= threshold ? 0 : fee;
+  return { fee, threshold, shipping };
 }
 
 export function subscribeCatalog(fn) {

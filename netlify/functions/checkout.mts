@@ -45,17 +45,17 @@ function validateOrigin(req: Request): boolean {
   return origin === new URL(req.url).origin;
 }
 
-function resolveLineItems(
-  rawItems: RawCartItem[],
-  artMap: Map<string, DbArtwork>,
-  settings: DbSettings
-): { items: CheckoutLineItem[]; subtotalCents: number } | { error: string } {
+function normalizeRequestedLines(
+  rawItems: RawCartItem[]
+): { lines: Array<{ slug: string; fmtCode: string; frmCode: string; frameLabel: string; qty: number }> } | { error: string } {
   if (!rawItems.length || rawItems.length > 30) {
     return { error: "Votre panier est vide ou dépasse la limite autorisée." };
   }
 
-  const items: CheckoutLineItem[] = [];
-  let subtotalCents = 0;
+  const merged = new Map<
+    string,
+    { slug: string; fmtCode: string; frmCode: string; frameLabel: string; qty: number }
+  >();
 
   for (const entry of rawItems) {
     const slug = String(entry?.id || "").trim();
@@ -70,50 +70,106 @@ function resolveLineItems(
     const frameLabel = getFrameLabel(frmCode);
     if (!frameLabel) return { error: "Option d’encadrement invalide." };
 
-    const art = artMap.get(slug);
-    if (!art || art.is_custom) {
-      return { error: `L’œuvre « ${slug} » n’est pas disponible au paiement direct.` };
-    }
-
-    const variant = (art.artwork_variants || []).find(
-      (v) => v.format_code === fmtCode && v.is_active
-    );
-    if (!variant || typeof variant.price_cents !== "number") {
-      return { error: `Le tarif de « ${art.title} » (${fmtCode}) n’est pas encore défini.` };
-    }
-
-    if (art.stock_mode === "limited") {
-      const available = typeof variant.stock_qty === "number" ? variant.stock_qty : 0;
-      if (available < qty) {
-        return {
-          error:
-            available === 0
-              ? `« ${art.title} » (${variant.format_label}) est épuisé.`
-              : `Stock insuffisant pour « ${art.title} » (${available} restant(s)).`,
-        };
+    const key = `${slug}::${fmtCode}::${frmCode}`;
+    const prev = merged.get(key);
+    if (prev) {
+      if (prev.qty + qty > 20) {
+        return { error: "Quantité maximale dépassée pour un tirage (20 max)." };
       }
+      prev.qty += qty;
+    } else {
+      merged.set(key, { slug, fmtCode, frmCode, frameLabel, qty });
     }
+  }
 
-    let unitCents = variant.price_cents;
-    if (frmCode !== "none") {
-      const add = frameAddForFormat(settings, fmtCode);
-      if (typeof add !== "number") {
-        return { error: `Le tarif d’encadrement (${variant.format_label}) n’est pas encore activé.` };
-      }
-      unitCents += add;
+  return { lines: Array.from(merged.values()) };
+}
+
+function checkVariantStock(
+  art: DbArtwork,
+  variant: DbVariant,
+  totalVariantQty: number
+): string | null {
+  if (totalVariantQty > 20) {
+    return `Quantité maximale dépassée pour « ${art.title} » (${variant.format_label}).`;
+  }
+  if (art.stock_mode !== "limited") return null;
+  const available = typeof variant.stock_qty === "number" ? variant.stock_qty : 0;
+  if (available >= totalVariantQty) return null;
+  if (available === 0) return `« ${art.title} » (${variant.format_label}) est épuisé.`;
+  return `Stock insuffisant pour « ${art.title} » (${available} restant(s)).`;
+}
+
+function resolveSingleLine(
+  line: { slug: string; fmtCode: string; frmCode: string; frameLabel: string; qty: number },
+  artMap: Map<string, DbArtwork>,
+  settings: DbSettings,
+  qtyByVariant: Map<string, number>
+): { item: CheckoutLineItem; lineCents: number } | { error: string } {
+  const art = artMap.get(line.slug);
+  if (!art || art.is_custom) {
+    return { error: `L’œuvre « ${line.slug} » n’est pas disponible au paiement direct.` };
+  }
+
+  const variant = (art.artwork_variants || []).find(
+    (v) => v.format_code === line.fmtCode && v.is_active
+  );
+  if (!variant || typeof variant.price_cents !== "number") {
+    return { error: `Le tarif de « ${art.title} » (${line.fmtCode}) n’est pas encore défini.` };
+  }
+  if (variant.price_cents < 50) {
+    return {
+      error: `Le tarif de « ${art.title} » (${variant.format_label}) est trop bas pour le paiement en ligne.`,
+    };
+  }
+
+  const variantKey = `${art.slug}::${variant.format_code}`;
+  const totalVariantQty = (qtyByVariant.get(variantKey) || 0) + line.qty;
+  const stockError = checkVariantStock(art, variant, totalVariantQty);
+  if (stockError) return { error: stockError };
+  qtyByVariant.set(variantKey, totalVariantQty);
+
+  let unitCents = variant.price_cents;
+  if (line.frmCode !== "none") {
+    const add = frameAddForFormat(settings, line.fmtCode);
+    if (typeof add !== "number") {
+      return { error: `Le tarif d’encadrement (${variant.format_label}) n’est pas encore activé.` };
     }
+    unitCents += add;
+  }
 
-    subtotalCents += unitCents * qty;
-    items.push({
+  return {
+    lineCents: unitCents * line.qty,
+    item: {
       slug: art.slug,
       title: art.title,
       format_code: variant.format_code,
       format_label: variant.format_label,
-      frame_code: frmCode,
-      frame_label: frameLabel,
-      qty,
+      frame_code: line.frmCode,
+      frame_label: line.frameLabel,
+      qty: line.qty,
       unit_price_cents: unitCents,
-    });
+    },
+  };
+}
+
+function resolveLineItems(
+  rawItems: RawCartItem[],
+  artMap: Map<string, DbArtwork>,
+  settings: DbSettings
+): { items: CheckoutLineItem[]; subtotalCents: number } | { error: string } {
+  const normalized = normalizeRequestedLines(rawItems);
+  if ("error" in normalized) return normalized;
+
+  const items: CheckoutLineItem[] = [];
+  const qtyByVariant = new Map<string, number>();
+  let subtotalCents = 0;
+
+  for (const line of normalized.lines) {
+    const resolved = resolveSingleLine(line, artMap, settings, qtyByVariant);
+    if ("error" in resolved) return resolved;
+    subtotalCents += resolved.lineCents;
+    items.push(resolved.item);
   }
 
   return { items, subtotalCents };
