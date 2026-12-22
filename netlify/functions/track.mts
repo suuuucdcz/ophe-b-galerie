@@ -14,15 +14,23 @@ const BOT_TOKENS = [
   "go-http-client",
 ];
 
-const KNOWN_STATIC_PATHS = new Set([
-  "/",
-  "/galerie.html",
-  "/sur-mesure.html",
-  "/atelier.html",
-  "/cgv.html",
-  "/mentions-legales.html",
-  "/politique-confidentialite.html",
-]);
+const STATIC_PATH_ALIASES: Record<string, string> = {
+  "/": "/",
+  "/index": "/",
+  "/index.html": "/",
+  "/galerie": "/galerie.html",
+  "/galerie.html": "/galerie.html",
+  "/sur-mesure": "/sur-mesure.html",
+  "/sur-mesure.html": "/sur-mesure.html",
+  "/atelier": "/atelier.html",
+  "/atelier.html": "/atelier.html",
+  "/cgv": "/cgv.html",
+  "/cgv.html": "/cgv.html",
+  "/mentions-legales": "/mentions-legales.html",
+  "/mentions-legales.html": "/mentions-legales.html",
+  "/politique-confidentialite": "/politique-confidentialite.html",
+  "/politique-confidentialite.html": "/politique-confidentialite.html",
+};
 
 const SOCIAL_DOMAINS = [
   "facebook.com",
@@ -39,6 +47,12 @@ const SOCIAL_DOMAINS = [
 ];
 
 const ARTWORK_PATH_RE = /^\/oeuvres\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.html)?$/;
+
+function trimEndSlashes(path: string): string {
+  let end = path.length;
+  while (end > 1 && path[end - 1] === "/") end -= 1;
+  return path.slice(0, end);
+}
 
 function isDomain(host: string, domain: string): boolean {
   return host === domain || host.endsWith(`.${domain}`);
@@ -64,10 +78,11 @@ export function normalizeTrackedPath(raw: unknown): string | null {
   if (qIdx >= 0) clean = clean.slice(0, qIdx);
   const hIdx = clean.indexOf("#");
   if (hIdx >= 0) clean = clean.slice(0, hIdx);
+  clean = trimEndSlashes(clean);
 
-  if (!clean || clean === "/index.html") return "/";
+  if (!clean || clean === "/") return "/";
   if (clean.length > 120) return null;
-  if (KNOWN_STATIC_PATHS.has(clean)) return clean;
+  if (Object.hasOwn(STATIC_PATH_ALIASES, clean)) return STATIC_PATH_ALIASES[clean];
 
   const artMatch = ARTWORK_PATH_RE.exec(clean);
   if (artMatch) return `/oeuvres/${artMatch[1]}`;

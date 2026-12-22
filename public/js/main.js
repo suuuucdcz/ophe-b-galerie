@@ -63,6 +63,65 @@ function trackPageView() {
   }).catch(() => {});
 }
 
+function setOrderStatus(code, title, body) {
+  const codeEl = $('#orderStatusCode');
+  const titleEl = $('#orderStatusTitle');
+  const bodyEl = $('#orderStatusBody');
+  if (codeEl) codeEl.textContent = code;
+  if (titleEl) titleEl.textContent = title;
+  if (bodyEl) bodyEl.textContent = body;
+}
+
+async function initOrderConfirmation() {
+  const sid = new URLSearchParams(window.location.search).get('session_id') || '';
+  if (!/^cs_(?:test|live)_[a-zA-Z0-9]{10,120}$/.test(sid)) {
+    setOrderStatus(
+      'SUIVI DE COMMANDE',
+      'AUCUNE COMMANDE À CONFIRMER',
+      'Cette page s’affiche automatiquement à l’issue d’un paiement validé sur Stripe.'
+    );
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/checkout-status?session_id=${encodeURIComponent(sid)}`, {
+      headers: { Accept: 'application/json' }
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.verified && data.paymentStatus === 'paid') {
+      clearCart();
+      window.history.replaceState(null, '', window.location.pathname);
+      setOrderStatus(
+        'PAIEMENT CONFIRMÉ',
+        'MERCI POUR VOTRE COMMANDE',
+        'Votre règlement Stripe a bien été enregistré. Un reçu vous a été envoyé par e-mail et votre tirage va être préparé et signé avec soin à l’atelier dans la Loire (42).'
+      );
+      return;
+    }
+    if (res.ok && data?.verified && data.status === 'complete') {
+      clearCart();
+      window.history.replaceState(null, '', window.location.pathname);
+      setOrderStatus(
+        'COMMANDE ENREGISTRÉE',
+        'PAIEMENT EN COURS DE VALIDATION',
+        'Votre commande a bien été prise en compte. Elle sera préparée dès confirmation bancaire de votre règlement.'
+      );
+      return;
+    }
+    setOrderStatus(
+      'PAIEMENT NON CONFIRMÉ',
+      'COMMANDE NON FINALISÉE',
+      'Aucun règlement validé n’a été trouvé pour ce lien. Votre panier est conservé si vous souhaitez réessayer.'
+    );
+  } catch {
+    setOrderStatus(
+      'VÉRIFICATION INDISPONIBLE',
+      'IMPOSSIBLE DE VÉRIFIER POUR L’INSTANT',
+      'Si vous venez de payer sur Stripe, un reçu officiel vous a été envoyé par e-mail.'
+    );
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initLayers();
@@ -88,10 +147,6 @@ document.addEventListener('DOMContentLoaded', () => {
     loadPage(() => import('./pages/custom.js'), ({ initCustomPage }) => initCustomPage());
   }
   if ($('#orderConfirmedSection')) {
-    const sid = new URLSearchParams(window.location.search).get('session_id') || '';
-    if (/^cs_(?:test|live)_[a-zA-Z0-9]{10,}$/.test(sid)) {
-      clearCart();
-      window.history.replaceState(null, '', window.location.pathname);
-    }
+    void initOrderConfirmation();
   }
 });

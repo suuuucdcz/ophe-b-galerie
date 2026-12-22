@@ -165,9 +165,17 @@ describe('3. Cookieless analytics referrer & path classification', () => {
     assert.equal(classifyReferrer('', 'ophe-b-galerie.netlify.app'), 'direct');
   });
 
-  it('normalizes known paths and rejects admin/invalid paths', () => {
+  it('normalizes both pretty URLs and .html paths and rejects admin/invalid paths', () => {
+    assert.equal(normalizeTrackedPath('/'), '/');
     assert.equal(normalizeTrackedPath('/index.html'), '/');
+    assert.equal(normalizeTrackedPath('/galerie'), '/galerie.html');
+    assert.equal(normalizeTrackedPath('/galerie/'), '/galerie.html');
+    assert.equal(normalizeTrackedPath('/galerie.html'), '/galerie.html');
+    assert.equal(normalizeTrackedPath('/atelier'), '/atelier.html');
+    assert.equal(normalizeTrackedPath('/sur-mesure'), '/sur-mesure.html');
+    assert.equal(normalizeTrackedPath('/cgv'), '/cgv.html');
     assert.equal(normalizeTrackedPath('/oeuvres/summer-2026.html?foo=1'), '/oeuvres/summer-2026');
+    assert.equal(normalizeTrackedPath('/oeuvres/summer-2026/'), '/oeuvres/summer-2026');
     assert.equal(normalizeTrackedPath('/admin'), null);
     assert.equal(normalizeTrackedPath('/commande-confirmee.html'), null);
     assert.equal(normalizeTrackedPath('/../../etc/passwd'), null);

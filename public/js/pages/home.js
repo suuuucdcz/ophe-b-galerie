@@ -133,7 +133,7 @@ function syncHomeCatalog() {
     card.setAttribute('href', artworkHref(art));
     const titleEl = $('.showcase-card__title', card);
     if (titleEl) titleEl.textContent = art.title;
-    const priceEl = $('.showcase-card__price', card);
+    const priceEl = $('.showcase-card__aside > span', card);
     if (priceEl) priceEl.textContent = formatTilePrice(art);
   });
 }

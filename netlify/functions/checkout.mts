@@ -176,6 +176,126 @@ function resolveLineItems(
   return { items, subtotalCents };
 }
 
+async function fetchCatalogAndSettings(
+  cfg: { url: string; key: string }
+): Promise<{ artworks: DbArtwork[]; settings: DbSettings | undefined } | { errorResponse: Response }> {
+  const sbHeaders = { apikey: cfg.key, Accept: "application/json" };
+  let artRes: Response;
+  let setRes: Response;
+  try {
+    [artRes, setRes] = await Promise.all([
+      fetch(
+        `${cfg.url}/rest/v1/artworks?select=slug,title,is_custom,stock_mode,artwork_variants(format_code,format_label,price_cents,stock_qty,is_active)`,
+        { headers: sbHeaders, signal: AbortSignal.timeout(10_000) }
+      ),
+      fetch(
+        `${cfg.url}/rest/v1/shop_settings?select=shop_open,frame_add_a4_cents,frame_add_a3_cents,frame_add_50x70_cents,shipping_fee_cents,free_shipping_threshold_cents&limit=1`,
+        { headers: sbHeaders, signal: AbortSignal.timeout(10_000) }
+      ),
+    ]);
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        fn: "checkout",
+        event: "supabase_unreachable",
+        detail: err instanceof Error ? err.message : "network_error",
+      })
+    );
+    return {
+      errorResponse: jsonResponse(
+        {
+          error:
+            "La boutique ne parvient pas à vérifier les tarifs et stocks pour le moment. Réessayez dans quelques instants.",
+        },
+        503
+      ),
+    };
+  }
+
+  if (!artRes.ok || !setRes.ok) {
+    console.error(
+      JSON.stringify({
+        fn: "checkout",
+        event: "supabase_read_failed",
+        artStatus: artRes.status,
+        setStatus: setRes.status,
+      })
+    );
+    return {
+      errorResponse: jsonResponse(
+        { error: "Impossible de vérifier les tarifs et stocks actuels. Réessayez dans quelques instants." },
+        503
+      ),
+    };
+  }
+
+  try {
+    const [artworks, settingsList] = (await Promise.all([
+      artRes.json(),
+      setRes.json(),
+    ])) as [DbArtwork[], DbSettings[]];
+    return { artworks, settings: settingsList[0] };
+  } catch {
+    console.error(JSON.stringify({ fn: "checkout", event: "supabase_invalid_json" }));
+    return {
+      errorResponse: jsonResponse(
+        { error: "Réponse catalogue invalide. Réessayez dans un instant." },
+        502
+      ),
+    };
+  }
+}
+
+async function createStripeSession(
+  stripeSecret: string,
+  stripeForm: URLSearchParams
+): Promise<Response> {
+  let stripeRes: Response;
+  try {
+    stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${stripeSecret}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: stripeForm.toString(),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        fn: "checkout",
+        event: "stripe_unreachable",
+        detail: err instanceof Error ? err.message : "network_error",
+      })
+    );
+    return jsonResponse(
+      { error: "Le service de paiement Stripe est momentanément injoignable. Réessayez dans un instant." },
+      503
+    );
+  }
+
+  if (!stripeRes.ok) {
+    const errText = await stripeRes.text().catch(() => "");
+    console.error(
+      JSON.stringify({
+        fn: "checkout",
+        event: "stripe_session_failed",
+        status: stripeRes.status,
+        detail: errText.slice(0, 300),
+      })
+    );
+    return jsonResponse({ error: "Impossible d’ouvrir la page de paiement Stripe." }, 502);
+  }
+
+  const session = (await stripeRes.json()) as { id?: string; url?: string };
+  if (!session.url) {
+    return jsonResponse({ error: "URL de paiement Stripe indisponible." }, 502);
+  }
+
+  return jsonResponse({ url: session.url, sessionId: session.id || null }, 200);
+}
+
 export default async (req: Request, _context: Context): Promise<Response> => {
   if (req.method !== "POST") return jsonResponse({ error: "Méthode non autorisée." }, 405);
   if (!validateOrigin(req)) return jsonResponse({ error: "Origine de requête invalide." }, 403);
@@ -205,36 +325,10 @@ export default async (req: Request, _context: Context): Promise<Response> => {
     return jsonResponse({ error: "Liste d’articles invalide." }, 400);
   }
 
-  const sbHeaders = { apikey: cfg.key, Accept: "application/json" };
-  const [artRes, setRes] = await Promise.all([
-    fetch(
-      `${cfg.url}/rest/v1/artworks?select=slug,title,is_custom,stock_mode,artwork_variants(format_code,format_label,price_cents,stock_qty,is_active)`,
-      { headers: sbHeaders }
-    ),
-    fetch(
-      `${cfg.url}/rest/v1/shop_settings?select=shop_open,frame_add_a4_cents,frame_add_a3_cents,frame_add_50x70_cents,shipping_fee_cents,free_shipping_threshold_cents&limit=1`,
-      { headers: sbHeaders }
-    ),
-  ]);
+  const db = await fetchCatalogAndSettings(cfg);
+  if ("errorResponse" in db) return db.errorResponse;
 
-  if (!artRes.ok || !setRes.ok) {
-    console.error(
-      JSON.stringify({
-        fn: "checkout",
-        event: "supabase_read_failed",
-        artStatus: artRes.status,
-        setStatus: setRes.status,
-      })
-    );
-    return jsonResponse({ error: "Impossible de vérifier les tarifs actuels." }, 502);
-  }
-
-  const [dbArtworks, dbSettingsList] = (await Promise.all([
-    artRes.json(),
-    setRes.json(),
-  ])) as [DbArtwork[], DbSettings[]];
-
-  const settings = dbSettingsList[0];
+  const { artworks: dbArtworks, settings } = db;
   if (!settings || settings.shop_open === false) {
     return jsonResponse({ error: "La boutique est momentanément en pause." }, 409);
   }
@@ -246,42 +340,14 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   const shippingCalc = computeServerShippingCents(settings, resolved.subtotalCents);
   if ("error" in shippingCalc) return jsonResponse({ error: shippingCalc.error }, 409);
 
-  const origin = new URL(req.url).origin;
   const stripeForm = buildStripeSessionForm({
-    origin,
+    origin: new URL(req.url).origin,
     items: resolved.items,
     shippingCents: shippingCalc.shippingCents,
     freeThresholdCents: settings.free_shipping_threshold_cents,
   });
 
-  const stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${stripeSecret}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: stripeForm.toString(),
-  });
-
-  if (!stripeRes.ok) {
-    const errText = await stripeRes.text().catch(() => "");
-    console.error(
-      JSON.stringify({
-        fn: "checkout",
-        event: "stripe_session_failed",
-        status: stripeRes.status,
-        detail: errText.slice(0, 300),
-      })
-    );
-    return jsonResponse({ error: "Impossible d’ouvrir la page de paiement Stripe." }, 502);
-  }
-
-  const session = (await stripeRes.json()) as { id?: string; url?: string };
-  if (!session.url) {
-    return jsonResponse({ error: "URL de paiement Stripe indisponible." }, 502);
-  }
-
-  return jsonResponse({ url: session.url, sessionId: session.id || null }, 200);
+  return createStripeSession(stripeSecret, stripeForm);
 };
 
 export const config: Config = {
