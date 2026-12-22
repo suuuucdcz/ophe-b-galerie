@@ -79,6 +79,50 @@ function syncStaticShellMetadata(root, art) {
   if (roomTab) roomTab.classList.toggle('is-hidden', !hasRoom);
 }
 
+function syncProductSchema(art) {
+  const existing = $('#liveProductSchema');
+  const pricedValues =
+    !art.isCustom && art.prices
+      ? Object.values(art.prices).filter((v) => typeof v === 'number' && v >= 1)
+      : [];
+
+  if (!pricedValues.length) {
+    if (existing) existing.remove();
+    return;
+  }
+
+  const origin = window.location.origin;
+  const relPath = art.image.startsWith('/') ? art.image.slice(1) : art.image;
+  const imgUrl = art.image.startsWith('https://') ? art.image : `${origin}/${relPath}`;
+  const inStock = art.stockMode === 'on_demand' || Boolean(art.inStock);
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${art.title} · Tirage d’art signé`,
+    description: art.note ? `${art.note} ${art.paper}.` : `${art.title} · ${art.paper}.`,
+    image: [imgUrl],
+    brand: { '@type': 'Brand', name: 'Ophé.B' },
+    offers: {
+      '@type': 'AggregateOffer',
+      url: window.location.href.split('#')[0],
+      priceCurrency: 'EUR',
+      lowPrice: Math.min(...pricedValues).toFixed(2),
+      highPrice: Math.max(...pricedValues).toFixed(2),
+      offerCount: pricedValues.length,
+      availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
+    }
+  };
+
+  let node = existing;
+  if (!node) {
+    node = document.createElement('script');
+    node.id = 'liveProductSchema';
+    node.type = 'application/ld+json';
+    document.head.appendChild(node);
+  }
+  node.textContent = JSON.stringify(schema);
+}
+
 function syncFormatChips(sizeBtns, art, selectedFmt) {
   const shortLabel = getCatalog().shortPriceLabel || 'À définir';
   sizeBtns.forEach((btn) => {
@@ -164,6 +208,7 @@ export async function initArtworkPage() {
 
     if (isDynamic) populateDynamicShell(art);
     else syncStaticShellMetadata(root, art);
+    syncProductSchema(art);
     if (livePrice) livePrice.textContent = soldOut ? 'Épuisé' : formatPriceText(art, total);
     if (dimsHint) dimsHint.textContent = fmt.dims;
     if (frameHint) frameHint.textContent = frm.full;

@@ -23,11 +23,6 @@
   to = "/admin.html"
   status = 200
 
-[[redirects]]
-  from = "/oeuvres/:slug"
-  to = "/oeuvre.html"
-  status = 200
-
 [[headers]]
   for = "/*"
   [headers.values]
