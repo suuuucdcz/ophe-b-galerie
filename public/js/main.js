@@ -135,16 +135,16 @@ document.addEventListener('DOMContentLoaded', () => {
   trackPageView();
 
   if ($('#expoHeroStage') || $('#shelfTrack')) {
-    loadPage(() => import('./pages/home.js'), ({ initHomePage }) => initHomePage());
+    loadPage(() => import('./pages/home.js?v=20261222'), ({ initHomePage }) => initHomePage());
   }
   if ($('#galleryGrid')) {
-    loadPage(() => import('./pages/gallery.js'), ({ initGalleryPage }) => initGalleryPage());
+    loadPage(() => import('./pages/gallery.js?v=20261222'), ({ initGalleryPage }) => initGalleryPage());
   }
   if ($('#artworkPage')) {
-    loadPage(() => import('./pages/artwork.js'), ({ initArtworkPage }) => initArtworkPage());
+    loadPage(() => import('./pages/artwork.js?v=20261222'), ({ initArtworkPage }) => initArtworkPage());
   }
   if ($('#customProjectForm')) {
-    loadPage(() => import('./pages/custom.js'), ({ initCustomPage }) => initCustomPage());
+    loadPage(() => import('./pages/custom.js?v=20261222'), ({ initCustomPage }) => initCustomPage());
   }
   if ($('#orderConfirmedSection')) {
     void initOrderConfirmation();
