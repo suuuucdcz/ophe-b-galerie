@@ -1,12 +1,12 @@
 # Ophé.B · Illustratrice & Graphiste (Loire 42, France)
 
-> Ophé.B (`@ophe__b`) est une graphiste et illustratrice indépendante basée dans la Loire (42), en Auvergne-Rhône-Alpes (France). Elle crée des affiches illustrées originales signées, des tirages d’art encadrés et des projets graphiques sur mesure (identité visuelle, logos, cartes de visite, affiches personnalisées).
+> Ophé.B (`@ophe__b`), créée par Ophélie, est un studio d’illustration et de graphisme indépendant basé dans la Loire (42), en Auvergne-Rhône-Alpes (France). L’activité s’organise autour de trois grands axes : affiches illustrées par thème, affiches personnalisées (naissance, famille, souvenirs) et services de graphisme (logo, identité visuelle, cartes de visite, faire-part).
 
 ## Identité & zone d’intervention
-- **Nom / Marque** : Ophé.B (Design Graphique & Illustrations)
-- **Activités** : Illustration, graphisme, identité visuelle, création de logos, cartes de visite, affiches de naissance et tirages d’art signés.
-- **Localisation** : Loire (42), Auvergne-Rhône-Alpes, France.
-- **Zone de livraison & prestations** : Tirages expédiés en France métropolitaine (et Belgique, Suisse, Luxembourg, Monaco) ; projets graphiques sur mesure à distance partout en France.
+- **Nom / Marque** : Ophélie · Ophé.B (Design Graphique & Illustrations)
+- **Activités** : Affiches d’art signées par thème, affiches personnalisées sur mesure, création de logos, identités visuelles, cartes de visite et faire-part (naissance, mariage, baptême).
+- **Localisation** : Loire (42), Auvergne-Rhône-Alpes, France (freelance depuis 2023).
+- **Zone de livraison & prestations** : Tirages expédiés en France métropolitaine (et Belgique, Suisse, Luxembourg, Monaco) ; projets graphiques et personnalisés réalisés à distance partout en France.
 - **Instagram officiel** : https://www.instagram.com/ophe__b/
 - **Site officiel** : https://ophe-b-galerie.netlify.app/
 
@@ -16,34 +16,34 @@
 - **Encadrements optionnels** : Nu (sans cadre), Chêne naturel, Noyer foncé ou Noir mat (cadres bois massif).
 - **Disponibilité** : Tirages imprimés à la demande ou en éditions limitées suivies en temps réel.
 
-## Questions fréquentes (FAQ factuelle)
-- **Ophé.B réalise-t-elle uniquement des affiches ?** Non : Ophé.B est graphiste et illustratrice. Outre sa galerie d’affiches signées, elle conçoit sur mesure des identités visuelles complètes, logotypes, cartes de visite, papeterie et illustrations personnalisées (ex. affiches de naissance).
-- **Comment commander une création sur mesure ?** Via la page dédiée https://ophe-b-galerie.netlify.app/sur-mesure.html en décrivant le besoin (support, style, délais) ; un devis personnalisé est ensuite établi.
-- **Les créations sur mesure sont-elles retournables ?** Les tirages standards bénéficient du droit de rétractation légal de 14 jours ; les créations personnalisées sur mesure en sont exclues (art. L221-28, 3° du Code de la consommation).
+## Pages principales (3 grands axes + présentation)
+- [Accueil · Ophé.B](https://ophe-b-galerie.netlify.app/): Présentation des trois univers (Affiches, Personnalisé, Graphisme) et sélection d’affiches.
+- [Affiches par thème](https://ophe-b-galerie.netlify.app/galerie.html): Collection complète filtrable en 6 thèmes (Villages, Passe-partout, Enfants, Fêtes & Saisons, Musique, Éditions solidaires).
+- [Affiches personnalisées](https://ophe-b-galerie.netlify.app/sur-mesure.html): Exemples réels (*Léandre*, *Montgolfière*) et formulaire pour commander une affiche illustrée sur mesure (naissance, anniversaire, famille, animal, village souvenir).
+- [Services Graphisme](https://ophe-b-galerie.netlify.app/graphisme.html): Prestations graphisme (logo, identité visuelle, faire-part, cartes de visite, imprimés), portfolio (*Quai d’Astrée*, *Juliette*, *Solène Granger*, *CL Gestion Administrative*) et demande de devis.
+- [À propos · Qui je suis](https://ophe-b-galerie.netlify.app/atelier.html): Présentation d’Ophélie (Ophé.B), parcours dans la Loire (42) et contact direct.
 
-## Pages principales
-- [Accueil · Ophé.B](https://ophe-b-galerie.netlify.app/): Présentation de l’atelier, sélection d’affiches encadrées et projets d’identité visuelle.
-- [Galerie d’affiches](https://ophe-b-galerie.netlify.app/galerie.html): Collection complète filtrable en 6 catégories (Pop & Graphique, Nature & Lieux, Fêtes & Saisons, Musique, Éditions solidaires, Sur mesure).
-- [Création sur mesure](https://ophe-b-galerie.netlify.app/sur-mesure.html): Commande d’identité visuelle, carte de visite, affiche ou illustration unique.
-- [L’Atelier & Identité](https://ophe-b-galerie.netlify.app/atelier.html): Démarche artistique, réalisations de design graphique (*Quai d’Astrée*, *Juliette*) et contact direct.
+## Collection d’affiches (27 créations par thème)
 
-## Collection d’œuvres (27 créations)
+### Villages
+- [Chalmazel](https://ophe-b-galerie.netlify.app/oeuvres/chalmazel): Hommage à la station de ski de Chalmazel (Loire 42) — télésiège, sapins enneigés et chalet Les Épilobes.
 
-### Pop & Graphique
+### Passe-partout
 - [Summer 2026](https://ophe-b-galerie.netlify.app/oeuvres/summer-2026): Duo rose poudré & orange solaire, crabe symétrique et palmiers d’été.
 - [Homard sur ses toilettes](https://ophe-b-galerie.netlify.app/oeuvres/homard-toilettes): Illustration pop et humour — « Juste un homard qui te souhaite une belle journée. »
 - [Coin Coin Queen](https://ophe-b-galerie.netlify.app/oeuvres/coin-coin-queen): Couronne, lunettes cœur et rose signature Ophé.B.
-- [Open Your Eyes](https://ophe-b-galerie.netlify.app/oeuvres/open-your-eyes): Timbre-poste terracotta, bocal curieux et tentacules de poulpe orange brillant.
-- [Orange](https://ophe-b-galerie.netlify.app/oeuvres/orange-portrait): Portrait de profil au trait noir organique, couronne de pétales et disques orange vif.
-
-### Nature & Lieux
-- [Chalmazel](https://ophe-b-galerie.netlify.app/oeuvres/chalmazel): Hommage à la station de ski de Chalmazel (Loire 42) — télésiège, sapins enneigés et chalet Les Épilobes.
 - [Un peu, beaucoup, à la folie](https://ophe-b-galerie.netlify.app/oeuvres/un-peu-beaucoup-a-la-folie): Marguerite rose dessinée sur lettrage bulle ton sur ton.
+- [Open Your Eyes](https://ophe-b-galerie.netlify.app/oeuvres/open-your-eyes): Timbre-poste terracotta, bocal curieux et tentacules de poulpe orange brillant.
 - [Cœur d’Artichaut](https://ophe-b-galerie.netlify.app/oeuvres/coeur-artichaut): Illustration botanique sur papier vergé naturel 290 g.
 - [L’Oiseau](https://ophe-b-galerie.netlify.app/oeuvres/oiseau-botanique): Oiseau huppé bleu pétrole et rouille sur feuillage botanique blanc, fond pêche poudré.
+- [Orange](https://ophe-b-galerie.netlify.app/oeuvres/orange-portrait): Portrait de profil au trait noir organique, couronne de pétales et disques orange vif.
 - [Combattant I (Magenta)](https://ophe-b-galerie.netlify.app/oeuvres/combattant-magenta): Série Combattants (01/03) sur fond noir profond.
 - [Combattant II (Violet)](https://ophe-b-galerie.netlify.app/oeuvres/combattant-violet): Série Combattants (02/03) sur fond noir profond.
 - [Combattant III (Azur)](https://ophe-b-galerie.netlify.app/oeuvres/combattant-azur): Série Combattants (03/03) sur fond noir profond.
+
+### Enfants (personnalisables)
+- [Léandre (Naissance)](https://ophe-b-galerie.netlify.app/oeuvres/leandre-naissance): Affiche de naissance illustrée sur mesure (prénom, date, animaux).
+- [Montgolfière (Naissance)](https://ophe-b-galerie.netlify.app/oeuvres/welcome-montgolfiere): Affiche de naissance personnalisable (montgolfière sauge, ourson et lapin).
 
 ### Fêtes & Saisons
 - [Halloween](https://ophe-b-galerie.netlify.app/oeuvres/halloween): Damier ondulé rose, bouquet curieux et fantômes espiègles.
@@ -63,10 +63,6 @@
 - [Boobs Gang (Marguerites)](https://ophe-b-galerie.netlify.app/oeuvres/boobs-gang): Édition solidaire Octobre Rose, marguerites dessinées à la main.
 - [Boobs Gang (Silhouettes)](https://ophe-b-galerie.netlify.app/oeuvres/boobs-gang-silhouettes): Édition solidaire Octobre Rose, fond rose framboise et traits blancs.
 - [Octobre Rose](https://ophe-b-galerie.netlify.app/oeuvres/octobre-rose): Affiche typographique solidaire rose sur blanc.
-
-### Sur mesure
-- [Léandre (Naissance)](https://ophe-b-galerie.netlify.app/oeuvres/leandre-naissance): Affiche de naissance illustrée sur mesure (prénom, date, animaux).
-- [Montgolfière (Naissance)](https://ophe-b-galerie.netlify.app/oeuvres/welcome-montgolfiere): Affiche de naissance personnalisable (montgolfière sauge, ourson et lapin).
 
 ## Informations légales & conformité
 - [Conditions Générales de Vente (CGV)](https://ophe-b-galerie.netlify.app/cgv.html)

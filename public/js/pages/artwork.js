@@ -31,7 +31,7 @@ function formatPriceText(art, total) {
 function formatCtaText(art, total, soldOut) {
   if (soldOut) return 'Épuisé';
   if (art.isCustom) {
-    return total === null ? 'Demander ce sur-mesure' : `Demander ce sur-mesure · Dès ${eur(total)}`;
+    return total === null ? 'Personnaliser cette affiche' : `Personnaliser cette affiche · Dès ${eur(total)}`;
   }
   return total === null ? 'Ajouter au panier' : `Ajouter au panier · ${eur(total)}`;
 }

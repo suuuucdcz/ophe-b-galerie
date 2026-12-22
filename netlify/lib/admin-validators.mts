@@ -16,12 +16,12 @@ function isValidEmail(raw: string): boolean {
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
-  pop: "Pop & Graphique",
-  nature: "Nature & Lieux",
+  villages: "Villages",
+  "passe-partout": "Passe-partout",
+  enfants: "Enfants",
   fetes: "Fêtes & Saisons",
   musique: "Musique",
   solidaires: "Éditions solidaires",
-  "sur-mesure": "Sur mesure",
 };
 
 const FORMAT_DEFAULTS: Record<string, { label: string; dims: string; sort_order: number }> = {

@@ -3,6 +3,7 @@ import { getSupabaseConfig } from "../lib/admin-auth.mts";
 
 const FALLBACK_SLUGS = [
   "summer-2026",
+  "chalmazel",
   "homard-toilettes",
   "coin-coin-queen",
   "halloween",
@@ -11,12 +12,14 @@ const FALLBACK_SLUGS = [
   "boobs-gang",
   "coeur-artichaut",
   "leandre-naissance",
+  "welcome-montgolfiere",
 ];
 
 const STATIC_PAGE_LASTMOD = "2026-12-22";
 
 const FIXED_INFO_PAGES: Array<{ path: string; lastmod: string }> = [
   { path: "/sur-mesure.html", lastmod: STATIC_PAGE_LASTMOD },
+  { path: "/graphisme.html", lastmod: STATIC_PAGE_LASTMOD },
   { path: "/atelier.html", lastmod: STATIC_PAGE_LASTMOD },
   { path: "/cgv.html", lastmod: STATIC_PAGE_LASTMOD },
   { path: "/mentions-legales.html", lastmod: STATIC_PAGE_LASTMOD },

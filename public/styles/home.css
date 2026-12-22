@@ -168,6 +168,98 @@
   }
 
   /* ------------------------------------------------------------------------
+     1 bis. Les 3 grands axes (Affiches, Personnalisé, Graphisme)
+     ------------------------------------------------------------------------ */
+  .pillars-section {
+    padding-block: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.6vw, 2.25rem);
+    align-items: stretch;
+  }
+
+  .pillar-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-hairline);
+    background-color: var(--color-surface-elevated);
+  }
+
+  .pillar-card__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--color-surface);
+  }
+
+  .pillar-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-reveal-live) var(--ease-live);
+  }
+
+  .pillar-card:hover .pillar-card__media img {
+    transform: scale(1.03);
+  }
+
+  .pillar-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: clamp(1.1rem, 2.4vw, 1.6rem);
+    flex: 1;
+  }
+
+  .pillar-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .pillar-card__desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  .pillar-card__themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.85rem;
+    margin-top: 0.1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .pillar-card__themes a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-border-strong);
+    transition: color var(--dur-fast-live) var(--ease-live), text-decoration-color var(--dur-fast-live) var(--ease-live);
+  }
+
+  .pillar-card__themes a:hover {
+    color: var(--color-brand-text);
+    text-decoration-color: var(--color-brand);
+  }
+
+  .pillar-card__foot {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  /* ------------------------------------------------------------------------
      2. Étagère d'œuvres disponibles
      ------------------------------------------------------------------------ */
   .shelf-section {
@@ -471,6 +563,10 @@
      Responsive accueil
      ------------------------------------------------------------------------ */
   @media (max-width: 960px) {
+    .pillars-grid {
+      grid-template-columns: 1fr;
+    }
+
     .atelier-band__grid {
       grid-template-columns: 1fr;
     }

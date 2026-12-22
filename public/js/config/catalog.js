@@ -7,7 +7,7 @@ import { deepFreeze, FALLBACK_CATALOG } from './catalog-fallback.js';
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CODE_RE = /^[a-z0-9-]+$/;
-const ALLOWED_CATS = new Set(['pop', 'nature', 'fetes', 'musique', 'solidaires', 'sur-mesure']);
+const ALLOWED_CATS = new Set(['villages', 'passe-partout', 'enfants', 'fetes', 'musique', 'solidaires']);
 
 let activeCatalog = FALLBACK_CATALOG;
 let hydrated = false;
@@ -61,7 +61,7 @@ function sanitizeArtwork(raw, idx) {
     num: cleanText(raw.num || String(idx + 1).padStart(2, '0'), 6, true),
     title: cleanText(raw.title || id, 120, true),
     year: cleanText(raw.year || '2026', 8, true),
-    category: ALLOWED_CATS.has(raw.category) ? raw.category : 'pop',
+    category: ALLOWED_CATS.has(raw.category) ? raw.category : 'passe-partout',
     categoryLabel: cleanText(raw.categoryLabel || 'Galerie', 40, true),
     note: cleanText(raw.note || '', 300, false),
     paper: cleanText(raw.paper || 'Papier coton mat 300 g · Tirage signé', 140, true),

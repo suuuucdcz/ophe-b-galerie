@@ -5,9 +5,10 @@ const ALLOWED_DAYS = new Set([7, 30, 90]);
 
 const PAGE_LABELS: Record<string, string> = {
   "/": "Accueil",
-  "/galerie.html": "Galerie",
-  "/sur-mesure.html": "Création sur mesure",
-  "/atelier.html": "L’Atelier",
+  "/galerie.html": "Affiches",
+  "/sur-mesure.html": "Personnalisé",
+  "/graphisme.html": "Graphisme",
+  "/atelier.html": "À propos",
   "/cgv.html": "CGV",
   "/mentions-legales.html": "Mentions légales",
   "/politique-confidentialite.html": "Confidentialité",

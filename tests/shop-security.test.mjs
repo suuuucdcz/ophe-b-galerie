@@ -173,7 +173,11 @@ describe('3. Cookieless analytics referrer & path classification', () => {
     assert.equal(normalizeTrackedPath('/galerie/'), '/galerie.html');
     assert.equal(normalizeTrackedPath('/galerie.html'), '/galerie.html');
     assert.equal(normalizeTrackedPath('/atelier'), '/atelier.html');
+    assert.equal(normalizeTrackedPath('/a-propos'), '/atelier.html');
     assert.equal(normalizeTrackedPath('/sur-mesure'), '/sur-mesure.html');
+    assert.equal(normalizeTrackedPath('/personnalise'), '/sur-mesure.html');
+    assert.equal(normalizeTrackedPath('/graphisme'), '/graphisme.html');
+    assert.equal(normalizeTrackedPath('/graphisme.html'), '/graphisme.html');
     assert.equal(normalizeTrackedPath('/cgv'), '/cgv.html');
     assert.equal(normalizeTrackedPath('/oeuvres/summer-2026.html?foo=1'), '/oeuvres/summer-2026');
     assert.equal(normalizeTrackedPath('/oeuvres/summer-2026/'), '/oeuvres/summer-2026');
@@ -205,15 +209,15 @@ describe('4. Upload magic-byte & URL security guards', () => {
     assert.equal(isSafeUrl('https://www.instagram.com/ophe__b/'), true);
 
     const badArt = validateArtworkPayload(
-      { title: 'Test', category: 'pop', image_url: 'https://evil.example/x.jpg' },
+      { title: 'Test', category: 'passe-partout', image_url: 'https://evil.example/x.jpg' },
       sb
     );
     assert.ok('error' in badArt);
   });
 
-  it('accepts all 6 refined gallery categories and rejects removed legacy slugs', () => {
+  it('accepts all 6 client artwork themes and rejects removed legacy slugs', () => {
     const sb = 'https://zkqsokraeicxwomztrrv.supabase.co';
-    const expectedCats = ['pop', 'nature', 'fetes', 'musique', 'solidaires', 'sur-mesure'];
+    const expectedCats = ['villages', 'passe-partout', 'enfants', 'fetes', 'musique', 'solidaires'];
     for (const cat of expectedCats) {
       const res = validateArtworkPayload(
         { title: 'Test', category: cat, image_url: 'assets/artworks/chalmazel.jpg' },
@@ -222,11 +226,13 @@ describe('4. Upload magic-byte & URL security guards', () => {
       assert.ok('data' in res, `category ${cat} should be accepted`);
     }
 
-    const legacy = validateArtworkPayload(
-      { title: 'Test', category: 'musique-nature', image_url: 'assets/artworks/chalmazel.jpg' },
-      sb
-    );
-    assert.ok('error' in legacy);
+    for (const oldCat of ['musique-nature', 'pop', 'nature', 'sur-mesure']) {
+      const legacy = validateArtworkPayload(
+        { title: 'Test', category: oldCat, image_url: 'assets/artworks/chalmazel.jpg' },
+        sb
+      );
+      assert.ok('error' in legacy, `legacy category ${oldCat} should be rejected`);
+    }
 
     assert.equal(FALLBACK_CATALOG.artworks.length, 27);
     for (const art of FALLBACK_CATALOG.artworks) {

@@ -223,7 +223,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(1.5rem, 3.2vw, 2.75rem);
+    gap: clamp(1.1rem, 2.4vw, 2.35rem);
   }
 
   .nav-link {
@@ -235,6 +235,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--color-ink-muted);
     text-decoration: none;
     padding-block: 0.35rem;

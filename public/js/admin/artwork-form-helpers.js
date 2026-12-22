@@ -84,7 +84,7 @@ export function fillArtworkFields(art, totalCount, variantRows) {
   $('#artTitle').value = art ? art.title : '';
   $('#artSlug').value = art ? art.slug : '';
   $('#slugPreview').textContent = (art ? art.slug : '') || 'mon-oeuvre';
-  $('#artCategory').value = art ? art.category : 'pop';
+  $('#artCategory').value = art ? art.category : 'passe-partout';
   $('#artYear').value = art ? art.year : String(new Date().getFullYear());
   $('#artNum').value = art ? art.catalog_num : nextNum;
   $('#artOrder').value = String(art ? art.sort_order : totalCount + 1);
