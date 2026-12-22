@@ -37,6 +37,26 @@ export function frameAddForFormat(
   return null;
 }
 
+export function computeServerShippingCents(
+  settings: {
+    shipping_fee_cents: number | null;
+    free_shipping_threshold_cents: number | null;
+  },
+  subtotalCents: number
+): { shippingCents: number } | { error: string } {
+  if (typeof settings.shipping_fee_cents !== "number" || settings.shipping_fee_cents < 0) {
+    return {
+      error:
+        "Les frais de livraison ne sont pas encore configurés (renseignez un tarif ou 0 € dans l’espace Atelier).",
+    };
+  }
+  const threshold = settings.free_shipping_threshold_cents;
+  if (typeof threshold === "number" && threshold > 0 && subtotalCents >= threshold) {
+    return { shippingCents: 0 };
+  }
+  return { shippingCents: settings.shipping_fee_cents };
+}
+
 export function buildStripeSessionForm(params: {
   origin: string;
   items: CheckoutLineItem[];
@@ -47,6 +67,7 @@ export function buildStripeSessionForm(params: {
   form.set("mode", "payment");
   form.set("locale", "fr");
   form.set("currency", "eur");
+  form.set("expires_at", String(Math.floor(Date.now() / 1000) + 1800));
   form.set("success_url", `${params.origin}/commande-confirmee.html?session_id={CHECKOUT_SESSION_ID}`);
   form.set("cancel_url", `${params.origin}/galerie.html`);
   form.set("billing_address_collection", "required");

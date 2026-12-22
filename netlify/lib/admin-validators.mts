@@ -82,18 +82,45 @@ export function toSlug(raw: string): string {
   return trimEndChar(cleaned.slice(start), "-").slice(0, 72);
 }
 
-export function eurToCents(raw: unknown): number | null {
-  if (raw === null || raw === undefined || raw === "") return null;
-  const num = Number(String(raw).replace(",", "."));
-  if (!Number.isFinite(num) || num < 0 || num > 100000) return null;
-  return Math.round(num * 100);
+const EUR_AMOUNT_RE = /^\d+(?:[.,]\d{1,2})?$/;
+
+export function parseEurInput(
+  raw: unknown,
+  opts: { label: string; minCents?: number; maxCents?: number }
+): { cents: number | null } | { error: string } {
+  if (raw === null || raw === undefined) return { cents: null };
+  const text = String(raw).trim();
+  if (text === "") return { cents: null };
+  if (!EUR_AMOUNT_RE.test(text)) {
+    return {
+      error: `${opts.label} invalide : saisissez uniquement un nombre positif (ex. 5,90 sans symbole €).`,
+    };
+  }
+  const num = Number(text.replace(",", "."));
+  const cents = Math.round(num * 100);
+  const minCents = opts.minCents ?? 0;
+  const maxCents = opts.maxCents ?? 10_000_000;
+  if (!Number.isFinite(cents) || cents < minCents || cents > maxCents) {
+    if (minCents >= 100) {
+      return {
+        error: `${opts.label} doit être d’au moins ${minCents / 100} € (ou laissé vide).`,
+      };
+    }
+    return { error: `${opts.label} doit être un montant valide entre 0 € et 100 000 €.` };
+  }
+  return { cents };
 }
 
-export function parseStockQty(raw: unknown): number | null {
-  if (raw === null || raw === undefined || raw === "") return null;
-  const num = Number(raw);
-  if (!Number.isInteger(num) || num < 0 || num > 10000) return null;
-  return num;
+export function parseStockQty(raw: unknown): { qty: number | null } | { error: string } {
+  if (raw === null || raw === undefined) return { qty: null };
+  const text = String(raw).trim();
+  if (text === "") return { qty: null };
+  if (!/^\d{1,5}$/.test(text)) {
+    return { error: "Le stock doit être un entier positif (0 à 10 000)." };
+  }
+  const num = Number(text);
+  if (num > 10000) return { error: "Le stock ne peut pas dépasser 10 000 exemplaires." };
+  return { qty: num };
 }
 
 export function parsePositiveInt(raw: unknown, fallback: number, max = 9999): number {
@@ -132,19 +159,26 @@ function buildValidatedVariants(
   const variants: ValidatedVariant[] = [];
   for (const [code, meta] of Object.entries(FORMAT_DEFAULTS)) {
     const entry = variantByCode.get(code) || {};
-    const priceCents = eurToCents(entry.price_eur);
-    if (priceCents !== null && priceCents < 100) {
-      return {
-        error: `Le prix du format ${meta.label} doit être d’au moins 1 € (ou laissé vide pour « Prix à définir »).`,
-      };
+    const parsedPrice = parseEurInput(entry.price_eur, {
+      label: `Prix ${meta.label}`,
+      minCents: 100,
+    });
+    if ("error" in parsedPrice) return parsedPrice;
+
+    let stockQty: number | null = null;
+    if (stockMode === "limited") {
+      const parsedStock = parseStockQty(entry.stock_qty);
+      if ("error" in parsedStock) return parsedStock;
+      stockQty = parsedStock.qty ?? 0;
     }
+
     variants.push({
       format_code: code,
       format_label: meta.label,
       dimensions_label: meta.dims,
-      price_cents: priceCents,
+      price_cents: parsedPrice.cents,
       frame_add_cents: null,
-      stock_qty: stockMode === "limited" ? parseStockQty(entry.stock_qty) ?? 0 : null,
+      stock_qty: stockQty,
       sort_order: meta.sort_order,
       is_active: entry.is_active !== false,
     });
@@ -220,6 +254,23 @@ export function validateSettingsPayload(
   const location = cleanStr(raw.location, 80);
   if (!location) return { error: "La localisation est obligatoire." };
 
+  const frameA4 = parseEurInput(raw.frame_add_a4_eur, { label: "Supplément cadre A4", minCents: 0 });
+  if ("error" in frameA4) return frameA4;
+  const frameA3 = parseEurInput(raw.frame_add_a3_eur, { label: "Supplément cadre A3", minCents: 0 });
+  if ("error" in frameA3) return frameA3;
+  const frame50x70 = parseEurInput(raw.frame_add_50x70_eur, {
+    label: "Supplément cadre 50 × 70",
+    minCents: 0,
+  });
+  if ("error" in frame50x70) return frame50x70;
+  const shipFee = parseEurInput(raw.shipping_fee_eur, { label: "Frais de port", minCents: 0 });
+  if ("error" in shipFee) return shipFee;
+  const shipFree = parseEurInput(raw.free_shipping_threshold_eur, {
+    label: "Seuil de livraison offerte",
+    minCents: 100,
+  });
+  if ("error" in shipFree) return shipFree;
+
   const notice = cleanStr(raw.vacation_notice, 240);
 
   return {
@@ -228,11 +279,11 @@ export function validateSettingsPayload(
       location,
       price_label: cleanStr(raw.price_label || "Prix à définir", 40) || "Prix à définir",
       short_price_label: cleanStr(raw.short_price_label || "À définir", 24) || "À définir",
-      frame_add_a4_cents: eurToCents(raw.frame_add_a4_eur),
-      frame_add_a3_cents: eurToCents(raw.frame_add_a3_eur),
-      frame_add_50x70_cents: eurToCents(raw.frame_add_50x70_eur),
-      shipping_fee_cents: eurToCents(raw.shipping_fee_eur),
-      free_shipping_threshold_cents: eurToCents(raw.free_shipping_threshold_eur),
+      frame_add_a4_cents: frameA4.cents,
+      frame_add_a3_cents: frameA3.cents,
+      frame_add_50x70_cents: frame50x70.cents,
+      shipping_fee_cents: shipFee.cents,
+      free_shipping_threshold_cents: shipFree.cents,
       shop_open: raw.shop_open !== false,
       vacation_notice: notice || null,
     },

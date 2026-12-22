@@ -22,7 +22,6 @@
   --color-accent-ink: oklch(98.00% 0.0060 30.7);
   --color-focus: oklch(56.78% 0.1622 355.7);
   --color-success: oklch(52.00% 0.1400 150.0);
-  --color-danger: oklch(52.00% 0.1400 26.0);
 
   /* Surfaces translucides, hero et encadrements bois/noir */
   --header-bg: oklch(98.45% 0.0026 355.7 / 0.92);

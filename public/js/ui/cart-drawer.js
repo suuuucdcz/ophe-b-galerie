@@ -69,6 +69,13 @@ function updateShippingMeter(subtotal, allPriced, ship) {
     return;
   }
 
+  if (!ship.configured) {
+    meter.classList.remove('is-free');
+    meterText.textContent = 'Frais de livraison à définir avec l’artiste.';
+    if (meterTrack) meterTrack.classList.add('is-hidden');
+    return;
+  }
+
   if (ship.fee > 0 && ship.threshold !== null) {
     const isFree = ship.shipping === 0;
     const remaining = Math.max(0, ship.threshold - subtotal);
@@ -178,10 +185,10 @@ function renderCart(items) {
   const totEl = $('#cartTotal');
   if (countRowEl) countRowEl.textContent = `${totalCount} ${totalCount > 1 ? 'tirages' : 'tirage'}`;
 
-  const grandTotal = allPriced ? subtotal + ship.shipping : null;
+  const grandTotal = allPriced ? subtotal + (ship.shipping ?? 0) : null;
   if (totEl) totEl.textContent = grandTotal === null ? shortLabel : eur(grandTotal);
 
-  stripeModeActive = Boolean(cat.stripeEnabled && cat.shopOpen && allPriced);
+  stripeModeActive = Boolean(cat.stripeEnabled && cat.shopOpen && allPriced && ship.configured);
   if (checkoutBtn) {
     ensureCgvCheckbox(foot, checkoutBtn, stripeModeActive);
     checkoutBtn.textContent = stripeModeActive

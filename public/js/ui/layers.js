@@ -51,8 +51,11 @@ export function openOrderRecap(text, subject) {
 
   if (pre) pre.textContent = safeBody;
   if (mailBtn) {
-    const q = new URLSearchParams({ subject: safeSubject, body: safeBody });
-    mailBtn.setAttribute('href', `mailto:${getCatalog().email}?${q.toString()}`);
+    const mailHref =
+      `mailto:${getCatalog().email}` +
+      `?subject=${encodeURIComponent(safeSubject)}` +
+      `&body=${encodeURIComponent(safeBody)}`;
+    mailBtn.setAttribute('href', mailHref);
   }
   openLayer('recapLayer');
 }

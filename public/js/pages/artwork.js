@@ -53,32 +53,6 @@ function pickDefaultFormat(art, currentFmt) {
   return active ? active.id : currentFmt;
 }
 
-function syncStaticShellMetadata(root, art) {
-  const titleEl = $('.artwork-buy__title', root);
-  if (titleEl) titleEl.textContent = art.title;
-  const codeEl = $('.artwork-buy__head .catalog-code', root);
-  if (codeEl) codeEl.textContent = `N° ${art.num} · ${art.categoryLabel} · ${art.year}`;
-  const noteEl = $('.artwork-buy__note', root);
-  if (noteEl) noteEl.textContent = art.note;
-  const crumb = $('.breadcrumb > span:last-child');
-  if (crumb) crumb.textContent = `N° ${art.num} · ${art.title}`;
-
-  const printImg = $('#artworkFrameWrap img', root);
-  if (printImg) {
-    printImg.src = assetUrl(art.image);
-    printImg.alt = `Illustration ${art.title} signée Ophé.B`;
-  }
-  const roomImg = $('.artwork-room-img', root);
-  const roomTab = $('[data-stage-mode="room"]', root);
-  const hasRoom = Boolean(art.roomImage && roomImg);
-  if (hasRoom) {
-    roomImg.src = assetUrl(art.roomImage);
-    roomImg.alt = `${art.title} encadrée en situation`;
-  }
-  if (roomImg) roomImg.classList.toggle('is-hidden', !hasRoom);
-  if (roomTab) roomTab.classList.toggle('is-hidden', !hasRoom);
-}
-
 function syncProductSchema(art) {
   const existing = $('#liveProductSchema');
   const pricedValues =
@@ -206,8 +180,7 @@ export async function initArtworkPage() {
     const total = priceOf(art, selectedFmt, selectedFrm);
     const soldOut = isVariantSoldOut(art, selectedFmt);
 
-    if (isDynamic) populateDynamicShell(art);
-    else syncStaticShellMetadata(root, art);
+    populateDynamicShell(art);
     syncProductSchema(art);
     if (livePrice) livePrice.textContent = soldOut ? 'Épuisé' : formatPriceText(art, total);
     if (dimsHint) dimsHint.textContent = fmt.dims;

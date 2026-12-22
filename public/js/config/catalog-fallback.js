@@ -8,18 +8,6 @@ export function deepFreeze(obj) {
   return Object.freeze(obj);
 }
 
-export const STATIC_SLUGS = new Set([
-  'summer-2026',
-  'homard-toilettes',
-  'coin-coin-queen',
-  'halloween',
-  'fete-la-musique',
-  'fete-musique-vinyle',
-  'boobs-gang',
-  'coeur-artichaut',
-  'leandre-naissance'
-]);
-
 const BASE_ARTWORKS = [
   ['summer-2026', '01', 'Summer 2026', '2026', 'pop', 'Pop & Humour',
     'Duo rose poudré & orange solaire, crabe symétrique et palmiers d’été.',

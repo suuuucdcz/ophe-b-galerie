@@ -91,7 +91,6 @@
   /* Chiffres tabulaires pour prix, horaires, métriques et tableaux */
   table,
   time,
-  .tabular,
   [data-numeric] {
     font-variant-numeric: tabular-nums;
   }
@@ -145,15 +144,6 @@
     padding-inline: clamp(1rem, 3.5vw, 3rem);
   }
 
-  /* Emplacement réservé sous les champs pour erreurs inline (zéro CLS) */
-  .field-error {
-    display: block;
-    min-height: 1lh;
-    font-size: 0.875rem;
-    color: var(--color-danger);
-    margin-top: 0.25rem;
-  }
-
   /* Micro-feedback tactile sur boutons */
   button:not(:disabled),
   .btn:not([aria-disabled="true"]) {
@@ -195,44 +185,14 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 560px;
   }
-
-  /* Conteneur tableau défilant propre sur téléphone (0 scroll horizontal sur body) */
-  .table-scroll {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Barre d'action téléphone collante (Thumb Zone + encoche iOS/Android) */
-  .mobile-sticky-bar {
-    display: none;
-  }
 }
 
-/* Garanties Téléphone (320px–767px) : 0 zoom forcé iOS Safari, cibles tactiles >= 44px, barre pouce */
+/* Garanties Téléphone (320px–767px) : 0 zoom forcé iOS Safari */
 @media (max-width: 767px) {
   input,
   select,
   textarea {
     font-size: max(1rem, 16px);
-  }
-
-  .mobile-sticky-bar {
-    position: fixed;
-    inset-inline: 0;
-    inset-block-end: 0;
-    z-index: 60;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    gap: 0.5rem;
-    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
-    background: var(--color-surface, var(--color-bg));
-    border-top: 1px solid var(--color-border);
-  }
-
-  body.has-mobile-bar {
-    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

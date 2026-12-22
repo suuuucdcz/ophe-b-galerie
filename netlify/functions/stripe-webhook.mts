@@ -27,56 +27,34 @@ interface StripeCheckoutSession {
   metadata?: Record<string, string>;
 }
 
-interface StripeEvent {
-  type?: string;
-  data?: { object?: StripeCheckoutSession };
+interface StripeCharge {
+  id?: string;
+  payment_intent?: string | null;
+  amount?: number;
+  amount_refunded?: number;
+  refunded?: boolean;
 }
 
-export default async (req: Request, _context: Context): Promise<Response> => {
-  if (req.method !== "POST") {
-    return jsonResponse({ error: "Méthode non autorisée." }, 405);
-  }
+interface StripeEvent {
+  id?: string;
+  type?: string;
+  data?: { object?: StripeCheckoutSession | StripeCharge };
+}
 
-  const webhookSecret = Netlify.env.get("STRIPE_WEBHOOK_SECRET");
-  const supabaseSecret = Netlify.env.get("SUPABASE_SECRET_KEY");
-  const cfg = getSupabaseConfig();
+function logWebhookError(eventName: string, extra: Record<string, unknown>): void {
+  console.error(JSON.stringify({ fn: "stripe-webhook", event: eventName, ...extra }));
+}
 
-  if (!webhookSecret || !supabaseSecret || !cfg) {
-    return jsonResponse({ error: "Webhook Stripe non configuré." }, 503);
-  }
-
-  const rawBody = await req.text();
-  if (rawBody.length > 512_000) {
-    return jsonResponse({ error: "Payload webhook trop volumineux." }, 413);
-  }
-  const sigHeader = req.headers.get("stripe-signature") || "";
-
-  if (!verifyStripeSignature(rawBody, sigHeader, webhookSecret)) {
-    return jsonResponse({ error: "Signature Stripe invalide." }, 400);
-  }
-
-  let event: StripeEvent;
-  try {
-    event = JSON.parse(rawBody) as StripeEvent;
-  } catch {
-    return jsonResponse({ error: "Payload webhook invalide." }, 400);
-  }
-
-  if (event.type !== "checkout.session.completed") {
-    return jsonResponse({ received: true, ignored: true }, 200);
-  }
-
-  const session = event.data?.object;
-  if (!session?.id || session.payment_status !== "paid") {
-    return jsonResponse({ received: true, skipped: true }, 200);
-  }
-
+async function handleCheckoutPaid(
+  cfg: { url: string },
+  supabaseSecret: string,
+  session: StripeCheckoutSession
+): Promise<Response> {
   const items = parseMetadataItems(session.metadata);
   const shippingCents = session.total_details?.amount_shipping ?? 0;
   const totalCents = session.amount_total ?? 0;
   const subtotalCents = session.amount_subtotal ?? Math.max(0, totalCents - shippingCents);
-  const collectedShipping = session.collected_information?.shipping_details;
-  const shippingInfo = collectedShipping || session.shipping_details;
+  const shippingInfo = session.collected_information?.shipping_details || session.shipping_details;
   const shippingAddr = shippingInfo?.address || session.customer_details?.address || null;
   const customerName = shippingInfo?.name || session.customer_details?.name || null;
 
@@ -103,11 +81,111 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   });
 
   if (!rpcRes.ok) {
+    const errText = await rpcRes.text().catch(() => "");
+    logWebhookError("fulfill_rpc_failed", {
+      sessionId: session.id,
+      status: rpcRes.status,
+      detail: errText.slice(0, 300),
+    });
     return jsonResponse({ error: "Échec d’enregistrement atomique de la commande." }, 500);
   }
 
+  const result = (await rpcRes.json()) as { order_id?: number; oversold?: boolean };
+  if (result.oversold) {
+    logWebhookError("oversell_detected", { sessionId: session.id, orderId: result.order_id });
+  }
+  return jsonResponse({ received: true, result }, 200);
+}
+
+async function handleChargeRefunded(
+  cfg: { url: string },
+  supabaseSecret: string,
+  charge: StripeCharge
+): Promise<Response> {
+  const pi = charge.payment_intent;
+  if (!pi) return jsonResponse({ received: true, skipped: true }, 200);
+
+  const isFullRefund =
+    Boolean(charge.refunded) ||
+    (typeof charge.amount === "number" &&
+      typeof charge.amount_refunded === "number" &&
+      charge.amount_refunded >= charge.amount);
+
+  const rpcRes = await fetch(`${cfg.url}/rest/v1/rpc/mark_stripe_order_refunded`, {
+    method: "POST",
+    headers: {
+      apikey: supabaseSecret,
+      Authorization: `Bearer ${supabaseSecret}`,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      p_payment_intent_id: pi,
+      p_is_full_refund: isFullRefund,
+    }),
+  });
+
+  if (!rpcRes.ok) {
+    logWebhookError("refund_rpc_failed", { paymentIntent: pi, status: rpcRes.status });
+    return jsonResponse({ error: "Échec de synchronisation du remboursement." }, 500);
+  }
   const result = await rpcRes.json();
   return jsonResponse({ received: true, result }, 200);
+}
+
+export default async (req: Request, _context: Context): Promise<Response> => {
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Méthode non autorisée." }, 405);
+  }
+
+  const webhookSecret = Netlify.env.get("STRIPE_WEBHOOK_SECRET");
+  const supabaseSecret = Netlify.env.get("SUPABASE_SECRET_KEY");
+  const cfg = getSupabaseConfig();
+
+  if (!webhookSecret || !supabaseSecret || !cfg) {
+    logWebhookError("not_configured", {});
+    return jsonResponse({ error: "Webhook Stripe non configuré." }, 503);
+  }
+
+  const rawBody = await req.text();
+  if (rawBody.length > 512_000) {
+    return jsonResponse({ error: "Payload webhook trop volumineux." }, 413);
+  }
+  const sigHeader = req.headers.get("stripe-signature") || "";
+
+  if (!verifyStripeSignature(rawBody, sigHeader, webhookSecret)) {
+    logWebhookError("invalid_signature", {});
+    return jsonResponse({ error: "Signature Stripe invalide." }, 400);
+  }
+
+  let event: StripeEvent;
+  try {
+    event = JSON.parse(rawBody) as StripeEvent;
+  } catch {
+    return jsonResponse({ error: "Payload webhook invalide." }, 400);
+  }
+
+  if (
+    event.type === "checkout.session.completed" ||
+    event.type === "checkout.session.async_payment_succeeded"
+  ) {
+    const session = event.data?.object as StripeCheckoutSession | undefined;
+    const isPaid =
+      event.type === "checkout.session.async_payment_succeeded" ||
+      session?.payment_status === "paid";
+    if (!session?.id || !isPaid) {
+      return jsonResponse({ received: true, skipped: true }, 200);
+    }
+    return handleCheckoutPaid(cfg, supabaseSecret, session);
+  }
+
+  if (event.type === "charge.refunded") {
+    const charge = event.data?.object as StripeCharge | undefined;
+    if (!charge) return jsonResponse({ received: true, skipped: true }, 200);
+    return handleChargeRefunded(cfg, supabaseSecret, charge);
+  }
+
+  return jsonResponse({ received: true, ignored: true }, 200);
 };
 
 export const config: Config = {

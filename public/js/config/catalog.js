@@ -3,7 +3,7 @@
    ========================================================================== */
 
 import { cleanText, isSafeImageUrl, pageUrl } from '../core/dom.js';
-import { deepFreeze, FALLBACK_CATALOG, STATIC_SLUGS } from './catalog-fallback.js';
+import { deepFreeze, FALLBACK_CATALOG } from './catalog-fallback.js';
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CODE_RE = /^[a-z0-9-]+$/;
@@ -130,8 +130,7 @@ export const hasFmt = (id) => activeCatalog.formats.some((f) => f.id === id);
 export const hasFrm = (id) => activeCatalog.frames.some((f) => f.id === id);
 
 export function artworkHref(art) {
-  const path = STATIC_SLUGS.has(art.id) ? `oeuvres/${art.id}.html` : `oeuvres/${art.id}`;
-  return pageUrl(path);
+  return pageUrl(`oeuvres/${art.id}`);
 }
 
 export function priceOf(art, fmtId, frmId) {
@@ -170,13 +169,17 @@ export function isVariantSoldOut(art, fmtId) {
 }
 
 export function computeShipping(cat, subtotal) {
-  const fee = typeof cat.shippingFee === 'number' && cat.shippingFee > 0 ? cat.shippingFee : 0;
+  const configured = typeof cat.shippingFee === 'number' && Number.isFinite(cat.shippingFee) && cat.shippingFee >= 0;
+  if (!configured) {
+    return { configured: false, fee: null, threshold: null, shipping: null };
+  }
+  const fee = cat.shippingFee;
   const threshold =
     typeof cat.freeShippingThreshold === 'number' && cat.freeShippingThreshold > 0
       ? cat.freeShippingThreshold
       : null;
   const shipping = threshold !== null && subtotal >= threshold ? 0 : fee;
-  return { fee, threshold, shipping };
+  return { configured: true, fee, threshold, shipping };
 }
 
 export function subscribeCatalog(fn) {

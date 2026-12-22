@@ -24,7 +24,33 @@ const KNOWN_STATIC_PATHS = new Set([
   "/politique-confidentialite.html",
 ]);
 
+const SOCIAL_DOMAINS = [
+  "facebook.com",
+  "fb.com",
+  "pinterest.com",
+  "pinterest.fr",
+  "tiktok.com",
+  "linkedin.com",
+  "x.com",
+  "twitter.com",
+  "t.co",
+  "youtube.com",
+  "youtu.be",
+];
+
 const ARTWORK_PATH_RE = /^\/oeuvres\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.html)?$/;
+
+function isDomain(host: string, domain: string): boolean {
+  return host === domain || host.endsWith(`.${domain}`);
+}
+
+function isGoogleHost(host: string): boolean {
+  const parts = host.split(".");
+  const gIdx = parts.lastIndexOf("google");
+  if (gIdx < 0) return false;
+  const tail = parts.length - 1 - gIdx;
+  return tail === 1 || tail === 2;
+}
 
 function isAutomatedAgent(ua: string): boolean {
   const low = ua.toLowerCase();
@@ -32,7 +58,7 @@ function isAutomatedAgent(ua: string): boolean {
   return BOT_TOKENS.some((tok) => low.includes(tok));
 }
 
-function normalizeTrackedPath(raw: unknown): string | null {
+export function normalizeTrackedPath(raw: unknown): string | null {
   let clean = String(raw || "/").trim().toLowerCase();
   const qIdx = clean.indexOf("?");
   if (qIdx >= 0) clean = clean.slice(0, qIdx);
@@ -49,7 +75,7 @@ function normalizeTrackedPath(raw: unknown): string | null {
   return null;
 }
 
-function classifyReferrer(rawRef: unknown, siteHost: string): string {
+export function classifyReferrer(rawRef: unknown, siteHost: string): string {
   const str = String(rawRef || "").trim();
   if (!str) return "direct";
   let host: string;
@@ -58,21 +84,10 @@ function classifyReferrer(rawRef: unknown, siteHost: string): string {
   } catch {
     return "direct";
   }
-  if (!host || host === siteHost || host.endsWith(`.${siteHost}`)) return "direct";
-  if (host.includes("instagram.com")) return "instagram";
-  if (host.includes("google.")) return "google";
-  if (
-    host.includes("facebook.com") ||
-    host.includes("fb.com") ||
-    host.includes("pinterest.") ||
-    host.includes("tiktok.com") ||
-    host.includes("linkedin.com") ||
-    host.includes("x.com") ||
-    host.includes("t.co") ||
-    host.includes("youtube.com")
-  ) {
-    return "social";
-  }
+  if (!host || isDomain(host, siteHost)) return "direct";
+  if (isDomain(host, "instagram.com")) return "instagram";
+  if (isGoogleHost(host)) return "google";
+  if (SOCIAL_DOMAINS.some((d) => isDomain(host, d))) return "social";
   return "other";
 }
 
@@ -86,9 +101,7 @@ function classifyDevice(rawMobile: unknown, ua: string): "mobile" | "desktop" {
 }
 
 export default async (req: Request, _context: Context): Promise<Response> => {
-  if (req.method !== "POST") {
-    return new Response(null, { status: 405 });
-  }
+  if (req.method !== "POST") return new Response(null, { status: 405 });
 
   const reqUrl = new URL(req.url);
   if (req.headers.get("origin") !== reqUrl.origin) {
@@ -96,14 +109,10 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   }
 
   const ua = req.headers.get("user-agent") || "";
-  if (isAutomatedAgent(ua)) {
-    return new Response(null, { status: 204 });
-  }
+  if (isAutomatedAgent(ua)) return new Response(null, { status: 204 });
 
   const rawText = await req.text();
-  if (!rawText || rawText.length > 2048) {
-    return new Response(null, { status: 204 });
-  }
+  if (!rawText || rawText.length > 2048) return new Response(null, { status: 204 });
 
   let payload: { path?: unknown; referrer?: unknown; mobile?: unknown };
   try {
@@ -113,20 +122,16 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   }
 
   const trackedPath = normalizeTrackedPath(payload.path);
-  if (!trackedPath) {
-    return new Response(null, { status: 204 });
-  }
+  if (!trackedPath) return new Response(null, { status: 204 });
 
   const cfg = getSupabaseConfig();
   const supabaseSecret = Netlify.env.get("SUPABASE_SECRET_KEY");
-  if (!cfg || !supabaseSecret) {
-    return new Response(null, { status: 204 });
-  }
+  if (!cfg || !supabaseSecret) return new Response(null, { status: 204 });
 
   const refSource = classifyReferrer(payload.referrer, reqUrl.hostname.toLowerCase());
   const deviceType = classifyDevice(payload.mobile, ua);
 
-  await fetch(`${cfg.url}/rest/v1/rpc/record_page_view`, {
+  const res = await fetch(`${cfg.url}/rest/v1/rpc/record_page_view`, {
     method: "POST",
     headers: {
       apikey: supabaseSecret,
@@ -138,21 +143,16 @@ export default async (req: Request, _context: Context): Promise<Response> => {
       p_referrer_source: refSource,
       p_device_type: deviceType,
     }),
-  }).catch(() => undefined);
+  }).catch(() => null);
 
-  return new Response(null, {
-    status: 204,
-    headers: { "Cache-Control": "no-store" },
-  });
+  if (res && !res.ok) {
+    console.error(JSON.stringify({ fn: "track", event: "rpc_failed", status: res.status }));
+  }
+
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 };
 
 export const config: Config = {
   path: "/api/track",
   method: "POST",
-  rateLimit: {
-    action: "rate_limit",
-    aggregateBy: "ip",
-    windowSize: 60,
-    windowLimit: 60,
-  },
 };

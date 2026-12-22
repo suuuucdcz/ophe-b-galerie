@@ -28,15 +28,15 @@
 - [L’Atelier & Identité](https://ophe-b-galerie.netlify.app/atelier.html): Démarche artistique, réalisations de design graphique (*Quai d’Astrée*, *Juliette*) et contact direct.
 
 ## Collection d’œuvres (catalogue initial)
-- [Summer 2026](https://ophe-b-galerie.netlify.app/oeuvres/summer-2026.html): Duo rose poudré & orange solaire, crabe symétrique et palmiers d’été.
-- [Homard sur ses toilettes](https://ophe-b-galerie.netlify.app/oeuvres/homard-toilettes.html): Illustration pop et humour — « Juste un homard qui te souhaite une belle journée. »
-- [Coin Coin Queen](https://ophe-b-galerie.netlify.app/oeuvres/coin-coin-queen.html): Couronne, lunettes cœur et rose signature Ophé.B.
-- [Halloween](https://ophe-b-galerie.netlify.app/oeuvres/halloween.html): Damier ondulé rose, bouquet curieux et fantômes espiègles.
-- [Fête la Musique](https://ophe-b-galerie.netlify.app/oeuvres/fete-la-musique.html): Illustration musicale colorée — « Que la musique fasse vibrer vos cœurs ! »
-- [Fête de la Musique (Vinyle)](https://ophe-b-galerie.netlify.app/oeuvres/fete-musique-vinyle.html): Trait blanc organique et platine vinyle sur ambiance chaude.
-- [Boobs Gang (Octobre Rose)](https://ophe-b-galerie.netlify.app/oeuvres/boobs-gang.html): Édition solidaire Octobre Rose, marguerites dessinées à la main.
-- [Cœur d’Artichaut](https://ophe-b-galerie.netlify.app/oeuvres/coeur-artichaut.html): Illustration botanique sur papier vergé naturel 290 g.
-- [Léandre (Naissance)](https://ophe-b-galerie.netlify.app/oeuvres/leandre-naissance.html): Affiche de naissance illustrée sur mesure (prénom, date, animaux).
+- [Summer 2026](https://ophe-b-galerie.netlify.app/oeuvres/summer-2026): Duo rose poudré & orange solaire, crabe symétrique et palmiers d’été.
+- [Homard sur ses toilettes](https://ophe-b-galerie.netlify.app/oeuvres/homard-toilettes): Illustration pop et humour — « Juste un homard qui te souhaite une belle journée. »
+- [Coin Coin Queen](https://ophe-b-galerie.netlify.app/oeuvres/coin-coin-queen): Couronne, lunettes cœur et rose signature Ophé.B.
+- [Halloween](https://ophe-b-galerie.netlify.app/oeuvres/halloween): Damier ondulé rose, bouquet curieux et fantômes espiègles.
+- [Fête la Musique](https://ophe-b-galerie.netlify.app/oeuvres/fete-la-musique): Illustration musicale colorée — « Que la musique fasse vibrer vos cœurs ! »
+- [Fête de la Musique (Vinyle)](https://ophe-b-galerie.netlify.app/oeuvres/fete-musique-vinyle): Trait blanc organique et platine vinyle sur ambiance chaude.
+- [Boobs Gang (Octobre Rose)](https://ophe-b-galerie.netlify.app/oeuvres/boobs-gang): Édition solidaire Octobre Rose, marguerites dessinées à la main.
+- [Cœur d’Artichaut](https://ophe-b-galerie.netlify.app/oeuvres/coeur-artichaut): Illustration botanique sur papier vergé naturel 290 g.
+- [Léandre (Naissance)](https://ophe-b-galerie.netlify.app/oeuvres/leandre-naissance): Affiche de naissance illustrée sur mesure (prénom, date, animaux).
 
 ## Informations légales & conformité
 - [Conditions Générales de Vente (CGV)](https://ophe-b-galerie.netlify.app/cgv.html)

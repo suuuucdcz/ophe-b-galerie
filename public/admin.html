@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' https://zkqsokraeicxwomztrrv.supabase.co; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
   <meta name="referrer" content="no-referrer" />
   <title>Espace Atelier · Ophé.B</title>
   <meta name="description" content="Espace d’administration privé de la galerie Ophé.B." />
@@ -293,14 +292,15 @@
 
             <fieldset class="admin-fieldset">
               <legend>Livraison (€)</legend>
+              <p class="admin-hint">Indiquez 0 pour la livraison offerte, ou votre tarif (ex. 5,90). Requis avant d’activer le paiement en ligne.</p>
               <div class="admin-grid-2">
                 <div class="admin-field">
                   <label for="setShipFee">Frais de port standard (€)</label>
-                  <input id="setShipFee" type="number" step="0.01" min="0" max="9999" placeholder="À définir" />
+                  <input id="setShipFee" type="number" step="0.01" min="0" max="9999" placeholder="Ex. 5,90 ou 0" />
                 </div>
                 <div class="admin-field">
                   <label for="setShipFree">Livraison offerte dès (€)</label>
-                  <input id="setShipFree" type="number" step="0.01" min="0" max="9999" placeholder="À définir" />
+                  <input id="setShipFree" type="number" step="0.01" min="1" max="9999" placeholder="Optionnel (min. 1 €)" />
                 </div>
               </div>
             </fieldset>

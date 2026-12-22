@@ -8,7 +8,16 @@ const STORAGE_IMAGE_PREFIX =
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-export const eur = (n) => `${n}\u00A0€`;
+export function eur(n) {
+  const cents = Math.round(Number(n) * 100);
+  if (!Number.isFinite(cents)) return '';
+  const sign = cents < 0 ? '−' : '';
+  const abs = Math.abs(cents);
+  const whole = Math.trunc(abs / 100);
+  const rem = abs % 100;
+  if (rem === 0) return `${sign}${whole}\u00A0€`;
+  return `${sign}${whole},${String(rem).padStart(2, '0')}\u00A0€`;
+}
 
 export const prefersReducedMotion = () =>
   Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);

@@ -2,6 +2,7 @@ import type { Config, Context } from "@netlify/functions";
 import { getSupabaseConfig, jsonResponse } from "../lib/admin-auth.mts";
 import {
   buildStripeSessionForm,
+  computeServerShippingCents,
   frameAddForFormat,
   getFrameLabel,
   type CheckoutLineItem,
@@ -217,6 +218,14 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   ]);
 
   if (!artRes.ok || !setRes.ok) {
+    console.error(
+      JSON.stringify({
+        fn: "checkout",
+        event: "supabase_read_failed",
+        artStatus: artRes.status,
+        setStatus: setRes.status,
+      })
+    );
     return jsonResponse({ error: "Impossible de vérifier les tarifs actuels." }, 502);
   }
 
@@ -234,19 +243,14 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   const resolved = resolveLineItems(body.items as RawCartItem[], artMap, settings);
   if ("error" in resolved) return jsonResponse({ error: resolved.error }, 400);
 
-  let shippingCents = settings.shipping_fee_cents ?? 0;
-  if (
-    typeof settings.free_shipping_threshold_cents === "number" &&
-    resolved.subtotalCents >= settings.free_shipping_threshold_cents
-  ) {
-    shippingCents = 0;
-  }
+  const shippingCalc = computeServerShippingCents(settings, resolved.subtotalCents);
+  if ("error" in shippingCalc) return jsonResponse({ error: shippingCalc.error }, 409);
 
   const origin = new URL(req.url).origin;
   const stripeForm = buildStripeSessionForm({
     origin,
     items: resolved.items,
-    shippingCents,
+    shippingCents: shippingCalc.shippingCents,
     freeThresholdCents: settings.free_shipping_threshold_cents,
   });
 
@@ -260,6 +264,15 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   });
 
   if (!stripeRes.ok) {
+    const errText = await stripeRes.text().catch(() => "");
+    console.error(
+      JSON.stringify({
+        fn: "checkout",
+        event: "stripe_session_failed",
+        status: stripeRes.status,
+        detail: errText.slice(0, 300),
+      })
+    );
     return jsonResponse({ error: "Impossible d’ouvrir la page de paiement Stripe." }, 502);
   }
 

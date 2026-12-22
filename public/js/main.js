@@ -88,6 +88,10 @@ document.addEventListener('DOMContentLoaded', () => {
     loadPage(() => import('./pages/custom.js'), ({ initCustomPage }) => initCustomPage());
   }
   if ($('#orderConfirmedSection')) {
-    clearCart();
+    const sid = new URLSearchParams(window.location.search).get('session_id') || '';
+    if (/^cs_(?:test|live)_[a-zA-Z0-9]{10,}$/.test(sid)) {
+      clearCart();
+      window.history.replaceState(null, '', window.location.pathname);
+    }
   }
 });

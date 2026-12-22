@@ -50,6 +50,7 @@ export function createArtworksController(onUnauthorized) {
 
   let artworks = [];
   let editingId = null;
+  let editingUpdatedAt = null;
   let slugTouched = false;
   let deleteArmed = false;
   let imageState = defaultImageState(null);
@@ -86,6 +87,7 @@ export function createArtworksController(onUnauthorized) {
 
   const openEditor = (art) => {
     editingId = art ? art.id : null;
+    editingUpdatedAt = art ? art.updated_at || null : null;
     slugTouched = Boolean(art);
     deleteArmed = false;
     deleteBtn.textContent = 'Supprimer';
@@ -175,9 +177,13 @@ export function createArtworksController(onUnauthorized) {
     saveBtn.disabled = true;
     saveBtn.textContent = 'Enregistrement…';
     const url = editingId ? `/api/admin/artworks/${editingId}` : '/api/admin/artworks';
+    const payload = collectArtworkPayload(imageState, variantRows);
+    if (editingId && editingUpdatedAt) {
+      payload.expected_updated_at = editingUpdatedAt;
+    }
     const res = await adminRequest(url, {
       method: editingId ? 'PUT' : 'POST',
-      body: collectArtworkPayload(imageState, variantRows)
+      body: payload
     });
     saveBtn.disabled = false;
     saveBtn.textContent = 'Enregistrer';

@@ -81,7 +81,7 @@ export const config: Config = {
   rateLimit: {
     action: "rate_limit",
     aggregateBy: "ip",
-    windowSize: 300,
-    windowLimit: 10,
+    windowSize: 180,
+    windowLimit: 8,
   },
 };

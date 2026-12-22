@@ -18,7 +18,7 @@ async function parseValidatedBody(
   req: Request,
   supabaseUrl: string,
   cookies: string[]
-): Promise<{ data: ValidatedArtwork } | { errorResponse: Response }> {
+): Promise<{ data: ValidatedArtwork; expectedUpdatedAt: string | null } | { errorResponse: Response }> {
   let raw: Record<string, unknown>;
   try {
     raw = (await req.json()) as Record<string, unknown>;
@@ -29,7 +29,8 @@ async function parseValidatedBody(
   if ("error" in parsed) {
     return { errorResponse: jsonResponse({ error: parsed.error }, 400, cookies) };
   }
-  return parsed;
+  const exp = typeof raw.expected_updated_at === "string" ? raw.expected_updated_at.trim() : "";
+  return { data: parsed.data, expectedUpdatedAt: exp || null };
 }
 
 async function listArtworks(token: string, cookies: string[]): Promise<Response> {
@@ -97,7 +98,11 @@ async function updateArtwork(
   const parsed = await parseValidatedBody(req, supabaseUrl, cookies);
   if ("errorResponse" in parsed) return parsed.errorResponse;
 
-  const patchRes = await supabaseRest(`artworks?id=eq.${id}`, token, {
+  const filter = parsed.expectedUpdatedAt
+    ? `artworks?id=eq.${id}&updated_at=eq.${encodeURIComponent(parsed.expectedUpdatedAt)}`
+    : `artworks?id=eq.${id}`;
+
+  const patchRes = await supabaseRest(filter, token, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -109,11 +114,26 @@ async function updateArtwork(
   if (!patchRes.ok) {
     const status = patchRes.status === 409 ? 409 : 400;
     const msg = status === 409 ? "Une autre œuvre utilise déjà ce slug." : "Mise à jour impossible.";
+    console.error(JSON.stringify({ fn: "admin-artworks", event: "patch_failed", id, status: patchRes.status }));
     return jsonResponse({ error: msg }, status, cookies);
   }
 
   const updatedRows = (await patchRes.json()) as Array<{ id: number }>;
   if (!updatedRows.length) {
+    if (parsed.expectedUpdatedAt) {
+      const checkRes = await supabaseRest(`artworks?id=eq.${id}&select=id`, token);
+      const exists = checkRes.ok && ((await checkRes.json()) as unknown[]).length > 0;
+      if (exists) {
+        return jsonResponse(
+          {
+            error:
+              "La fiche ou le stock a changé depuis son ouverture (une vente vient peut-être d’avoir lieu). Rechargez la liste avant de modifier.",
+          },
+          409,
+          cookies
+        );
+      }
+    }
     return jsonResponse({ error: "Œuvre introuvable." }, 404, cookies);
   }
 
@@ -128,6 +148,7 @@ async function updateArtwork(
   });
 
   if (!varRes.ok) {
+    console.error(JSON.stringify({ fn: "admin-artworks", event: "variants_upsert_failed", id, status: varRes.status }));
     return jsonResponse({ error: "Erreur lors de la mise à jour des formats et stocks." }, 502, cookies);
   }
 

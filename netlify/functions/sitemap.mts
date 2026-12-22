@@ -1,7 +1,7 @@
 import type { Config, Context } from "@netlify/functions";
 import { getSupabaseConfig } from "../lib/admin-auth.mts";
 
-const STATIC_SLUGS = new Set([
+const FALLBACK_SLUGS = [
   "summer-2026",
   "homard-toilettes",
   "coin-coin-queen",
@@ -11,7 +11,7 @@ const STATIC_SLUGS = new Set([
   "boobs-gang",
   "coeur-artichaut",
   "leandre-naissance",
-]);
+];
 
 const STATIC_PAGE_LASTMOD = "2026-12-22";
 
@@ -81,9 +81,7 @@ export default async (req: Request, _context: Context): Promise<Response> => {
             const lm = isoDate(r.updated_at);
             artDates.push(lm);
             return {
-              loc: STATIC_SLUGS.has(r.slug)
-                ? `${origin}/oeuvres/${r.slug}.html`
-                : `${origin}/oeuvres/${r.slug}`,
+              loc: `${origin}/oeuvres/${r.slug}`,
               lastmod: lm,
             };
           });
@@ -99,8 +97,8 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   }
 
   if (!artworkEntries.length) {
-    artworkEntries = Array.from(STATIC_SLUGS).map((slug) => ({
-      loc: `${origin}/oeuvres/${slug}.html`,
+    artworkEntries = FALLBACK_SLUGS.map((slug) => ({
+      loc: `${origin}/oeuvres/${slug}`,
       lastmod: STATIC_PAGE_LASTMOD,
     }));
   }

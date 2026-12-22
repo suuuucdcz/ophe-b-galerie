@@ -146,6 +146,12 @@ export function createOrdersController(onUnauthorized) {
         return el('li', { text: `${it.quantity}× ${it.artwork_title} (${fmt} · ${frm})` });
       });
       const addressStr = formatShippingAddress(order.shipping_address);
+      const notesText = String(order.notes || '').trim();
+      const hasOversell = notesText.includes('ALERTE SURVENTE');
+      const statusBadgeClass =
+        order.status === 'refunded' || order.status === 'cancelled' || hasOversell
+          ? 'admin-pill admin-pill--warn'
+          : 'admin-pill admin-pill--live';
 
       const actions = [];
       if (order.status === 'paid') {
@@ -158,13 +164,19 @@ export function createOrdersController(onUnauthorized) {
         el('article', { class: 'admin-order-card' }, [
           el('div', { class: 'admin-order-head' }, [
             el('strong', { text: `Commande #${order.id} · ${order.customer_name || order.customer_email}` }),
-            el('span', { class: 'admin-pill admin-pill--live', text: STATUS_LABELS[order.status] || order.status })
+            el('span', {
+              class: statusBadgeClass,
+              text: hasOversell ? 'Alerte stock' : STATUS_LABELS[order.status] || order.status
+            })
           ]),
           el('p', {
             class: 'admin-hint',
             text: `${dateStr} · ${order.customer_email} · Total ${eur(order.total_cents / 100)}`
           }),
           addressStr ? el('p', { class: 'admin-hint', text: `Livraison : ${addressStr}` }) : null,
+          notesText
+            ? el('p', { class: hasOversell ? 'admin-alert' : 'admin-hint', text: notesText })
+            : null,
           el('ul', { class: 'admin-order-items' }, itemsList),
           actions.length ? el('div', { class: 'admin-row__actions' }, actions) : null
         ])

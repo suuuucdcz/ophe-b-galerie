@@ -214,12 +214,14 @@ export function buildCartMessage() {
     ''
   ];
 
-  if (allPriced) {
+  if (allPriced && ship.configured) {
     body.push(
       `Sous-total : ${eur(subtotal)}`,
       `Livraison : ${ship.shipping === 0 ? 'Offerte' : eur(ship.shipping)}`,
       `Total estimé : ${eur(subtotal + ship.shipping)}`
     );
+  } else if (allPriced) {
+    body.push(`Sous-total : ${eur(subtotal)}`, 'Frais de livraison à confirmer ensemble.');
   } else {
     body.push('Tarif et frais de livraison à confirmer ensemble.');
   }

@@ -46,9 +46,54 @@ export async function adminRequest(path, options = {}) {
   return { ok: true, status: res.status, data };
 }
 
+const MAX_UPLOAD_EDGE = 2400;
+
+function pickCleanMime(type) {
+  if (type === 'image/png') return { mime: 'image/png', ext: 'png', quality: undefined };
+  if (type === 'image/webp') return { mime: 'image/webp', ext: 'webp', quality: 0.92 };
+  return { mime: 'image/jpeg', ext: 'jpg', quality: 0.92 };
+}
+
+/* Re-encode via canvas côté client : supprime 100 % des métadonnées EXIF / GPS avant envoi */
+async function stripImageMetadata(file) {
+  if (typeof document === 'undefined' || typeof createImageBitmap !== 'function') {
+    return file;
+  }
+  const bitmap = await createImageBitmap(file);
+  try {
+    const scale = Math.min(1, MAX_UPLOAD_EDGE / Math.max(bitmap.width, bitmap.height, 1));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, width, height);
+
+    const target = pickCleanMime(file.type);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, target.mime, target.quality));
+    if (!blob) return file;
+    return new File([blob], `clean.${target.ext}`, { type: target.mime });
+  } finally {
+    bitmap.close();
+  }
+}
+
 export async function uploadAdminImage(file, slug) {
+  let cleanFile = file;
+  try {
+    cleanFile = await stripImageMetadata(file);
+  } catch {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Impossible de lire cette image. Utilisez un fichier JPG, PNG, WebP ou AVIF valide.'
+    };
+  }
   const fd = new FormData();
-  fd.append('file', file);
+  fd.append('file', cleanFile);
   fd.append('slug', slug || 'oeuvre');
   return adminRequest('/api/admin/upload', { method: 'POST', body: fd });
 }

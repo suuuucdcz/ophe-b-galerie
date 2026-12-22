@@ -94,10 +94,4 @@ export default async (req: Request, context: Context): Promise<Response> => {
 export const config: Config = {
   path: "/api/admin/upload",
   method: "POST",
-  rateLimit: {
-    action: "rate_limit",
-    aggregateBy: "ip",
-    windowSize: 300,
-    windowLimit: 30,
-  },
 };
