@@ -54,28 +54,53 @@ function ensureCgvCheckbox(foot, checkoutBtn, show) {
   box.classList.remove('is-hidden');
 }
 
-function updateShippingMeter(cat, subtotal, hasShippingRules) {
+function computeShipping(cat, subtotal) {
+  const fee = typeof cat.shippingFee === 'number' && cat.shippingFee > 0 ? cat.shippingFee : 0;
+  const threshold =
+    typeof cat.freeShippingThreshold === 'number' && cat.freeShippingThreshold > 0
+      ? cat.freeShippingThreshold
+      : null;
+  const shipping = threshold !== null && subtotal >= threshold ? 0 : fee;
+  return { fee, threshold, shipping };
+}
+
+function updateShippingMeter(subtotal, allPriced, ship) {
   const meter = $('#shippingMeter');
   const meterText = $('#shippingMeterText');
   const meterFill = $('#shippingMeterFill');
   if (!meter || !meterText || !meterFill) return;
 
   const meterTrack = $('.shipping-meter__track', meter);
-  if (hasShippingRules) {
-    const isFree = subtotal >= cat.freeShippingThreshold;
-    const remaining = Math.max(0, cat.freeShippingThreshold - subtotal);
-    const pct = Math.min(100, Math.round((subtotal / cat.freeShippingThreshold) * 100));
-    meter.classList.toggle('is-free', isFree);
-    meterText.textContent = isFree
-      ? 'Livraison offerte sur votre commande.'
-      : `Plus que ${eur(remaining)} pour la livraison offerte (dès ${eur(cat.freeShippingThreshold)}).`;
-    meterFill.style.width = `${pct}%`;
-    if (meterTrack) meterTrack.classList.remove('is-hidden');
-  } else {
+  if (!allPriced) {
     meter.classList.remove('is-free');
     meterText.textContent = 'Tarifs à définir avec l’artiste.';
     if (meterTrack) meterTrack.classList.add('is-hidden');
+    return;
   }
+
+  if (ship.fee > 0 && ship.threshold !== null) {
+    const isFree = ship.shipping === 0;
+    const remaining = Math.max(0, ship.threshold - subtotal);
+    const pct = Math.min(100, Math.round((subtotal / ship.threshold) * 100));
+    meter.classList.toggle('is-free', isFree);
+    meterText.textContent = isFree
+      ? 'Livraison offerte sur votre commande.'
+      : `Plus que ${eur(remaining)} pour la livraison offerte (dès ${eur(ship.threshold)}).`;
+    meterFill.style.width = `${pct}%`;
+    if (meterTrack) meterTrack.classList.remove('is-hidden');
+    return;
+  }
+
+  if (ship.shipping > 0) {
+    meter.classList.remove('is-free');
+    meterText.textContent = `Livraison suivie : ${eur(ship.shipping)} (emballage renforcé).`;
+    if (meterTrack) meterTrack.classList.add('is-hidden');
+    return;
+  }
+
+  meter.classList.add('is-free');
+  meterText.textContent = 'Livraison suivie offerte (emballage renforcé).';
+  if (meterTrack) meterTrack.classList.add('is-hidden');
 }
 
 function buildCartRow(item, shortLabel) {
@@ -155,22 +180,14 @@ function renderCart(items) {
 
   body.replaceChildren(fragment);
 
-  const hasShippingRules =
-    allPriced &&
-    typeof cat.freeShippingThreshold === 'number' &&
-    typeof cat.shippingFee === 'number';
-
-  updateShippingMeter(cat, subtotal, hasShippingRules);
+  const ship = computeShipping(cat, subtotal);
+  updateShippingMeter(subtotal, allPriced, ship);
 
   const countRowEl = $('#cartItemCount');
   const totEl = $('#cartTotal');
   if (countRowEl) countRowEl.textContent = `${totalCount} ${totalCount > 1 ? 'tirages' : 'tirage'}`;
 
-  let grandTotal = null;
-  if (allPriced) {
-    const shipping = hasShippingRules && subtotal < cat.freeShippingThreshold ? cat.shippingFee : 0;
-    grandTotal = subtotal + shipping;
-  }
+  const grandTotal = allPriced ? subtotal + ship.shipping : null;
   if (totEl) totEl.textContent = grandTotal === null ? shortLabel : eur(grandTotal);
 
   stripeModeActive = Boolean(cat.stripeEnabled && cat.shopOpen && allPriced);
