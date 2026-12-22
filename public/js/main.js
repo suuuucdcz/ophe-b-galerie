@@ -48,6 +48,21 @@ function syncShopNotice(cat) {
   header.insertAdjacentElement('afterend', bar);
 }
 
+function trackPageView() {
+  if ($('#orderConfirmedSection')) return;
+  const mobile = Boolean(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+  fetch('/api/track', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      path: window.location.pathname,
+      referrer: document.referrer || '',
+      mobile
+    }),
+    keepalive: true
+  }).catch(() => {});
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initLayers();
@@ -58,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     syncShopNotice(cat);
   });
   void hydrateCatalog();
+  trackPageView();
 
   if ($('#expoHeroStage') || $('#shelfTrack')) {
     loadPage(() => import('./pages/home.js'), ({ initHomePage }) => initHomePage());

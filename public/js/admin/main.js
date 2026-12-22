@@ -6,6 +6,7 @@ import { $, $$, showToast } from '../core/dom.js';
 import { adminRequest } from './api.js';
 import { createArtworksController } from './artworks-ui.js';
 import { createOrdersController, createSettingsController } from './settings-ui.js';
+import { createStatsController } from './stats-ui.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const loginView = $('#loginView');
@@ -18,7 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const panels = {
     artworks: $('#panelArtworks'),
     settings: $('#panelSettings'),
-    orders: $('#panelOrders')
+    orders: $('#panelOrders'),
+    stats: $('#panelStats')
   };
 
   const setLoginError = (msg) => {
@@ -36,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const artworksCtrl = createArtworksController(() => showLoggedOut('Votre session a expiré.'));
   const settingsCtrl = createSettingsController(() => showLoggedOut('Votre session a expiré.'));
   const ordersCtrl = createOrdersController(() => showLoggedOut('Votre session a expiré.'));
+  const statsCtrl = createStatsController(() => showLoggedOut('Votre session a expiré.'));
 
   const switchTab = (tabId) => {
     tabs.forEach((btn) => {
@@ -49,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tabId === 'artworks') void artworksCtrl.load();
     if (tabId === 'settings') void settingsCtrl.load();
     if (tabId === 'orders') void ordersCtrl.load();
+    if (tabId === 'stats') void statsCtrl.load();
   };
 
   const showLoggedIn = async () => {

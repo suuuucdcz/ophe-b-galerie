@@ -1,0 +1,158 @@
+import type { Config, Context } from "@netlify/functions";
+import { getSupabaseConfig } from "../lib/admin-auth.mts";
+
+const BOT_TOKENS = [
+  "bot",
+  "crawler",
+  "spider",
+  "headless",
+  "lighthouse",
+  "prerender",
+  "curl/",
+  "python-",
+  "wget/",
+  "go-http-client",
+];
+
+const KNOWN_STATIC_PATHS = new Set([
+  "/",
+  "/galerie.html",
+  "/sur-mesure.html",
+  "/atelier.html",
+  "/cgv.html",
+  "/mentions-legales.html",
+  "/politique-confidentialite.html",
+]);
+
+const ARTWORK_PATH_RE = /^\/oeuvres\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.html)?$/;
+
+function isAutomatedAgent(ua: string): boolean {
+  const low = ua.toLowerCase();
+  if (!low) return true;
+  return BOT_TOKENS.some((tok) => low.includes(tok));
+}
+
+function normalizeTrackedPath(raw: unknown): string | null {
+  let clean = String(raw || "/").trim().toLowerCase();
+  const qIdx = clean.indexOf("?");
+  if (qIdx >= 0) clean = clean.slice(0, qIdx);
+  const hIdx = clean.indexOf("#");
+  if (hIdx >= 0) clean = clean.slice(0, hIdx);
+
+  if (!clean || clean === "/index.html") return "/";
+  if (clean.length > 120) return null;
+  if (KNOWN_STATIC_PATHS.has(clean)) return clean;
+
+  const artMatch = ARTWORK_PATH_RE.exec(clean);
+  if (artMatch) return `/oeuvres/${artMatch[1]}`;
+
+  return null;
+}
+
+function classifyReferrer(rawRef: unknown, siteHost: string): string {
+  const str = String(rawRef || "").trim();
+  if (!str) return "direct";
+  let host: string;
+  try {
+    host = new URL(str).hostname.toLowerCase();
+  } catch {
+    return "direct";
+  }
+  if (!host || host === siteHost || host.endsWith(`.${siteHost}`)) return "direct";
+  if (host.includes("instagram.com")) return "instagram";
+  if (host.includes("google.")) return "google";
+  if (
+    host.includes("facebook.com") ||
+    host.includes("fb.com") ||
+    host.includes("pinterest.") ||
+    host.includes("tiktok.com") ||
+    host.includes("linkedin.com") ||
+    host.includes("x.com") ||
+    host.includes("t.co") ||
+    host.includes("youtube.com")
+  ) {
+    return "social";
+  }
+  return "other";
+}
+
+function classifyDevice(rawMobile: unknown, ua: string): "mobile" | "desktop" {
+  if (rawMobile === true) return "mobile";
+  if (rawMobile === false) return "desktop";
+  const low = ua.toLowerCase();
+  return low.includes("mobi") || low.includes("android") || low.includes("iphone")
+    ? "mobile"
+    : "desktop";
+}
+
+export default async (req: Request, _context: Context): Promise<Response> => {
+  if (req.method !== "POST") {
+    return new Response(null, { status: 405 });
+  }
+
+  const reqUrl = new URL(req.url);
+  if (req.headers.get("origin") !== reqUrl.origin) {
+    return new Response(null, { status: 403 });
+  }
+
+  const ua = req.headers.get("user-agent") || "";
+  if (isAutomatedAgent(ua)) {
+    return new Response(null, { status: 204 });
+  }
+
+  const rawText = await req.text();
+  if (!rawText || rawText.length > 2048) {
+    return new Response(null, { status: 204 });
+  }
+
+  let payload: { path?: unknown; referrer?: unknown; mobile?: unknown };
+  try {
+    payload = JSON.parse(rawText) as { path?: unknown; referrer?: unknown; mobile?: unknown };
+  } catch {
+    return new Response(null, { status: 400 });
+  }
+
+  const trackedPath = normalizeTrackedPath(payload.path);
+  if (!trackedPath) {
+    return new Response(null, { status: 204 });
+  }
+
+  const cfg = getSupabaseConfig();
+  const supabaseSecret = Netlify.env.get("SUPABASE_SECRET_KEY");
+  if (!cfg || !supabaseSecret) {
+    return new Response(null, { status: 204 });
+  }
+
+  const refSource = classifyReferrer(payload.referrer, reqUrl.hostname.toLowerCase());
+  const deviceType = classifyDevice(payload.mobile, ua);
+
+  await fetch(`${cfg.url}/rest/v1/rpc/record_page_view`, {
+    method: "POST",
+    headers: {
+      apikey: supabaseSecret,
+      Authorization: `Bearer ${supabaseSecret}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      p_path: trackedPath,
+      p_referrer_source: refSource,
+      p_device_type: deviceType,
+    }),
+  }).catch(() => undefined);
+
+  return new Response(null, {
+    status: 204,
+    headers: { "Cache-Control": "no-store" },
+  });
+};
+
+export const config: Config = {
+  path: "/api/track",
+  method: "POST",
+  rateLimit: {
+    action: "rate_limit",
+    aggregateBy: "ip",
+    windowSize: 60,
+    windowLimit: 60,
+  },
+};
