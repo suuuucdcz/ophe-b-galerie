@@ -13,6 +13,25 @@ const STATUS_LABELS = {
   refunded: 'Remboursée'
 };
 
+const FORMAT_LABELS = {
+  a4: 'A4',
+  a3: 'A3',
+  '50x70': '50 × 70'
+};
+
+const FRAME_LABELS = {
+  none: 'Sans cadre',
+  oak: 'Chêne',
+  walnut: 'Noyer',
+  black: 'Noir'
+};
+
+function formatShippingAddress(addr) {
+  if (!addr || typeof addr !== 'object') return '';
+  const cityLine = [addr.postal_code, addr.city].filter(Boolean).join(' ');
+  return [addr.line1, addr.line2, cityLine, addr.country].filter(Boolean).join(', ');
+}
+
 export function createSettingsController(onUnauthorized) {
   const form = $('#settingsForm');
   const errorBox = $('#settingsError');
@@ -121,9 +140,12 @@ export function createOrdersController(onUnauthorized) {
     const frag = document.createDocumentFragment();
     orders.forEach((order) => {
       const dateStr = new Date(order.created_at).toLocaleDateString('fr-FR');
-      const itemsList = (order.order_items || []).map((it) =>
-        el('li', { text: `${it.quantity}× ${it.artwork_title} (${it.format_code} · ${it.frame_code})` })
-      );
+      const itemsList = (order.order_items || []).map((it) => {
+        const fmt = FORMAT_LABELS[it.format_code] || it.format_code;
+        const frm = FRAME_LABELS[it.frame_code] || it.frame_code;
+        return el('li', { text: `${it.quantity}× ${it.artwork_title} (${fmt} · ${frm})` });
+      });
+      const addressStr = formatShippingAddress(order.shipping_address);
 
       const actions = [];
       if (order.status === 'paid') {
@@ -142,6 +164,7 @@ export function createOrdersController(onUnauthorized) {
             class: 'admin-hint',
             text: `${dateStr} · ${order.customer_email} · Total ${eur(order.total_cents / 100)}`
           }),
+          addressStr ? el('p', { class: 'admin-hint', text: `Livraison : ${addressStr}` }) : null,
           el('ul', { class: 'admin-order-items' }, itemsList),
           actions.length ? el('div', { class: 'admin-row__actions' }, actions) : null
         ])

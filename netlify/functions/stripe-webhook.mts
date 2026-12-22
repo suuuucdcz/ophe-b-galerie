@@ -2,6 +2,11 @@ import type { Config, Context } from "@netlify/functions";
 import { getSupabaseConfig, jsonResponse } from "../lib/admin-auth.mts";
 import { parseMetadataItems, verifyStripeSignature } from "../lib/stripe-utils.mts";
 
+interface ShippingDetails {
+  name?: string;
+  address?: Record<string, unknown>;
+}
+
 interface StripeCheckoutSession {
   id: string;
   payment_intent?: string | null;
@@ -15,9 +20,9 @@ interface StripeCheckoutSession {
     name?: string;
     address?: Record<string, unknown>;
   };
-  shipping_details?: {
-    name?: string;
-    address?: Record<string, unknown>;
+  shipping_details?: ShippingDetails;
+  collected_information?: {
+    shipping_details?: ShippingDetails;
   };
   metadata?: Record<string, string>;
 }
@@ -67,8 +72,10 @@ export default async (req: Request, _context: Context): Promise<Response> => {
   const shippingCents = session.total_details?.amount_shipping ?? 0;
   const totalCents = session.amount_total ?? 0;
   const subtotalCents = session.amount_subtotal ?? Math.max(0, totalCents - shippingCents);
-  const shippingAddr =
-    session.shipping_details?.address || session.customer_details?.address || null;
+  const collectedShipping = session.collected_information?.shipping_details;
+  const shippingInfo = collectedShipping || session.shipping_details;
+  const shippingAddr = shippingInfo?.address || session.customer_details?.address || null;
+  const customerName = shippingInfo?.name || session.customer_details?.name || null;
 
   const rpcRes = await fetch(`${cfg.url}/rest/v1/rpc/fulfill_stripe_order`, {
     method: "POST",
@@ -86,7 +93,7 @@ export default async (req: Request, _context: Context): Promise<Response> => {
       p_shipping_cents: shippingCents,
       p_total_cents: totalCents,
       p_customer_email: session.customer_details?.email || "",
-      p_customer_name: session.shipping_details?.name || session.customer_details?.name || null,
+      p_customer_name: customerName,
       p_shipping_address: shippingAddr,
       p_items: items,
     }),
