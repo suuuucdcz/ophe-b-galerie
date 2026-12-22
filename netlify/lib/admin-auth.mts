@@ -47,9 +47,9 @@ export function jsonResponse(
 }
 
 export function isHttpsRequest(req: Request): boolean {
-  const proto = req.headers.get("x-forwarded-proto");
-  if (proto) return proto.split(",")[0].trim() === "https";
-  return req.url.startsWith("https://");
+  const url = new URL(req.url);
+  if (url.hostname !== "localhost" && url.hostname !== "127.0.0.1") return true;
+  return url.protocol === "https:";
 }
 
 function buildCookie(name: string, value: string, maxAge: number, secure: boolean): string {
@@ -100,10 +100,10 @@ export function parseCookies(req: Request): Record<string, string> {
 }
 
 export function verifyCsrf(req: Request): Response | null {
-  if (req.method === "GET" || req.method === "HEAD") return null;
   if (req.headers.get("x-requested-with") !== "opheb-admin") {
     return jsonResponse({ error: "Requête non autorisée (en-tête CSRF manquant)." }, 403);
   }
+  if (req.method === "GET" || req.method === "HEAD") return null;
   const origin = req.headers.get("origin");
   if (!origin) {
     return jsonResponse({ error: "Origine requise." }, 403);
@@ -131,7 +131,7 @@ async function fetchSupabaseUser(
   return user?.id ? user : null;
 }
 
-async function refreshSession(
+export async function refreshSupabaseSession(
   cfg: { url: string; key: string },
   refreshToken: string
 ): Promise<{ access_token: string; refresh_token: string; user?: SupabaseUser } | null> {
@@ -176,7 +176,7 @@ export async function requireAdmin(
   let user = accessToken ? await fetchSupabaseUser(cfg, accessToken) : null;
 
   if (!user && refreshToken) {
-    const refreshed = await refreshSession(cfg, refreshToken);
+    const refreshed = await refreshSupabaseSession(cfg, refreshToken);
     if (refreshed) {
       accessToken = refreshed.access_token;
       user = refreshed.user?.id ? refreshed.user : await fetchSupabaseUser(cfg, accessToken);

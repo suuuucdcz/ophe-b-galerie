@@ -6,12 +6,30 @@ import {
   supabaseRest,
   verifyCsrf,
 } from "../lib/admin-auth.mts";
-import { validateArtworkPayload } from "../lib/admin-validators.mts";
+import { validateArtworkPayload, type ValidatedArtwork } from "../lib/admin-validators.mts";
 
 function parseIdParam(raw: string | undefined): number | null {
   if (!raw || !/^\d+$/.test(raw)) return null;
   const n = Number(raw);
   return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+async function parseValidatedBody(
+  req: Request,
+  supabaseUrl: string,
+  cookies: string[]
+): Promise<{ data: ValidatedArtwork } | { errorResponse: Response }> {
+  let raw: Record<string, unknown>;
+  try {
+    raw = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return { errorResponse: jsonResponse({ error: "Données JSON invalides." }, 400, cookies) };
+  }
+  const parsed = validateArtworkPayload(raw, supabaseUrl);
+  if ("error" in parsed) {
+    return { errorResponse: jsonResponse({ error: parsed.error }, 400, cookies) };
+  }
+  return parsed;
 }
 
 async function listArtworks(token: string, cookies: string[]): Promise<Response> {
@@ -30,15 +48,8 @@ async function createArtwork(
   supabaseUrl: string,
   cookies: string[]
 ): Promise<Response> {
-  let raw: Record<string, unknown>;
-  try {
-    raw = (await req.json()) as Record<string, unknown>;
-  } catch {
-    return jsonResponse({ error: "Données JSON invalides." }, 400, cookies);
-  }
-
-  const parsed = validateArtworkPayload(raw, supabaseUrl);
-  if ("error" in parsed) return jsonResponse({ error: parsed.error }, 400, cookies);
+  const parsed = await parseValidatedBody(req, supabaseUrl, cookies);
+  if ("errorResponse" in parsed) return parsed.errorResponse;
 
   const insertRes = await supabaseRest("artworks", token, {
     method: "POST",
@@ -83,15 +94,8 @@ async function updateArtwork(
   supabaseUrl: string,
   cookies: string[]
 ): Promise<Response> {
-  let raw: Record<string, unknown>;
-  try {
-    raw = (await req.json()) as Record<string, unknown>;
-  } catch {
-    return jsonResponse({ error: "Données JSON invalides." }, 400, cookies);
-  }
-
-  const parsed = validateArtworkPayload(raw, supabaseUrl);
-  if ("error" in parsed) return jsonResponse({ error: parsed.error }, 400, cookies);
+  const parsed = await parseValidatedBody(req, supabaseUrl, cookies);
+  if ("errorResponse" in parsed) return parsed.errorResponse;
 
   const patchRes = await supabaseRest(`artworks?id=eq.${id}`, token, {
     method: "PATCH",
